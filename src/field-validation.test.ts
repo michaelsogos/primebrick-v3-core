@@ -217,6 +217,31 @@ describe("jsonSchemaCheck", () => {
     expect(jsonSchemaCheck(null, s)).toEqual([]);
     expect(codes(jsonSchemaCheck(5, s))).toContain("invalid_type");
   });
+  it('ext-json wire integers (bigint) satisfy number/integer schemas — the codec contract', () => {
+    // The strict codec decodes integer literals as bigint — a wire 100
+    // arrives as 100n. jsonSchemaCheck must treat it as the number it
+    // represents (same codec-awareness as checkFieldValue's numeric gate):
+    // type acceptance …
+    expect(jsonSchemaCheck(100n, { type: 'number' })).toEqual([]);
+    expect(jsonSchemaCheck(100n, { type: 'integer' })).toEqual([]);
+    expect(codes(jsonSchemaCheck(100n, { type: 'string' }))).toContain('invalid_type');
+    expect(codes(jsonSchemaCheck(100n, { type: 'boolean' }))).toContain('invalid_type');
+    // … numeric constraints APPLY — never silently skipped on bigints …
+    expect(codes(jsonSchemaCheck(7n, { type: 'integer', minimum: 0, maximum: 5 }))).toContain('too_big');
+    expect(jsonSchemaCheck(3n, { type: 'integer', minimum: 0, maximum: 5 })).toEqual([]);
+    expect(codes(jsonSchemaCheck(-1n, { type: 'integer', minimum: 0 }))).toContain('too_small');
+    expect(codes(jsonSchemaCheck(5n, { type: 'integer', exclusiveMaximum: 5 }))).toContain('too_big');
+    expect(codes(jsonSchemaCheck(5n, { type: 'integer', exclusiveMinimum: 5 }))).toContain('too_small');
+    expect(codes(jsonSchemaCheck(2n, { type: 'number', multipleOf: 3 }))).toContain('schema_mismatch');
+    expect(jsonSchemaCheck(6n, { type: 'number', multipleOf: 3 })).toEqual([]);
+    // … and enum/const match numerically — a wire 2 IS the enum entry 2.
+    expect(jsonSchemaCheck(2n, { enum: [1, 2, 3] })).toEqual([]);
+    expect(codes(jsonSchemaCheck(4n, { enum: [1, 2, 3] }))).toContain('not_in_vocab');
+    expect(jsonSchemaCheck(100n, { const: 100 })).toEqual([]);
+    // fractional numbers keep their exact semantics — unchanged.
+    expect(codes(jsonSchemaCheck(2.5, { type: 'integer' }))).toContain('invalid_type');
+    expect(jsonSchemaCheck(2.5, { type: 'number' })).toEqual([]);
+  });
   it("never fails on unverifiable/unknown keywords", () => {
     expect(jsonSchemaCheck("x", { type: "string", $comment: "hi", "x_anything": true })).toEqual([]);
     expect(jsonSchemaCheck("x", { type: "string", pattern: "([invalid" })).toEqual([]);

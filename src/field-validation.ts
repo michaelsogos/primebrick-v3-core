@@ -423,8 +423,11 @@ const expectedTypeMsg = (types: readonly unknown[]): string => {
 function jsonTypeMatches(value: unknown, type: string): boolean {
   switch (type) {
     case "string": return typeof value === "string";
-    case "number": return typeof value === "number";
-    case "integer": return typeof value === "number" && Number.isInteger(value);
+    // ext-json wire decodes integers as bigint — a wire `100` arrives as
+    // `100n` and IS the number it represents (same codec-awareness as
+    // `checkFieldValue`'s numeric gate); every bigint is an integer.
+    case "number": return typeof value === "number" || typeof value === "bigint";
+    case "integer": return (typeof value === "number" && Number.isInteger(value)) || typeof value === "bigint";
     case "boolean": return typeof value === "boolean";
     case "array": return Array.isArray(value);
     case "object": return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -432,6 +435,14 @@ function jsonTypeMatches(value: unknown, type: string): boolean {
     default: return true; // unknown type keyword — do not fail on it
   }
 }
+
+/** Numeric-aware equality for `enum`/`const` — the wire codec decodes
+ *  integers as bigint, so a wire `100` must match the schema's numeric
+ *  `100`. Everything else strict-equals (a bigint never equals a string). */
+const jsonValueEquals = (schemaLiteral: unknown, value: unknown): boolean =>
+  schemaLiteral === value ||
+  (typeof schemaLiteral === "number" && typeof value === "bigint" && schemaLiteral === Number(value)) ||
+  (typeof schemaLiteral === "bigint" && typeof value === "number" && Number(schemaLiteral) === value);
 
 export function jsonSchemaCheck(
   value: unknown,
@@ -450,10 +461,10 @@ export function jsonSchemaCheck(
       return out; // type mismatch — deeper checks are meaningless
     }
   }
-  if (Array.isArray(schema.enum) && !schema.enum.includes(value)) {
+  if (Array.isArray(schema.enum) && !schema.enum.some((e) => jsonValueEquals(e, value))) {
     at("not_in_vocab", "app.common.validation.not_in_vocab");
   }
-  if ("const" in schema && schema.const !== value) {
+  if ("const" in schema && !jsonValueEquals(schema.const, value)) {
     at("schema_mismatch", kmsg("app.common.validation.must_equal", { value: extJsonStringify(schema.const) }));
   }
 
@@ -482,20 +493,26 @@ export function jsonSchemaCheck(
     }
   }
 
-  if (typeof value === "number") {
-    if (typeof schema.minimum === "number" && value < schema.minimum) {
+  if (typeof value === "number" || typeof value === "bigint") {
+    // Wire integers arrive as bigint — convert once for the constraint
+    // checks (the schema bounds are JS numbers by construction, so the
+    // conversion never decides a borderline case differently; mixing
+    // bigint into `%` would throw instead). Same precedent as
+    // `checkFieldValue`'s numeric gate.
+    const num = typeof value === "bigint" ? Number(value) : value;
+    if (typeof schema.minimum === "number" && num < schema.minimum) {
       at("too_small", kmsg("app.common.validation.minimum", { min: schema.minimum }));
     }
-    if (typeof schema.maximum === "number" && value > schema.maximum) {
+    if (typeof schema.maximum === "number" && num > schema.maximum) {
       at("too_big", kmsg("app.common.validation.maximum", { max: schema.maximum }));
     }
-    if (typeof schema.exclusiveMinimum === "number" && value <= schema.exclusiveMinimum) {
+    if (typeof schema.exclusiveMinimum === "number" && num <= schema.exclusiveMinimum) {
       at("too_small", kmsg("app.common.validation.exclusive_minimum", { min: schema.exclusiveMinimum }));
     }
-    if (typeof schema.exclusiveMaximum === "number" && value >= schema.exclusiveMaximum) {
+    if (typeof schema.exclusiveMaximum === "number" && num >= schema.exclusiveMaximum) {
       at("too_big", kmsg("app.common.validation.exclusive_maximum", { max: schema.exclusiveMaximum }));
     }
-    if (typeof schema.multipleOf === "number" && schema.multipleOf !== 0 && value % schema.multipleOf !== 0) {
+    if (typeof schema.multipleOf === "number" && schema.multipleOf !== 0 && num % schema.multipleOf !== 0) {
       at("schema_mismatch", kmsg("app.common.validation.multiple_of", { of: schema.multipleOf }));
     }
   }
