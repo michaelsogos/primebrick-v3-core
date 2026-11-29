@@ -136,6 +136,7 @@ invisible for pure presentation reasons while staying user-owned.
 | `managed` | the database fills it (identity `@Key()`) — derived by `withColumnConstraints`, never authored | **excluded from the form entirely** | excluded | never required, never client-supplied |
 | `system_generated` | the server generates it inside the create write-transaction (sequence allocation) — derived, never authored | **visible, always disabled** — the forecast preview shows the indicative next value with a "generated at save" hint | visible, disabled, renders the stored literal | never required — the empty slot is omitted from the payload and the server allocates |
 | `immutable` | the user writes once at creation OR a dedicated process derives it — authored | editable | visible, **disabled**, excluded from update payloads | required per `nullable` on create only |
+| `write_once` | the user writes it ONCE, whenever the persisted value is still empty — derived from `@WriteOnce` on the entity class, never authored | editable | editable ONLY while the persisted value is empty; visible, **disabled**, excluded from update payloads once set — frozen forever, no correction path | required per `nullable` on the write that sets it |
 | `audited` | the server records lifecycle facts (`created_at`, `updated_by`, …) | excluded from forms | excluded | never client-supplied |
 
 Disambiguation rules of thumb:
@@ -150,6 +151,17 @@ Disambiguation rules of thumb:
   is form-invisible identity plumbing while `system_generated` is a
   user-meaningful value (a customer code) the user wants to SEE being
   promised — visibility is the whole point.
+- `write_once` vs `immutable`: both freeze the value, but `immutable`
+  freezes it after CREATE even when it was left empty, while `write_once`
+  stays editable on update surfaces as long as the persisted value is
+  empty and freezes only once a value actually exists — settable while
+  empty, frozen once set, forever, with no correction path. Lifecycle is
+  the value's own nature; permission-based edit rights are field
+  security, a different concept never conflated with it. Declaring both
+  on the same column is contradictory (`immutable` is strictly stronger)
+  and rejected at meta construction. On an `@IanaOf` datetime/zone pair
+  the freeze is atomic on the pair: once the instant is first written,
+  both columns freeze.
 - `audited` is lifecycle bookkeeping, never a business value.
 
 ## `system_generated` — the sequence-bound auto-allocation contract
@@ -207,7 +219,7 @@ Form constraint props (DERIVED by `withColumnConstraints` from the entity
 class — authors MUST NOT set them; the helper throws on contradiction):
 `nullable` (physical nullability → required-ness), `max_length` (control
 maxlength + zod max), `pg_type` (control pick when format absent),
-`managed`, `system_generated`.
+`managed`, `system_generated`, `write_once` (`@WriteOnce` lifecycle).
 
 `immutable` is the one AUTHORED ownership bool (see matrix).
 

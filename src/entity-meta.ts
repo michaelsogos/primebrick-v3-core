@@ -590,6 +590,22 @@ export type MetaColumn = {
    *  (idp_code, avatar_initials, onboarding_completed). Distinct from
    *  `managed` (DB-filled key) and `audited` (lifecycle facts). */
   immutable?: boolean;
+  /** Write-once lifecycle — settable while EMPTY, frozen once set, forever.
+   *  Derived by `withColumnConstraints` from the entity class `@WriteOnce`
+   *  binding — authors MUST NOT set it. Semantics per surface:
+   *  create forms edit it like any business column (the persisted value is
+   *  empty by construction); update/detail surfaces render it editable ONLY
+   *  while the persisted value is null/absent and frozen (disabled, excluded
+   *  from update payloads) the moment a value exists. There is NO correction
+   *  path — lifecycle is the value's own nature; permission-based edit
+   *  rights are field security, a different concept never conflated with it.
+   *  Composition: `immutable` is stricter (frozen after create even when
+   *  empty) so declaring both is contradictory and rejected at meta
+   *  construction; `managed`/`system_generated`/`audited` columns are
+   *  server-owned and can never be write-once. On an `@IanaOf` pair the
+   *  freeze is atomic: once the instant is first written BOTH columns
+   *  freeze — the pair shares one widget and never travels separately. */
+  write_once?: boolean;
   /**
    * `default` — the column's create-surface initial value. Two sources,
    * ONE served key. May carry a `ColumnDefaultSpec` (computed spec —
