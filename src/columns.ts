@@ -321,6 +321,8 @@ export const FILTER_OPERATOR_ICON: Record<FilterOperator, string> = {
   startsWith: "list-start",
   endsWith: "list-end",
   BETWEEN: "list-indent-increase",
+  "IS NULL": "circle-dashed",
+  "IS NOT NULL": "circle-check",
 };
 
 /**
@@ -422,4 +424,6 @@ export const FILTER_OPERATOR_KEY: Record<FilterOperator, string> = {
   startsWith: "starts_with",
   endsWith: "ends_with",
   BETWEEN: "between",
+  "IS NULL": "is_null",
+  "IS NOT NULL": "is_not_null",
 };

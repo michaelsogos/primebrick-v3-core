@@ -37,7 +37,9 @@ export type FilterOperator =
   | "contains"
   | "startsWith"
   | "endsWith"
-  | "BETWEEN";
+  | "BETWEEN"
+  | "IS NULL"
+  | "IS NOT NULL";
 
 /** One advanced-filter entry (filters sheet / `filters[i][...]` URL params). */
 export interface AdvancedFilter {
