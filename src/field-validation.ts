@@ -60,7 +60,9 @@ export interface FieldIssue {
     | "invalid_json"
     | "schema_mismatch"
     | "not_in_vocab"
-    | "immutable";
+    | "immutable"
+    | "write_once"
+    | "incomplete_pair";
   message: string;
 }
 
@@ -743,6 +745,14 @@ export interface CheckEntityFieldsOptions {
   /** `partial: true` — update semantics: only present keys validated,
    *  absent required fields skipped. Default false (create semantics). */
   partial?: boolean;
+  /** `existing` — the pre-write row state (merged-record pattern, the
+   *  `assertTriggerShape` precedent: the predicate stays stateless, the
+   *  write caller supplies row state). Required to evaluate the
+   *  `write_once` lifecycle: a write-once column is writable while the
+   *  row holds no value, frozen forever once set — same-value rewrite
+   *  and clearing included (no correction path). Absent on create →
+   *  freeze vacuous (create IS the first write). */
+  existing?: Record<string, unknown>;
 }
 
 /**
@@ -792,11 +802,45 @@ export function checkEntityFields(
       continue;
     }
     const value = entity[col.key];
+    // `write_once` is the until-set lifecycle (NOT immutable): writable
+    // while the row holds no value, frozen forever once set — absolute,
+    // no correction path: a same-value rewrite IS a write on a frozen
+    // column, and clearing is one too. A touch = key present with a
+    // defined value (the write path skips `undefined` — it never lands).
+    // Evaluated only when the caller passes the pre-write row state;
+    // writing a still-empty column is the legitimate first write.
+    if (opts.partial === true && col.write_once === true && value !== undefined && opts.existing !== undefined) {
+      const cur = opts.existing[col.key];
+      if (cur !== undefined && cur !== null && cur !== "") {
+        out.push(issue(col.key, "write_once", "app.common.validation.write_once"));
+        continue;
+      }
+    }
     if (value === undefined || value === null || value === "") {
       if (col.nullable === false) out.push(issue(col.key, "required", "app.common.validation.required"));
       continue;
     }
     out.push(...checkFieldValue(col, value));
+  }
+  // ── `@IanaOf` pair atomicity — the instant+zone pair is ONE logical
+  //    field: any write carrying exactly ONE of the two columns is a
+  //    malformed write of that field, on create and update alike.
+  //    Presence-based and stateless — the pair either travels together
+  //    or not at all (both-null is a coherent write; one-absent never
+  //    is). The pairing fact lives on the INSTANT column's meta
+  //    (`datetime_iana_toggle.record_iana_field`); the issue lands on
+  //    the MISSING partner so the writer learns what to add, not what
+  //    to remove.
+  for (const col of meta.columns) {
+    const zoneKey = col.datetime_iana_toggle?.record_iana_field;
+    if (typeof zoneKey !== "string" || zoneKey.length === 0) continue;
+    const hasInstant = col.key in entity;
+    const hasZone = zoneKey in entity;
+    if (hasInstant !== hasZone) {
+      out.push(
+        issue(hasInstant ? zoneKey : col.key, "incomplete_pair", "app.common.validation.incomplete_pair"),
+      );
+    }
   }
   return out;
 }

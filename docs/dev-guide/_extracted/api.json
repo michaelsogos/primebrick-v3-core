@@ -16206,6 +16206,10 @@
 							},
 							{
 								"type": "literal",
+								"value": "write_once"
+							},
+							{
+								"type": "literal",
 								"value": "required"
 							},
 							{
@@ -16235,6 +16239,10 @@
 							{
 								"type": "literal",
 								"value": "not_in_vocab"
+							},
+							{
+								"type": "literal",
+								"value": "incomplete_pair"
 							}
 						]
 					}
@@ -16248,9 +16256,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 64,
+							"line": 66,
 							"character": 2,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L64"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L66"
 						}
 					],
 					"type": {
@@ -16305,9 +16313,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 90,
+					"line": 92,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L90"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L92"
 				}
 			],
 			"type": {
@@ -16331,9 +16339,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 91,
+					"line": 93,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L91"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L93"
 				}
 			],
 			"signatures": [
@@ -16346,9 +16354,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 91,
+							"line": 93,
 							"character": 23,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L91"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L93"
 						}
 					],
 					"parameters": [
@@ -16380,9 +16388,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 93,
+					"line": 95,
 					"character": 16,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L93"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L95"
 				}
 			],
 			"signatures": [
@@ -16395,9 +16403,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 93,
+							"line": 95,
 							"character": 16,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L93"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L95"
 						}
 					],
 					"parameters": [
@@ -16429,9 +16437,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 107,
+					"line": 109,
 					"character": 16,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L107"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L109"
 				}
 			],
 			"signatures": [
@@ -16444,9 +16452,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 107,
+							"line": 109,
 							"character": 16,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L107"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L109"
 						}
 					],
 					"parameters": [
@@ -16478,9 +16486,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 120,
+					"line": 122,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L120"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L122"
 				}
 			],
 			"signatures": [
@@ -16521,9 +16529,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 120,
+							"line": 122,
 							"character": 26,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L120"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L122"
 						}
 					],
 					"parameters": [
@@ -16555,9 +16563,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 123,
+					"line": 125,
 					"character": 16,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L123"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L125"
 				}
 			],
 			"signatures": [
@@ -16582,9 +16590,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 123,
+							"line": 125,
 							"character": 16,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L123"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L125"
 						}
 					],
 					"parameters": [
@@ -16616,9 +16624,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 130,
+					"line": 132,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L130"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L132"
 				}
 			],
 			"signatures": [
@@ -16651,9 +16659,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 130,
+							"line": 132,
 							"character": 27,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L130"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L132"
 						}
 					],
 					"parameters": [
@@ -16685,9 +16693,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 134,
+					"line": 136,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L134"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L136"
 				}
 			],
 			"signatures": [
@@ -16708,9 +16716,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 134,
+							"line": 136,
 							"character": 26,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L134"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L136"
 						}
 					],
 					"parameters": [
@@ -16742,9 +16750,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 139,
+					"line": 141,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L139"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L141"
 				}
 			],
 			"signatures": [
@@ -16777,9 +16785,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 139,
+							"line": 141,
 							"character": 23,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L139"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L141"
 						}
 					],
 					"parameters": [
@@ -16845,9 +16853,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 153,
+					"line": 155,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L153"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L155"
 				}
 			],
 			"type": {
@@ -16865,9 +16873,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 156,
+					"line": 158,
 					"character": 16,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L156"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L158"
 				}
 			],
 			"signatures": [
@@ -16908,9 +16916,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 156,
+							"line": 158,
 							"character": 16,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L156"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L158"
 						}
 					],
 					"parameters": [
@@ -16971,9 +16979,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 199,
+					"line": 201,
 					"character": 12,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L199"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L201"
 				}
 			],
 			"type": {
@@ -16999,9 +17007,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 207,
+					"line": 209,
 					"character": 16,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L207"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L209"
 				}
 			],
 			"signatures": [
@@ -17076,9 +17084,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 207,
+							"line": 209,
 							"character": 16,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L207"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L209"
 						}
 					],
 					"parameters": [
@@ -17121,9 +17129,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 226,
+					"line": 228,
 					"character": 16,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L226"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L228"
 				}
 			],
 			"signatures": [
@@ -17136,9 +17144,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 226,
+							"line": 228,
 							"character": 16,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L226"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L228"
 						}
 					],
 					"parameters": [
@@ -17170,9 +17178,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 239,
+					"line": 241,
 					"character": 16,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L239"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L241"
 				}
 			],
 			"signatures": [
@@ -17257,9 +17265,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 239,
+							"line": 241,
 							"character": 16,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L239"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L241"
 						}
 					],
 					"parameters": [
@@ -17300,9 +17308,9 @@
 											"sources": [
 												{
 													"fileName": "primebrick-v3-core/src/field-validation.ts",
-													"line": 239,
+													"line": 241,
 													"character": 55,
-													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L239"
+													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L241"
 												}
 											],
 											"type": {
@@ -17327,9 +17335,9 @@
 											"sources": [
 												{
 													"fileName": "primebrick-v3-core/src/field-validation.ts",
-													"line": 239,
+													"line": 241,
 													"character": 67,
-													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L239"
+													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L241"
 												}
 											],
 											"type": {
@@ -17407,9 +17415,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 258,
+					"line": 260,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L258"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L260"
 				}
 			],
 			"type": {
@@ -17433,9 +17441,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 267,
+					"line": 269,
 					"character": 16,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L267"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L269"
 				}
 			],
 			"signatures": [
@@ -17490,9 +17498,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 267,
+							"line": 269,
 							"character": 16,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L267"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L269"
 						}
 					],
 					"parameters": [
@@ -17597,9 +17605,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 336,
+					"line": 338,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L336"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L338"
 				}
 			],
 			"type": {
@@ -17623,9 +17631,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 337,
+					"line": 339,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L337"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L339"
 				}
 			],
 			"signatures": [
@@ -17638,9 +17646,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 337,
+							"line": 339,
 							"character": 28,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L337"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L339"
 						}
 					],
 					"parameters": [
@@ -17702,9 +17710,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 341,
+					"line": 343,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L341"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L343"
 				}
 			],
 			"type": {
@@ -17728,9 +17736,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 342,
+					"line": 344,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L342"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L344"
 				}
 			],
 			"signatures": [
@@ -17743,9 +17751,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 342,
+							"line": 344,
 							"character": 26,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L342"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L344"
 						}
 					],
 					"parameters": [
@@ -17799,9 +17807,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 345,
+					"line": 347,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L345"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L347"
 				}
 			],
 			"type": {
@@ -17825,9 +17833,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 346,
+					"line": 348,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L346"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L348"
 				}
 			],
 			"signatures": [
@@ -17840,9 +17848,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 346,
+							"line": 348,
 							"character": 27,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L346"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L348"
 						}
 					],
 					"parameters": [
@@ -17912,9 +17920,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 350,
+					"line": 352,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L350"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L352"
 				}
 			],
 			"type": {
@@ -17938,9 +17946,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 351,
+					"line": 353,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L351"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L353"
 				}
 			],
 			"signatures": [
@@ -17953,9 +17961,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 351,
+							"line": 353,
 							"character": 28,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L351"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L353"
 						}
 					],
 					"parameters": [
@@ -18025,9 +18033,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 355,
+					"line": 357,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L355"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L357"
 				}
 			],
 			"type": {
@@ -18051,9 +18059,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 356,
+					"line": 358,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L356"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L358"
 				}
 			],
 			"signatures": [
@@ -18066,9 +18074,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 356,
+							"line": 358,
 							"character": 22,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L356"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L358"
 						}
 					],
 					"parameters": [
@@ -18114,9 +18122,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 359,
+					"line": 361,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L359"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L361"
 				}
 			],
 			"type": {
@@ -18140,9 +18148,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 360,
+					"line": 362,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L360"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L362"
 				}
 			],
 			"signatures": [
@@ -18155,9 +18163,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 360,
+							"line": 362,
 							"character": 25,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L360"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L362"
 						}
 					],
 					"parameters": [
@@ -18235,9 +18243,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 365,
+					"line": 367,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L365"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L367"
 				}
 			],
 			"type": {
@@ -18261,9 +18269,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 366,
+					"line": 368,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L366"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L368"
 				}
 			],
 			"signatures": [
@@ -18276,9 +18284,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 366,
+							"line": 368,
 							"character": 22,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L366"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L368"
 						}
 					],
 					"parameters": [
@@ -18310,9 +18318,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 447,
+					"line": 449,
 					"character": 16,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L447"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L449"
 				}
 			],
 			"signatures": [
@@ -18325,9 +18333,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 447,
+							"line": 449,
 							"character": 16,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L447"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L449"
 						}
 					],
 					"parameters": [
@@ -18403,9 +18411,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 575,
+					"line": 577,
 					"character": 16,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L575"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L577"
 				}
 			],
 			"signatures": [
@@ -18442,9 +18450,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 575,
+							"line": 577,
 							"character": 16,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L575"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L577"
 						}
 					],
 					"parameters": [
@@ -18528,14 +18536,79 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 745,
+							"line": 747,
 							"character": 2,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L745"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L747"
 						}
 					],
 					"type": {
 						"type": "intrinsic",
 						"name": "boolean"
+					}
+				},
+				{
+					"id": 1240,
+					"name": "existing",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "code",
+								"text": "`existing`"
+							},
+							{
+								"kind": "text",
+								"text": " — the pre-write row state (merged-record pattern, the\n "
+							},
+							{
+								"kind": "code",
+								"text": "`assertTriggerShape`"
+							},
+							{
+								"kind": "text",
+								"text": " precedent: the predicate stays stateless, the\n write caller supplies row state). Required to evaluate the\n "
+							},
+							{
+								"kind": "code",
+								"text": "`write_once`"
+							},
+							{
+								"kind": "text",
+								"text": " lifecycle: a write-once column is writable while the\n row holds no value, frozen forever once set — same-value rewrite\n and clearing included (no correction path). Absent on create →\n freeze vacuous (create IS the first write)."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "primebrick-v3-core/src/field-validation.ts",
+							"line": 755,
+							"character": 2,
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L755"
+						}
+					],
+					"type": {
+						"type": "reference",
+						"target": {
+							"packageName": "typescript",
+							"packagePath": "lib/lib.es5.d.ts",
+							"qualifiedName": "Record"
+						},
+						"typeArguments": [
+							{
+								"type": "intrinsic",
+								"name": "string"
+							},
+							{
+								"type": "intrinsic",
+								"name": "unknown"
+							}
+						],
+						"name": "Record",
+						"package": "typescript"
 					}
 				}
 			],
@@ -18543,16 +18616,17 @@
 				{
 					"title": "Properties",
 					"children": [
-						1239
+						1239,
+						1240
 					]
 				}
 			],
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 742,
+					"line": 744,
 					"character": 17,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L742"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L744"
 				}
 			]
 		},
@@ -18565,9 +18639,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 762,
+					"line": 772,
 					"character": 16,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L762"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L772"
 				}
 			],
 			"signatures": [
@@ -18676,9 +18750,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 762,
+							"line": 772,
 							"character": 16,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L762"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L772"
 						}
 					],
 					"parameters": [
@@ -18750,7 +18824,7 @@
 			]
 		},
 		{
-			"id": 1240,
+			"id": 1241,
 			"name": "JOB_TRIGGER_RUN_AS_VOCAB",
 			"variant": "declaration",
 			"kind": 32,
@@ -18852,9 +18926,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 821,
+					"line": 865,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L821"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L865"
 				}
 			],
 			"type": {
@@ -18889,9 +18963,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 823,
+					"line": 867,
 					"character": 16,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L823"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L867"
 				}
 			],
 			"signatures": [
@@ -18904,9 +18978,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 823,
+							"line": 867,
 							"character": 16,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L823"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L867"
 						}
 					],
 					"parameters": [
@@ -18969,7 +19043,7 @@
 			]
 		},
 		{
-			"id": 1241,
+			"id": 1242,
 			"name": "SEQUENCE_REVIVE_SLOTS",
 			"variant": "declaration",
 			"kind": 32,
@@ -19019,9 +19093,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 855,
+					"line": 899,
 					"character": 13,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L855"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L899"
 				}
 			],
 			"type": {
@@ -19048,7 +19122,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 1242,
+			"id": 1243,
 			"name": "SequenceReviveSlot",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -19056,9 +19130,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 856,
+					"line": 900,
 					"character": 12,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L856"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L900"
 				}
 			],
 			"type": {
@@ -19071,7 +19145,7 @@
 					"type": "query",
 					"queryType": {
 						"type": "reference",
-						"target": 1241,
+						"target": 1242,
 						"name": "SEQUENCE_REVIVE_SLOTS",
 						"package": "@primebrick/core"
 					}
@@ -19087,9 +19161,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 872,
+					"line": 916,
 					"character": 16,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L872"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L916"
 				}
 			],
 			"signatures": [
@@ -19166,9 +19240,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 872,
+							"line": 916,
 							"character": 16,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L872"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L916"
 						}
 					],
 					"parameters": [
@@ -19196,9 +19270,9 @@
 											"sources": [
 												{
 													"fileName": "primebrick-v3-core/src/field-validation.ts",
-													"line": 873,
+													"line": 917,
 													"character": 2,
-													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L873"
+													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L917"
 												}
 											],
 											"type": {
@@ -19217,9 +19291,9 @@
 											"sources": [
 												{
 													"fileName": "primebrick-v3-core/src/field-validation.ts",
-													"line": 874,
+													"line": 918,
 													"character": 2,
-													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L874"
+													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L918"
 												}
 											],
 											"type": {
@@ -19247,9 +19321,9 @@
 											"sources": [
 												{
 													"fileName": "primebrick-v3-core/src/field-validation.ts",
-													"line": 875,
+													"line": 919,
 													"character": 2,
-													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L875"
+													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L919"
 												}
 											],
 											"type": {
@@ -19277,9 +19351,9 @@
 											"sources": [
 												{
 													"fileName": "primebrick-v3-core/src/field-validation.ts",
-													"line": 876,
+													"line": 920,
 													"character": 2,
-													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L876"
+													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L920"
 												}
 											],
 											"type": {
@@ -19307,9 +19381,9 @@
 											"sources": [
 												{
 													"fileName": "primebrick-v3-core/src/field-validation.ts",
-													"line": 877,
+													"line": 921,
 													"character": 2,
-													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L877"
+													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L921"
 												}
 											],
 											"type": {
@@ -19337,9 +19411,9 @@
 											"sources": [
 												{
 													"fileName": "primebrick-v3-core/src/field-validation.ts",
-													"line": 878,
+													"line": 922,
 													"character": 2,
-													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L878"
+													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L922"
 												}
 											],
 											"type": {
@@ -19395,9 +19469,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 977,
+					"line": 1021,
 					"character": 16,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L977"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1021"
 				}
 			],
 			"signatures": [
@@ -19442,9 +19516,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 977,
+							"line": 1021,
 							"character": 16,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L977"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1021"
 						}
 					],
 					"parameters": [
@@ -19528,9 +19602,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 1000,
+					"line": 1044,
 					"character": 16,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1000"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1044"
 				}
 			],
 			"signatures": [
@@ -19583,9 +19657,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 1000,
+							"line": 1044,
 							"character": 16,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1000"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1044"
 						}
 					],
 					"parameters": [
@@ -19669,9 +19743,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 1107,
+					"line": 1151,
 					"character": 17,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1107"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1151"
 				}
 			],
 			"signatures": [
@@ -19708,9 +19782,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 1107,
+							"line": 1151,
 							"character": 17,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1107"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1151"
 						}
 					],
 					"parameters": [
@@ -19780,9 +19854,9 @@
 											"sources": [
 												{
 													"fileName": "primebrick-v3-core/src/field-validation.ts",
-													"line": 1110,
+													"line": 1154,
 													"character": 15,
-													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1110"
+													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1154"
 												}
 											],
 											"type": {
@@ -19799,9 +19873,9 @@
 											"sources": [
 												{
 													"fileName": "primebrick-v3-core/src/field-validation.ts",
-													"line": 1110,
+													"line": 1154,
 													"character": 30,
-													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1110"
+													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1154"
 												}
 											],
 											"type": {
@@ -19818,9 +19892,9 @@
 											"sources": [
 												{
 													"fileName": "primebrick-v3-core/src/field-validation.ts",
-													"line": 1110,
+													"line": 1154,
 													"character": 44,
-													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1110"
+													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1154"
 												}
 											],
 											"type": {
@@ -19853,9 +19927,9 @@
 											"sources": [
 												{
 													"fileName": "primebrick-v3-core/src/field-validation.ts",
-													"line": 1110,
+													"line": 1154,
 													"character": 75,
-													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1110"
+													"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1154"
 												}
 											],
 											"type": {
@@ -19893,9 +19967,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 1135,
+					"line": 1179,
 					"character": 16,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1135"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1179"
 				}
 			],
 			"signatures": [
@@ -19952,9 +20026,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 1135,
+							"line": 1179,
 							"character": 16,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1135"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1179"
 						}
 					],
 					"parameters": [
@@ -20022,9 +20096,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 1347,
+					"line": 1391,
 					"character": 16,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1347"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1391"
 				}
 			],
 			"signatures": [
@@ -20109,9 +20183,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 1347,
+							"line": 1391,
 							"character": 16,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1347"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1391"
 						}
 					],
 					"parameters": [
@@ -20354,9 +20428,9 @@
 			"sources": [
 				{
 					"fileName": "primebrick-v3-core/src/field-validation.ts",
-					"line": 1402,
+					"line": 1446,
 					"character": 16,
-					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1402"
+					"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1446"
 				}
 			],
 			"signatures": [
@@ -20457,9 +20531,9 @@
 					"sources": [
 						{
 							"fileName": "primebrick-v3-core/src/field-validation.ts",
-							"line": 1402,
+							"line": 1446,
 							"character": 16,
-							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1402"
+							"url": "https://github.com/michaelsogos/primebrick-v3-core/blob/main/src/field-validation.ts#L1446"
 						}
 					],
 					"parameters": [
@@ -20853,7 +20927,7 @@
 			]
 		},
 		{
-			"id": 1393,
+			"id": 1394,
 			"name": "HONEST_FORMAT_HINTS",
 			"variant": "declaration",
 			"kind": 32,
@@ -20897,14 +20971,14 @@
 				"elementType": {
 					"type": "reflection",
 					"declaration": {
-						"id": 1394,
+						"id": 1395,
 						"name": "__type",
 						"variant": "declaration",
 						"kind": 65536,
 						"flags": {},
 						"children": [
 							{
-								"id": 1395,
+								"id": 1396,
 								"name": "re",
 								"variant": "declaration",
 								"kind": 1024,
@@ -20929,7 +21003,7 @@
 								}
 							},
 							{
-								"id": 1396,
+								"id": 1397,
 								"name": "formats",
 								"variant": "declaration",
 								"kind": 1024,
@@ -20955,7 +21029,7 @@
 								}
 							},
 							{
-								"id": 1397,
+								"id": 1398,
 								"name": "why",
 								"variant": "declaration",
 								"kind": 1024,
@@ -20978,9 +21052,9 @@
 							{
 								"title": "Properties",
 								"children": [
-									1395,
 									1396,
-									1397
+									1397,
+									1398
 								]
 							}
 						]
@@ -20990,7 +21064,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 1246,
+			"id": 1247,
 			"name": "SUPPORTED_LANGUAGES",
 			"variant": "declaration",
 			"kind": 32,
@@ -21093,7 +21167,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 1247,
+			"id": 1248,
 			"name": "SupportedLanguage",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -21116,7 +21190,7 @@
 					"type": "query",
 					"queryType": {
 						"type": "reference",
-						"target": 1246,
+						"target": 1247,
 						"name": "SUPPORTED_LANGUAGES",
 						"package": "@primebrick/core"
 					}
@@ -21124,7 +21198,7 @@
 			}
 		},
 		{
-			"id": 1243,
+			"id": 1244,
 			"name": "isSupportedLanguage",
 			"variant": "declaration",
 			"kind": 64,
@@ -21139,7 +21213,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1244,
+					"id": 1245,
 					"name": "isSupportedLanguage",
 					"variant": "signature",
 					"kind": 4096,
@@ -21170,7 +21244,7 @@
 					],
 					"parameters": [
 						{
-							"id": 1245,
+							"id": 1246,
 							"name": "tag",
 							"variant": "param",
 							"kind": 32768,
@@ -40457,7 +40531,7 @@
 			]
 		},
 		{
-			"id": 1248,
+			"id": 1249,
 			"name": "isUUID",
 			"variant": "declaration",
 			"kind": 64,
@@ -40472,7 +40546,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1249,
+					"id": 1250,
 					"name": "isUUID",
 					"variant": "signature",
 					"kind": 4096,
@@ -40503,7 +40577,7 @@
 					],
 					"parameters": [
 						{
-							"id": 1250,
+							"id": 1251,
 							"name": "v",
 							"variant": "param",
 							"kind": 32768,
@@ -41926,7 +42000,7 @@
 			]
 		},
 		{
-			"id": 1297,
+			"id": 1298,
 			"name": "DecimalInput",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -41951,7 +42025,7 @@
 				"types": [
 					{
 						"type": "reference",
-						"target": 1251,
+						"target": 1252,
 						"name": "Decimal",
 						"package": "@primebrick/decimal"
 					},
@@ -41971,14 +42045,14 @@
 			}
 		},
 		{
-			"id": 1251,
+			"id": 1252,
 			"name": "Decimal",
 			"variant": "declaration",
 			"kind": 128,
 			"flags": {},
 			"children": [
 				{
-					"id": 1257,
+					"id": 1258,
 					"name": "v",
 					"variant": "declaration",
 					"kind": 1024,
@@ -42014,7 +42088,7 @@
 					}
 				},
 				{
-					"id": 1258,
+					"id": 1259,
 					"name": "scale",
 					"variant": "declaration",
 					"kind": 1024,
@@ -42050,7 +42124,7 @@
 					}
 				},
 				{
-					"id": 1259,
+					"id": 1260,
 					"name": "periodic",
 					"variant": "declaration",
 					"kind": 1024,
@@ -42078,7 +42152,7 @@
 					}
 				},
 				{
-					"id": 1252,
+					"id": 1253,
 					"name": "constructor",
 					"variant": "declaration",
 					"kind": 512,
@@ -42092,7 +42166,7 @@
 					],
 					"signatures": [
 						{
-							"id": 1253,
+							"id": 1254,
 							"name": "Decimal",
 							"variant": "signature",
 							"kind": 16384,
@@ -42146,7 +42220,7 @@
 							],
 							"parameters": [
 								{
-									"id": 1254,
+									"id": 1255,
 									"name": "v",
 									"variant": "param",
 									"kind": 32768,
@@ -42157,7 +42231,7 @@
 									}
 								},
 								{
-									"id": 1255,
+									"id": 1256,
 									"name": "scale",
 									"variant": "param",
 									"kind": 32768,
@@ -42168,7 +42242,7 @@
 									}
 								},
 								{
-									"id": 1256,
+									"id": 1257,
 									"name": "periodic",
 									"variant": "param",
 									"kind": 32768,
@@ -42183,7 +42257,7 @@
 							],
 							"type": {
 								"type": "reference",
-								"target": 1251,
+								"target": 1252,
 								"name": "Decimal",
 								"package": "@primebrick/decimal"
 							}
@@ -42191,7 +42265,7 @@
 					]
 				},
 				{
-					"id": 1260,
+					"id": 1261,
 					"name": "toString",
 					"variant": "declaration",
 					"kind": 2048,
@@ -42205,7 +42279,7 @@
 					],
 					"signatures": [
 						{
-							"id": 1261,
+							"id": 1262,
 							"name": "toString",
 							"variant": "signature",
 							"kind": 4096,
@@ -42241,7 +42315,7 @@
 					]
 				},
 				{
-					"id": 1262,
+					"id": 1263,
 					"name": "toJSON",
 					"variant": "declaration",
 					"kind": 2048,
@@ -42255,7 +42329,7 @@
 					],
 					"signatures": [
 						{
-							"id": 1263,
+							"id": 1264,
 							"name": "toJSON",
 							"variant": "signature",
 							"kind": 4096,
@@ -42307,7 +42381,7 @@
 					]
 				},
 				{
-					"id": 1264,
+					"id": 1265,
 					"name": "toNumber",
 					"variant": "declaration",
 					"kind": 2048,
@@ -42321,7 +42395,7 @@
 					],
 					"signatures": [
 						{
-							"id": 1265,
+							"id": 1266,
 							"name": "toNumber",
 							"variant": "signature",
 							"kind": 4096,
@@ -42353,23 +42427,23 @@
 				{
 					"title": "Constructors",
 					"children": [
-						1252
+						1253
 					]
 				},
 				{
 					"title": "Properties",
 					"children": [
-						1257,
 						1258,
-						1259
+						1259,
+						1260
 					]
 				},
 				{
 					"title": "Methods",
 					"children": [
-						1260,
-						1262,
-						1264
+						1261,
+						1263,
+						1265
 					]
 				}
 			],
@@ -42382,7 +42456,7 @@
 			]
 		},
 		{
-			"id": 1294,
+			"id": 1295,
 			"name": "pow10",
 			"variant": "declaration",
 			"kind": 64,
@@ -42396,7 +42470,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1295,
+					"id": 1296,
 					"name": "pow10",
 					"variant": "signature",
 					"kind": 4096,
@@ -42410,7 +42484,7 @@
 					],
 					"parameters": [
 						{
-							"id": 1296,
+							"id": 1297,
 							"name": "n",
 							"variant": "param",
 							"kind": 32768,
@@ -42429,7 +42503,7 @@
 			]
 		},
 		{
-			"id": 1269,
+			"id": 1270,
 			"name": "parseDecimal",
 			"variant": "declaration",
 			"kind": 64,
@@ -42443,7 +42517,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1270,
+					"id": 1271,
 					"name": "parseDecimal",
 					"variant": "signature",
 					"kind": 4096,
@@ -42545,7 +42619,7 @@
 					],
 					"parameters": [
 						{
-							"id": 1271,
+							"id": 1272,
 							"name": "input",
 							"variant": "param",
 							"kind": 32768,
@@ -42558,7 +42632,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 1251,
+						"target": 1252,
 						"name": "Decimal",
 						"package": "@primebrick/decimal"
 					}
@@ -42566,7 +42640,7 @@
 			]
 		},
 		{
-			"id": 1266,
+			"id": 1267,
 			"name": "dec",
 			"variant": "declaration",
 			"kind": 64,
@@ -42580,7 +42654,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1267,
+					"id": 1268,
 					"name": "dec",
 					"variant": "signature",
 					"kind": 4096,
@@ -42662,14 +42736,14 @@
 					],
 					"parameters": [
 						{
-							"id": 1268,
+							"id": 1269,
 							"name": "input",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -42677,7 +42751,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 1251,
+						"target": 1252,
 						"name": "Decimal",
 						"package": "@primebrick/decimal"
 					}
@@ -42685,7 +42759,7 @@
 			]
 		},
 		{
-			"id": 1272,
+			"id": 1273,
 			"name": "fromPG",
 			"variant": "declaration",
 			"kind": 32,
@@ -42735,14 +42809,14 @@
 				"type": "query",
 				"queryType": {
 					"type": "reference",
-					"target": 1266,
+					"target": 1267,
 					"name": "dec",
 					"package": "@primebrick/decimal"
 				}
 			}
 		},
 		{
-			"id": 1273,
+			"id": 1274,
 			"name": "fromWire",
 			"variant": "declaration",
 			"kind": 32,
@@ -42784,14 +42858,14 @@
 				"type": "query",
 				"queryType": {
 					"type": "reference",
-					"target": 1266,
+					"target": 1267,
 					"name": "dec",
 					"package": "@primebrick/decimal"
 				}
 			}
 		},
 		{
-			"id": 1274,
+			"id": 1275,
 			"name": "fromString",
 			"variant": "declaration",
 			"kind": 32,
@@ -42809,14 +42883,14 @@
 				"type": "query",
 				"queryType": {
 					"type": "reference",
-					"target": 1266,
+					"target": 1267,
 					"name": "dec",
 					"package": "@primebrick/decimal"
 				}
 			}
 		},
 		{
-			"id": 1275,
+			"id": 1276,
 			"name": "fromNumber",
 			"variant": "declaration",
 			"kind": 64,
@@ -42830,7 +42904,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1276,
+					"id": 1277,
 					"name": "fromNumber",
 					"variant": "signature",
 					"kind": 4096,
@@ -42844,7 +42918,7 @@
 					],
 					"parameters": [
 						{
-							"id": 1277,
+							"id": 1278,
 							"name": "n",
 							"variant": "param",
 							"kind": 32768,
@@ -42857,7 +42931,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 1251,
+						"target": 1252,
 						"name": "Decimal",
 						"package": "@primebrick/decimal"
 					}
@@ -42865,7 +42939,7 @@
 			]
 		},
 		{
-			"id": 1278,
+			"id": 1279,
 			"name": "fromBigInt",
 			"variant": "declaration",
 			"kind": 64,
@@ -42879,7 +42953,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1279,
+					"id": 1280,
 					"name": "fromBigInt",
 					"variant": "signature",
 					"kind": 4096,
@@ -42893,7 +42967,7 @@
 					],
 					"parameters": [
 						{
-							"id": 1280,
+							"id": 1281,
 							"name": "v",
 							"variant": "param",
 							"kind": 32768,
@@ -42904,7 +42978,7 @@
 							}
 						},
 						{
-							"id": 1281,
+							"id": 1282,
 							"name": "scale",
 							"variant": "param",
 							"kind": 32768,
@@ -42919,7 +42993,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 1251,
+						"target": 1252,
 						"name": "Decimal",
 						"package": "@primebrick/decimal"
 					}
@@ -42927,7 +43001,7 @@
 			]
 		},
 		{
-			"id": 1282,
+			"id": 1283,
 			"name": "isDecimal",
 			"variant": "declaration",
 			"kind": 64,
@@ -42941,7 +43015,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1283,
+					"id": 1284,
 					"name": "isDecimal",
 					"variant": "signature",
 					"kind": 4096,
@@ -42955,7 +43029,7 @@
 					],
 					"parameters": [
 						{
-							"id": 1284,
+							"id": 1285,
 							"name": "v",
 							"variant": "param",
 							"kind": 32768,
@@ -42972,7 +43046,7 @@
 						"asserts": false,
 						"targetType": {
 							"type": "reference",
-							"target": 1251,
+							"target": 1252,
 							"name": "Decimal",
 							"package": "@primebrick/decimal"
 						}
@@ -42981,7 +43055,7 @@
 			]
 		},
 		{
-			"id": 1285,
+			"id": 1286,
 			"name": "isPeriodic",
 			"variant": "declaration",
 			"kind": 64,
@@ -42995,7 +43069,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1286,
+					"id": 1287,
 					"name": "isPeriodic",
 					"variant": "signature",
 					"kind": 4096,
@@ -43021,14 +43095,14 @@
 					],
 					"parameters": [
 						{
-							"id": 1287,
+							"id": 1288,
 							"name": "d",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -43042,7 +43116,7 @@
 			]
 		},
 		{
-			"id": 1288,
+			"id": 1289,
 			"name": "toPG",
 			"variant": "declaration",
 			"kind": 64,
@@ -43056,7 +43130,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1289,
+					"id": 1290,
 					"name": "toPG",
 					"variant": "signature",
 					"kind": 4096,
@@ -43086,14 +43160,14 @@
 					],
 					"parameters": [
 						{
-							"id": 1290,
+							"id": 1291,
 							"name": "d",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -43107,7 +43181,7 @@
 			]
 		},
 		{
-			"id": 1291,
+			"id": 1292,
 			"name": "toWire",
 			"variant": "declaration",
 			"kind": 64,
@@ -43121,7 +43195,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1292,
+					"id": 1293,
 					"name": "toWire",
 					"variant": "signature",
 					"kind": 4096,
@@ -43151,14 +43225,14 @@
 					],
 					"parameters": [
 						{
-							"id": 1293,
+							"id": 1294,
 							"name": "d",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -43172,7 +43246,7 @@
 			]
 		},
 		{
-			"id": 1383,
+			"id": 1384,
 			"name": "DecimalError",
 			"variant": "declaration",
 			"kind": 128,
@@ -43187,7 +43261,7 @@
 			},
 			"children": [
 				{
-					"id": 1388,
+					"id": 1389,
 					"name": "code",
 					"variant": "declaration",
 					"kind": 1024,
@@ -43228,7 +43302,7 @@
 					}
 				},
 				{
-					"id": 1384,
+					"id": 1385,
 					"name": "constructor",
 					"variant": "declaration",
 					"kind": 512,
@@ -43242,7 +43316,7 @@
 					],
 					"signatures": [
 						{
-							"id": 1385,
+							"id": 1386,
 							"name": "DecimalError",
 							"variant": "signature",
 							"kind": 16384,
@@ -43256,7 +43330,7 @@
 							],
 							"parameters": [
 								{
-									"id": 1386,
+									"id": 1387,
 									"name": "code",
 									"variant": "param",
 									"kind": 32768,
@@ -43288,7 +43362,7 @@
 									}
 								},
 								{
-									"id": 1387,
+									"id": 1388,
 									"name": "message",
 									"variant": "param",
 									"kind": 32768,
@@ -43301,7 +43375,7 @@
 							],
 							"type": {
 								"type": "reference",
-								"target": 1383,
+								"target": 1384,
 								"name": "DecimalError",
 								"package": "@primebrick/decimal"
 							},
@@ -43321,7 +43395,7 @@
 					}
 				},
 				{
-					"id": 1392,
+					"id": 1393,
 					"name": "cause",
 					"variant": "declaration",
 					"kind": 1024,
@@ -43348,7 +43422,7 @@
 					}
 				},
 				{
-					"id": 1389,
+					"id": 1390,
 					"name": "name",
 					"variant": "declaration",
 					"kind": 1024,
@@ -43374,7 +43448,7 @@
 					}
 				},
 				{
-					"id": 1390,
+					"id": 1391,
 					"name": "message",
 					"variant": "declaration",
 					"kind": 1024,
@@ -43400,7 +43474,7 @@
 					}
 				},
 				{
-					"id": 1391,
+					"id": 1392,
 					"name": "stack",
 					"variant": "declaration",
 					"kind": 1024,
@@ -43431,17 +43505,17 @@
 				{
 					"title": "Constructors",
 					"children": [
-						1384
+						1385
 					]
 				},
 				{
 					"title": "Properties",
 					"children": [
-						1388,
-						1392,
 						1389,
+						1393,
 						1390,
-						1391
+						1391,
+						1392
 					]
 				}
 			],
@@ -43466,7 +43540,7 @@
 			]
 		},
 		{
-			"id": 1356,
+			"id": 1357,
 			"name": "setScale",
 			"variant": "reference",
 			"kind": 4194304,
@@ -43478,10 +43552,10 @@
 					"character": 90
 				}
 			],
-			"target": 1351
+			"target": 1352
 		},
 		{
-			"id": 1382,
+			"id": 1383,
 			"name": "RoundingMode",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -43528,7 +43602,7 @@
 			}
 		},
 		{
-			"id": 1381,
+			"id": 1382,
 			"name": "NUMERIC_MIN_SIG_DIGITS",
 			"variant": "declaration",
 			"kind": 32,
@@ -43581,7 +43655,7 @@
 			"defaultValue": "16"
 		},
 		{
-			"id": 1378,
+			"id": 1379,
 			"name": "ZERO",
 			"variant": "declaration",
 			"kind": 32,
@@ -43597,13 +43671,13 @@
 			],
 			"type": {
 				"type": "reference",
-				"target": 1251,
+				"target": 1252,
 				"name": "Decimal",
 				"package": "@primebrick/decimal"
 			}
 		},
 		{
-			"id": 1379,
+			"id": 1380,
 			"name": "ONE",
 			"variant": "declaration",
 			"kind": 32,
@@ -43619,13 +43693,13 @@
 			],
 			"type": {
 				"type": "reference",
-				"target": 1251,
+				"target": 1252,
 				"name": "Decimal",
 				"package": "@primebrick/decimal"
 			}
 		},
 		{
-			"id": 1380,
+			"id": 1381,
 			"name": "TEN",
 			"variant": "declaration",
 			"kind": 32,
@@ -43641,13 +43715,13 @@
 			],
 			"type": {
 				"type": "reference",
-				"target": 1251,
+				"target": 1252,
 				"name": "Decimal",
 				"package": "@primebrick/decimal"
 			}
 		},
 		{
-			"id": 1351,
+			"id": 1352,
 			"name": "rescale",
 			"variant": "declaration",
 			"kind": 64,
@@ -43661,7 +43735,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1352,
+					"id": 1353,
 					"name": "rescale",
 					"variant": "signature",
 					"kind": 4096,
@@ -43723,20 +43797,20 @@
 					],
 					"parameters": [
 						{
-							"id": 1353,
+							"id": 1354,
 							"name": "d",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
 						},
 						{
-							"id": 1354,
+							"id": 1355,
 							"name": "newScale",
 							"variant": "param",
 							"kind": 32768,
@@ -43747,7 +43821,7 @@
 							}
 						},
 						{
-							"id": 1355,
+							"id": 1356,
 							"name": "mode",
 							"variant": "param",
 							"kind": 32768,
@@ -43756,7 +43830,7 @@
 							},
 							"type": {
 								"type": "reference",
-								"target": 1382,
+								"target": 1383,
 								"name": "RoundingMode",
 								"package": "@primebrick/decimal"
 							}
@@ -43764,7 +43838,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 1251,
+						"target": 1252,
 						"name": "Decimal",
 						"package": "@primebrick/decimal"
 					}
@@ -43772,7 +43846,7 @@
 			]
 		},
 		{
-			"id": 1357,
+			"id": 1358,
 			"name": "normalize",
 			"variant": "declaration",
 			"kind": 64,
@@ -43786,7 +43860,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1358,
+					"id": 1359,
 					"name": "normalize",
 					"variant": "signature",
 					"kind": 4096,
@@ -43840,14 +43914,14 @@
 					],
 					"parameters": [
 						{
-							"id": 1359,
+							"id": 1360,
 							"name": "d",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -43855,7 +43929,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 1251,
+						"target": 1252,
 						"name": "Decimal",
 						"package": "@primebrick/decimal"
 					}
@@ -43863,7 +43937,7 @@
 			]
 		},
 		{
-			"id": 1360,
+			"id": 1361,
 			"name": "round",
 			"variant": "declaration",
 			"kind": 64,
@@ -43877,7 +43951,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1361,
+					"id": 1362,
 					"name": "round",
 					"variant": "signature",
 					"kind": 4096,
@@ -43915,20 +43989,20 @@
 					],
 					"parameters": [
 						{
-							"id": 1362,
+							"id": 1363,
 							"name": "d",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
 						},
 						{
-							"id": 1363,
+							"id": 1364,
 							"name": "scale",
 							"variant": "param",
 							"kind": 32768,
@@ -43939,7 +44013,7 @@
 							}
 						},
 						{
-							"id": 1364,
+							"id": 1365,
 							"name": "mode",
 							"variant": "param",
 							"kind": 32768,
@@ -43948,7 +44022,7 @@
 							},
 							"type": {
 								"type": "reference",
-								"target": 1382,
+								"target": 1383,
 								"name": "RoundingMode",
 								"package": "@primebrick/decimal"
 							}
@@ -43956,7 +44030,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 1251,
+						"target": 1252,
 						"name": "Decimal",
 						"package": "@primebrick/decimal"
 					}
@@ -43964,7 +44038,7 @@
 			]
 		},
 		{
-			"id": 1365,
+			"id": 1366,
 			"name": "trunc",
 			"variant": "declaration",
 			"kind": 64,
@@ -43978,7 +44052,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1366,
+					"id": 1367,
 					"name": "trunc",
 					"variant": "signature",
 					"kind": 4096,
@@ -44000,14 +44074,14 @@
 					],
 					"parameters": [
 						{
-							"id": 1367,
+							"id": 1368,
 							"name": "d",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -44015,7 +44089,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 1251,
+						"target": 1252,
 						"name": "Decimal",
 						"package": "@primebrick/decimal"
 					}
@@ -44023,7 +44097,7 @@
 			]
 		},
 		{
-			"id": 1368,
+			"id": 1369,
 			"name": "floor",
 			"variant": "declaration",
 			"kind": 64,
@@ -44037,7 +44111,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1369,
+					"id": 1370,
 					"name": "floor",
 					"variant": "signature",
 					"kind": 4096,
@@ -44067,14 +44141,14 @@
 					],
 					"parameters": [
 						{
-							"id": 1370,
+							"id": 1371,
 							"name": "d",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -44082,7 +44156,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 1251,
+						"target": 1252,
 						"name": "Decimal",
 						"package": "@primebrick/decimal"
 					}
@@ -44090,7 +44164,7 @@
 			]
 		},
 		{
-			"id": 1371,
+			"id": 1372,
 			"name": "ceil",
 			"variant": "declaration",
 			"kind": 64,
@@ -44104,7 +44178,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1372,
+					"id": 1373,
 					"name": "ceil",
 					"variant": "signature",
 					"kind": 4096,
@@ -44134,14 +44208,14 @@
 					],
 					"parameters": [
 						{
-							"id": 1373,
+							"id": 1374,
 							"name": "d",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -44149,7 +44223,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 1251,
+						"target": 1252,
 						"name": "Decimal",
 						"package": "@primebrick/decimal"
 					}
@@ -44157,7 +44231,7 @@
 			]
 		},
 		{
-			"id": 1298,
+			"id": 1299,
 			"name": "add",
 			"variant": "declaration",
 			"kind": 64,
@@ -44171,7 +44245,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1299,
+					"id": 1300,
 					"name": "add",
 					"variant": "signature",
 					"kind": 4096,
@@ -44185,27 +44259,27 @@
 					],
 					"parameters": [
 						{
-							"id": 1300,
+							"id": 1301,
 							"name": "a",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
 						},
 						{
-							"id": 1301,
+							"id": 1302,
 							"name": "b",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -44213,7 +44287,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 1251,
+						"target": 1252,
 						"name": "Decimal",
 						"package": "@primebrick/decimal"
 					}
@@ -44221,7 +44295,7 @@
 			]
 		},
 		{
-			"id": 1302,
+			"id": 1303,
 			"name": "sub",
 			"variant": "declaration",
 			"kind": 64,
@@ -44235,7 +44309,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1303,
+					"id": 1304,
 					"name": "sub",
 					"variant": "signature",
 					"kind": 4096,
@@ -44249,27 +44323,27 @@
 					],
 					"parameters": [
 						{
-							"id": 1304,
+							"id": 1305,
 							"name": "a",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
 						},
 						{
-							"id": 1305,
+							"id": 1306,
 							"name": "b",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -44277,7 +44351,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 1251,
+						"target": 1252,
 						"name": "Decimal",
 						"package": "@primebrick/decimal"
 					}
@@ -44285,7 +44359,7 @@
 			]
 		},
 		{
-			"id": 1306,
+			"id": 1307,
 			"name": "mul",
 			"variant": "declaration",
 			"kind": 64,
@@ -44299,7 +44373,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1307,
+					"id": 1308,
 					"name": "mul",
 					"variant": "signature",
 					"kind": 4096,
@@ -44313,27 +44387,27 @@
 					],
 					"parameters": [
 						{
-							"id": 1308,
+							"id": 1309,
 							"name": "a",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
 						},
 						{
-							"id": 1309,
+							"id": 1310,
 							"name": "b",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -44341,7 +44415,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 1251,
+						"target": 1252,
 						"name": "Decimal",
 						"package": "@primebrick/decimal"
 					}
@@ -44349,7 +44423,7 @@
 			]
 		},
 		{
-			"id": 1322,
+			"id": 1323,
 			"name": "neg",
 			"variant": "declaration",
 			"kind": 64,
@@ -44363,7 +44437,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1323,
+					"id": 1324,
 					"name": "neg",
 					"variant": "signature",
 					"kind": 4096,
@@ -44377,14 +44451,14 @@
 					],
 					"parameters": [
 						{
-							"id": 1324,
+							"id": 1325,
 							"name": "d",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -44392,7 +44466,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 1251,
+						"target": 1252,
 						"name": "Decimal",
 						"package": "@primebrick/decimal"
 					}
@@ -44400,7 +44474,7 @@
 			]
 		},
 		{
-			"id": 1325,
+			"id": 1326,
 			"name": "abs",
 			"variant": "declaration",
 			"kind": 64,
@@ -44414,7 +44488,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1326,
+					"id": 1327,
 					"name": "abs",
 					"variant": "signature",
 					"kind": 4096,
@@ -44428,14 +44502,14 @@
 					],
 					"parameters": [
 						{
-							"id": 1327,
+							"id": 1328,
 							"name": "d",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -44443,7 +44517,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 1251,
+						"target": 1252,
 						"name": "Decimal",
 						"package": "@primebrick/decimal"
 					}
@@ -44451,7 +44525,7 @@
 			]
 		},
 		{
-			"id": 1374,
+			"id": 1375,
 			"name": "pgDivScale",
 			"variant": "declaration",
 			"kind": 64,
@@ -44465,7 +44539,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1375,
+					"id": 1376,
 					"name": "pgDivScale",
 					"variant": "signature",
 					"kind": 4096,
@@ -44551,27 +44625,27 @@
 					],
 					"parameters": [
 						{
-							"id": 1376,
+							"id": 1377,
 							"name": "a",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
 						},
 						{
-							"id": 1377,
+							"id": 1378,
 							"name": "b",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -44585,7 +44659,7 @@
 			]
 		},
 		{
-			"id": 1310,
+			"id": 1311,
 			"name": "div",
 			"variant": "declaration",
 			"kind": 64,
@@ -44599,7 +44673,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1311,
+					"id": 1312,
 					"name": "div",
 					"variant": "signature",
 					"kind": 4096,
@@ -44689,33 +44763,33 @@
 					],
 					"parameters": [
 						{
-							"id": 1312,
+							"id": 1313,
 							"name": "a",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
-								"name": "DecimalInput",
-								"package": "@primebrick/decimal"
-							}
-						},
-						{
-							"id": 1313,
-							"name": "b",
-							"variant": "param",
-							"kind": 32768,
-							"flags": {},
-							"type": {
-								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
 						},
 						{
 							"id": 1314,
+							"name": "b",
+							"variant": "param",
+							"kind": 32768,
+							"flags": {},
+							"type": {
+								"type": "reference",
+								"target": 1298,
+								"name": "DecimalInput",
+								"package": "@primebrick/decimal"
+							}
+						},
+						{
+							"id": 1315,
 							"name": "opts",
 							"variant": "param",
 							"kind": 32768,
@@ -44732,14 +44806,14 @@
 									{
 										"type": "reflection",
 										"declaration": {
-											"id": 1315,
+											"id": 1316,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 1316,
+													"id": 1317,
 													"name": "scale",
 													"variant": "declaration",
 													"kind": 1024,
@@ -44759,7 +44833,7 @@
 													}
 												},
 												{
-													"id": 1317,
+													"id": 1318,
 													"name": "rounding",
 													"variant": "declaration",
 													"kind": 1024,
@@ -44775,7 +44849,7 @@
 													],
 													"type": {
 														"type": "reference",
-														"target": 1382,
+														"target": 1383,
 														"name": "RoundingMode",
 														"package": "@primebrick/decimal"
 													}
@@ -44785,8 +44859,8 @@
 												{
 													"title": "Properties",
 													"children": [
-														1316,
-														1317
+														1317,
+														1318
 													]
 												}
 											]
@@ -44798,7 +44872,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 1251,
+						"target": 1252,
 						"name": "Decimal",
 						"package": "@primebrick/decimal"
 					}
@@ -44806,7 +44880,7 @@
 			]
 		},
 		{
-			"id": 1318,
+			"id": 1319,
 			"name": "mod",
 			"variant": "declaration",
 			"kind": 64,
@@ -44820,7 +44894,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1319,
+					"id": 1320,
 					"name": "mod",
 					"variant": "signature",
 					"kind": 4096,
@@ -44846,27 +44920,27 @@
 					],
 					"parameters": [
 						{
-							"id": 1320,
+							"id": 1321,
 							"name": "a",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
 						},
 						{
-							"id": 1321,
+							"id": 1322,
 							"name": "b",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -44874,7 +44948,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 1251,
+						"target": 1252,
 						"name": "Decimal",
 						"package": "@primebrick/decimal"
 					}
@@ -44882,7 +44956,7 @@
 			]
 		},
 		{
-			"id": 1328,
+			"id": 1329,
 			"name": "cmp",
 			"variant": "declaration",
 			"kind": 64,
@@ -44896,7 +44970,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1329,
+					"id": 1330,
 					"name": "cmp",
 					"variant": "signature",
 					"kind": 4096,
@@ -44926,27 +45000,27 @@
 					],
 					"parameters": [
 						{
-							"id": 1330,
+							"id": 1331,
 							"name": "a",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
 						},
 						{
-							"id": 1331,
+							"id": 1332,
 							"name": "b",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -44973,7 +45047,7 @@
 			]
 		},
 		{
-			"id": 1332,
+			"id": 1333,
 			"name": "eq",
 			"variant": "declaration",
 			"kind": 64,
@@ -44987,7 +45061,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1333,
+					"id": 1334,
 					"name": "eq",
 					"variant": "signature",
 					"kind": 4096,
@@ -45025,27 +45099,27 @@
 					],
 					"parameters": [
 						{
-							"id": 1334,
+							"id": 1335,
 							"name": "a",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
 						},
 						{
-							"id": 1335,
+							"id": 1336,
 							"name": "b",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -45059,7 +45133,7 @@
 			]
 		},
 		{
-			"id": 1336,
+			"id": 1337,
 			"name": "strictEq",
 			"variant": "declaration",
 			"kind": 64,
@@ -45073,7 +45147,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1337,
+					"id": 1338,
 					"name": "strictEq",
 					"variant": "signature",
 					"kind": 4096,
@@ -45111,27 +45185,27 @@
 					],
 					"parameters": [
 						{
-							"id": 1338,
+							"id": 1339,
 							"name": "a",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
 						},
 						{
-							"id": 1339,
+							"id": 1340,
 							"name": "b",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -45145,7 +45219,7 @@
 			]
 		},
 		{
-			"id": 1340,
+			"id": 1341,
 			"name": "signum",
 			"variant": "declaration",
 			"kind": 64,
@@ -45159,7 +45233,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1341,
+					"id": 1342,
 					"name": "signum",
 					"variant": "signature",
 					"kind": 4096,
@@ -45173,14 +45247,14 @@
 					],
 					"parameters": [
 						{
-							"id": 1342,
+							"id": 1343,
 							"name": "d",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -45207,7 +45281,7 @@
 			]
 		},
 		{
-			"id": 1343,
+			"id": 1344,
 			"name": "min",
 			"variant": "declaration",
 			"kind": 64,
@@ -45221,7 +45295,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1344,
+					"id": 1345,
 					"name": "min",
 					"variant": "signature",
 					"kind": 4096,
@@ -45235,27 +45309,27 @@
 					],
 					"parameters": [
 						{
-							"id": 1345,
+							"id": 1346,
 							"name": "a",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
 						},
 						{
-							"id": 1346,
+							"id": 1347,
 							"name": "b",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -45263,7 +45337,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 1251,
+						"target": 1252,
 						"name": "Decimal",
 						"package": "@primebrick/decimal"
 					}
@@ -45271,7 +45345,7 @@
 			]
 		},
 		{
-			"id": 1347,
+			"id": 1348,
 			"name": "max",
 			"variant": "declaration",
 			"kind": 64,
@@ -45285,7 +45359,7 @@
 			],
 			"signatures": [
 				{
-					"id": 1348,
+					"id": 1349,
 					"name": "max",
 					"variant": "signature",
 					"kind": 4096,
@@ -45299,27 +45373,27 @@
 					],
 					"parameters": [
 						{
-							"id": 1349,
+							"id": 1350,
 							"name": "a",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
 						},
 						{
-							"id": 1350,
+							"id": 1351,
 							"name": "b",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1297,
+								"target": 1298,
 								"name": "DecimalInput",
 								"package": "@primebrick/decimal"
 							}
@@ -45327,7 +45401,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 1251,
+						"target": 1252,
 						"name": "Decimal",
 						"package": "@primebrick/decimal"
 					}
@@ -45339,8 +45413,8 @@
 		{
 			"title": "Classes",
 			"children": [
-				1251,
-				1383
+				1252,
+				1384
 			]
 		},
 		{
@@ -45409,8 +45483,8 @@
 				251,
 				324,
 				1208,
-				1242,
-				1247,
+				1243,
+				1248,
 				331,
 				332,
 				339,
@@ -45471,8 +45545,8 @@
 				882,
 				892,
 				893,
-				1297,
-				1382
+				1298,
+				1383
 			]
 		},
 		{
@@ -45498,10 +45572,10 @@
 				1226,
 				1230,
 				1234,
-				1240,
 				1241,
-				1393,
-				1246,
+				1242,
+				1394,
+				1247,
 				16,
 				635,
 				636,
@@ -45529,13 +45603,13 @@
 				870,
 				872,
 				873,
-				1272,
 				1273,
 				1274,
-				1381,
-				1378,
+				1275,
+				1382,
 				1379,
-				1380
+				1380,
+				1381
 			]
 		},
 		{
@@ -45599,7 +45673,7 @@
 				914,
 				918,
 				922,
-				1243,
+				1244,
 				345,
 				1,
 				4,
@@ -45636,7 +45710,7 @@
 				903,
 				906,
 				909,
-				1248,
+				1249,
 				847,
 				850,
 				853,
@@ -45644,41 +45718,41 @@
 				861,
 				864,
 				867,
-				1294,
-				1269,
-				1266,
-				1275,
-				1278,
-				1282,
-				1285,
-				1288,
-				1291,
-				1351,
-				1357,
-				1360,
-				1365,
-				1368,
-				1371,
-				1298,
-				1302,
-				1306,
-				1322,
-				1325,
-				1374,
-				1310,
-				1318,
-				1328,
-				1332,
-				1336,
-				1340,
-				1343,
-				1347
+				1295,
+				1270,
+				1267,
+				1276,
+				1279,
+				1283,
+				1286,
+				1289,
+				1292,
+				1352,
+				1358,
+				1361,
+				1366,
+				1369,
+				1372,
+				1299,
+				1303,
+				1307,
+				1323,
+				1326,
+				1375,
+				1311,
+				1319,
+				1329,
+				1333,
+				1337,
+				1341,
+				1344,
+				1348
 			]
 		},
 		{
 			"title": "References",
 			"children": [
-				1356
+				1357
 			]
 		}
 	],
@@ -51743,22 +51817,22 @@
 		"1240": {
 			"packageName": "@primebrick/core",
 			"packagePath": "src/field-validation.ts",
-			"qualifiedName": "JOB_TRIGGER_RUN_AS_VOCAB"
+			"qualifiedName": "CheckEntityFieldsOptions.existing"
 		},
 		"1241": {
 			"packageName": "@primebrick/core",
 			"packagePath": "src/field-validation.ts",
-			"qualifiedName": "SEQUENCE_REVIVE_SLOTS"
+			"qualifiedName": "JOB_TRIGGER_RUN_AS_VOCAB"
 		},
 		"1242": {
 			"packageName": "@primebrick/core",
 			"packagePath": "src/field-validation.ts",
-			"qualifiedName": "SequenceReviveSlot"
+			"qualifiedName": "SEQUENCE_REVIVE_SLOTS"
 		},
 		"1243": {
 			"packageName": "@primebrick/core",
-			"packagePath": "src/languages.ts",
-			"qualifiedName": "isSupportedLanguage"
+			"packagePath": "src/field-validation.ts",
+			"qualifiedName": "SequenceReviveSlot"
 		},
 		"1244": {
 			"packageName": "@primebrick/core",
@@ -51768,22 +51842,22 @@
 		"1245": {
 			"packageName": "@primebrick/core",
 			"packagePath": "src/languages.ts",
-			"qualifiedName": "tag"
+			"qualifiedName": "isSupportedLanguage"
 		},
 		"1246": {
 			"packageName": "@primebrick/core",
 			"packagePath": "src/languages.ts",
-			"qualifiedName": "SUPPORTED_LANGUAGES"
+			"qualifiedName": "tag"
 		},
 		"1247": {
 			"packageName": "@primebrick/core",
 			"packagePath": "src/languages.ts",
-			"qualifiedName": "SupportedLanguage"
+			"qualifiedName": "SUPPORTED_LANGUAGES"
 		},
 		"1248": {
 			"packageName": "@primebrick/core",
-			"packagePath": "src/uuid.ts",
-			"qualifiedName": "isUUID"
+			"packagePath": "src/languages.ts",
+			"qualifiedName": "SupportedLanguage"
 		},
 		"1249": {
 			"packageName": "@primebrick/core",
@@ -51793,57 +51867,57 @@
 		"1250": {
 			"packageName": "@primebrick/core",
 			"packagePath": "src/uuid.ts",
-			"qualifiedName": "v"
+			"qualifiedName": "isUUID"
 		},
 		"1251": {
-			"packageName": "@primebrick/decimal",
-			"packagePath": "src/decimal.ts",
-			"qualifiedName": "Decimal"
+			"packageName": "@primebrick/core",
+			"packagePath": "src/uuid.ts",
+			"qualifiedName": "v"
 		},
 		"1252": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "Decimal.__constructor"
+			"qualifiedName": "Decimal"
 		},
 		"1253": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "Decimal"
+			"qualifiedName": "Decimal.__constructor"
 		},
 		"1254": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "v"
+			"qualifiedName": "Decimal"
 		},
 		"1255": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "scale"
+			"qualifiedName": "v"
 		},
 		"1256": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "periodic"
+			"qualifiedName": "scale"
 		},
 		"1257": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "Decimal.v"
+			"qualifiedName": "periodic"
 		},
 		"1258": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "Decimal.scale"
+			"qualifiedName": "Decimal.v"
 		},
 		"1259": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "Decimal.periodic"
+			"qualifiedName": "Decimal.scale"
 		},
 		"1260": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "Decimal.toString"
+			"qualifiedName": "Decimal.periodic"
 		},
 		"1261": {
 			"packageName": "@primebrick/decimal",
@@ -51853,7 +51927,7 @@
 		"1262": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "Decimal.toJSON"
+			"qualifiedName": "Decimal.toString"
 		},
 		"1263": {
 			"packageName": "@primebrick/decimal",
@@ -51863,7 +51937,7 @@
 		"1264": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "Decimal.toNumber"
+			"qualifiedName": "Decimal.toJSON"
 		},
 		"1265": {
 			"packageName": "@primebrick/decimal",
@@ -51873,7 +51947,7 @@
 		"1266": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "dec"
+			"qualifiedName": "Decimal.toNumber"
 		},
 		"1267": {
 			"packageName": "@primebrick/decimal",
@@ -51883,12 +51957,12 @@
 		"1268": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "input"
+			"qualifiedName": "dec"
 		},
 		"1269": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "parseDecimal"
+			"qualifiedName": "input"
 		},
 		"1270": {
 			"packageName": "@primebrick/decimal",
@@ -51898,27 +51972,27 @@
 		"1271": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "input"
+			"qualifiedName": "parseDecimal"
 		},
 		"1272": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "fromPG"
+			"qualifiedName": "input"
 		},
 		"1273": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "fromWire"
+			"qualifiedName": "fromPG"
 		},
 		"1274": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "fromString"
+			"qualifiedName": "fromWire"
 		},
 		"1275": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "fromNumber"
+			"qualifiedName": "fromString"
 		},
 		"1276": {
 			"packageName": "@primebrick/decimal",
@@ -51928,12 +52002,12 @@
 		"1277": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "n"
+			"qualifiedName": "fromNumber"
 		},
 		"1278": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "fromBigInt"
+			"qualifiedName": "n"
 		},
 		"1279": {
 			"packageName": "@primebrick/decimal",
@@ -51943,17 +52017,17 @@
 		"1280": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "v"
+			"qualifiedName": "fromBigInt"
 		},
 		"1281": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "scale"
+			"qualifiedName": "v"
 		},
 		"1282": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "isDecimal"
+			"qualifiedName": "scale"
 		},
 		"1283": {
 			"packageName": "@primebrick/decimal",
@@ -51963,12 +52037,12 @@
 		"1284": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "v"
+			"qualifiedName": "isDecimal"
 		},
 		"1285": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "isPeriodic"
+			"qualifiedName": "v"
 		},
 		"1286": {
 			"packageName": "@primebrick/decimal",
@@ -51978,12 +52052,12 @@
 		"1287": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "d"
+			"qualifiedName": "isPeriodic"
 		},
 		"1288": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "toPG"
+			"qualifiedName": "d"
 		},
 		"1289": {
 			"packageName": "@primebrick/decimal",
@@ -51993,12 +52067,12 @@
 		"1290": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "d"
+			"qualifiedName": "toPG"
 		},
 		"1291": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "toWire"
+			"qualifiedName": "d"
 		},
 		"1292": {
 			"packageName": "@primebrick/decimal",
@@ -52008,12 +52082,12 @@
 		"1293": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "d"
+			"qualifiedName": "toWire"
 		},
 		"1294": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "pow10"
+			"qualifiedName": "d"
 		},
 		"1295": {
 			"packageName": "@primebrick/decimal",
@@ -52023,17 +52097,17 @@
 		"1296": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "n"
+			"qualifiedName": "pow10"
 		},
 		"1297": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/decimal.ts",
-			"qualifiedName": "DecimalInput"
+			"qualifiedName": "n"
 		},
 		"1298": {
 			"packageName": "@primebrick/decimal",
-			"packagePath": "src/ops.ts",
-			"qualifiedName": "add"
+			"packagePath": "src/decimal.ts",
+			"qualifiedName": "DecimalInput"
 		},
 		"1299": {
 			"packageName": "@primebrick/decimal",
@@ -52043,17 +52117,17 @@
 		"1300": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "a"
+			"qualifiedName": "add"
 		},
 		"1301": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "b"
+			"qualifiedName": "a"
 		},
 		"1302": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "sub"
+			"qualifiedName": "b"
 		},
 		"1303": {
 			"packageName": "@primebrick/decimal",
@@ -52063,17 +52137,17 @@
 		"1304": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "a"
+			"qualifiedName": "sub"
 		},
 		"1305": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "b"
+			"qualifiedName": "a"
 		},
 		"1306": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "mul"
+			"qualifiedName": "b"
 		},
 		"1307": {
 			"packageName": "@primebrick/decimal",
@@ -52083,17 +52157,17 @@
 		"1308": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "a"
+			"qualifiedName": "mul"
 		},
 		"1309": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "b"
+			"qualifiedName": "a"
 		},
 		"1310": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "div"
+			"qualifiedName": "b"
 		},
 		"1311": {
 			"packageName": "@primebrick/decimal",
@@ -52103,37 +52177,37 @@
 		"1312": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "a"
+			"qualifiedName": "div"
 		},
 		"1313": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "b"
+			"qualifiedName": "a"
 		},
 		"1314": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "opts"
+			"qualifiedName": "b"
 		},
 		"1315": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "opts"
 		},
 		"1316": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "__type.scale"
+			"qualifiedName": "__type"
 		},
 		"1317": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "__type.rounding"
+			"qualifiedName": "__type.scale"
 		},
 		"1318": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "mod"
+			"qualifiedName": "__type.rounding"
 		},
 		"1319": {
 			"packageName": "@primebrick/decimal",
@@ -52143,17 +52217,17 @@
 		"1320": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "a"
+			"qualifiedName": "mod"
 		},
 		"1321": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "b"
+			"qualifiedName": "a"
 		},
 		"1322": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "neg"
+			"qualifiedName": "b"
 		},
 		"1323": {
 			"packageName": "@primebrick/decimal",
@@ -52163,12 +52237,12 @@
 		"1324": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "d"
+			"qualifiedName": "neg"
 		},
 		"1325": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "abs"
+			"qualifiedName": "d"
 		},
 		"1326": {
 			"packageName": "@primebrick/decimal",
@@ -52178,12 +52252,12 @@
 		"1327": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "d"
+			"qualifiedName": "abs"
 		},
 		"1328": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "cmp"
+			"qualifiedName": "d"
 		},
 		"1329": {
 			"packageName": "@primebrick/decimal",
@@ -52193,17 +52267,17 @@
 		"1330": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "a"
+			"qualifiedName": "cmp"
 		},
 		"1331": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "b"
+			"qualifiedName": "a"
 		},
 		"1332": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "eq"
+			"qualifiedName": "b"
 		},
 		"1333": {
 			"packageName": "@primebrick/decimal",
@@ -52213,17 +52287,17 @@
 		"1334": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "a"
+			"qualifiedName": "eq"
 		},
 		"1335": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "b"
+			"qualifiedName": "a"
 		},
 		"1336": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "strictEq"
+			"qualifiedName": "b"
 		},
 		"1337": {
 			"packageName": "@primebrick/decimal",
@@ -52233,17 +52307,17 @@
 		"1338": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "a"
+			"qualifiedName": "strictEq"
 		},
 		"1339": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "b"
+			"qualifiedName": "a"
 		},
 		"1340": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "signum"
+			"qualifiedName": "b"
 		},
 		"1341": {
 			"packageName": "@primebrick/decimal",
@@ -52253,12 +52327,12 @@
 		"1342": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "d"
+			"qualifiedName": "signum"
 		},
 		"1343": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "min"
+			"qualifiedName": "d"
 		},
 		"1344": {
 			"packageName": "@primebrick/decimal",
@@ -52268,17 +52342,17 @@
 		"1345": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "a"
+			"qualifiedName": "min"
 		},
 		"1346": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "b"
+			"qualifiedName": "a"
 		},
 		"1347": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "max"
+			"qualifiedName": "b"
 		},
 		"1348": {
 			"packageName": "@primebrick/decimal",
@@ -52288,17 +52362,17 @@
 		"1349": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "a"
+			"qualifiedName": "max"
 		},
 		"1350": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "b"
+			"qualifiedName": "a"
 		},
 		"1351": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "rescale"
+			"qualifiedName": "b"
 		},
 		"1352": {
 			"packageName": "@primebrick/decimal",
@@ -52308,27 +52382,27 @@
 		"1353": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "d"
+			"qualifiedName": "rescale"
 		},
 		"1354": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "newScale"
+			"qualifiedName": "d"
 		},
 		"1355": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "mode"
+			"qualifiedName": "newScale"
 		},
 		"1356": {
 			"packageName": "@primebrick/decimal",
-			"packagePath": "src/index.ts",
-			"qualifiedName": "setScale"
+			"packagePath": "src/ops.ts",
+			"qualifiedName": "mode"
 		},
 		"1357": {
 			"packageName": "@primebrick/decimal",
-			"packagePath": "src/ops.ts",
-			"qualifiedName": "normalize"
+			"packagePath": "src/index.ts",
+			"qualifiedName": "setScale"
 		},
 		"1358": {
 			"packageName": "@primebrick/decimal",
@@ -52338,12 +52412,12 @@
 		"1359": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "d"
+			"qualifiedName": "normalize"
 		},
 		"1360": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "round"
+			"qualifiedName": "d"
 		},
 		"1361": {
 			"packageName": "@primebrick/decimal",
@@ -52353,22 +52427,22 @@
 		"1362": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "d"
+			"qualifiedName": "round"
 		},
 		"1363": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "scale"
+			"qualifiedName": "d"
 		},
 		"1364": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "mode"
+			"qualifiedName": "scale"
 		},
 		"1365": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "trunc"
+			"qualifiedName": "mode"
 		},
 		"1366": {
 			"packageName": "@primebrick/decimal",
@@ -52378,12 +52452,12 @@
 		"1367": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "d"
+			"qualifiedName": "trunc"
 		},
 		"1368": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "floor"
+			"qualifiedName": "d"
 		},
 		"1369": {
 			"packageName": "@primebrick/decimal",
@@ -52393,12 +52467,12 @@
 		"1370": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "d"
+			"qualifiedName": "floor"
 		},
 		"1371": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "ceil"
+			"qualifiedName": "d"
 		},
 		"1372": {
 			"packageName": "@primebrick/decimal",
@@ -52408,12 +52482,12 @@
 		"1373": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "d"
+			"qualifiedName": "ceil"
 		},
 		"1374": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "pgDivScale"
+			"qualifiedName": "d"
 		},
 		"1375": {
 			"packageName": "@primebrick/decimal",
@@ -52423,109 +52497,114 @@
 		"1376": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "a"
+			"qualifiedName": "pgDivScale"
 		},
 		"1377": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "b"
+			"qualifiedName": "a"
 		},
 		"1378": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "ZERO"
+			"qualifiedName": "b"
 		},
 		"1379": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "ONE"
+			"qualifiedName": "ZERO"
 		},
 		"1380": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "TEN"
+			"qualifiedName": "ONE"
 		},
 		"1381": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "NUMERIC_MIN_SIG_DIGITS"
+			"qualifiedName": "TEN"
 		},
 		"1382": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/ops.ts",
-			"qualifiedName": "RoundingMode"
+			"qualifiedName": "NUMERIC_MIN_SIG_DIGITS"
 		},
 		"1383": {
 			"packageName": "@primebrick/decimal",
-			"packagePath": "src/errors.ts",
-			"qualifiedName": "DecimalError"
+			"packagePath": "src/ops.ts",
+			"qualifiedName": "RoundingMode"
 		},
 		"1384": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/errors.ts",
-			"qualifiedName": "DecimalError.__constructor"
+			"qualifiedName": "DecimalError"
 		},
 		"1385": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/errors.ts",
-			"qualifiedName": "DecimalError"
+			"qualifiedName": "DecimalError.__constructor"
 		},
 		"1386": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/errors.ts",
-			"qualifiedName": "code"
+			"qualifiedName": "DecimalError"
 		},
 		"1387": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/errors.ts",
-			"qualifiedName": "message"
+			"qualifiedName": "code"
 		},
 		"1388": {
 			"packageName": "@primebrick/decimal",
 			"packagePath": "src/errors.ts",
-			"qualifiedName": "DecimalError.code"
+			"qualifiedName": "message"
 		},
 		"1389": {
-			"packageName": "typescript",
-			"packagePath": "lib/lib.es5.d.ts",
-			"qualifiedName": "Error.name"
+			"packageName": "@primebrick/decimal",
+			"packagePath": "src/errors.ts",
+			"qualifiedName": "DecimalError.code"
 		},
 		"1390": {
 			"packageName": "typescript",
 			"packagePath": "lib/lib.es5.d.ts",
-			"qualifiedName": "Error.message"
+			"qualifiedName": "Error.name"
 		},
 		"1391": {
 			"packageName": "typescript",
 			"packagePath": "lib/lib.es5.d.ts",
-			"qualifiedName": "Error.stack"
+			"qualifiedName": "Error.message"
 		},
 		"1392": {
+			"packageName": "typescript",
+			"packagePath": "lib/lib.es5.d.ts",
+			"qualifiedName": "Error.stack"
+		},
+		"1393": {
 			"packageName": "typescript",
 			"packagePath": "lib/lib.es2022.error.d.ts",
 			"qualifiedName": "Error.cause"
 		},
-		"1393": {
+		"1394": {
 			"packageName": "@primebrick/core",
 			"packagePath": "src/honest-format-hints.ts",
 			"qualifiedName": "HONEST_FORMAT_HINTS"
 		},
-		"1394": {
+		"1395": {
 			"packageName": "@primebrick/core",
 			"packagePath": "src/honest-format-hints.ts",
 			"qualifiedName": "__type"
 		},
-		"1395": {
+		"1396": {
 			"packageName": "@primebrick/core",
 			"packagePath": "src/honest-format-hints.ts",
 			"qualifiedName": "__type.re"
 		},
-		"1396": {
+		"1397": {
 			"packageName": "@primebrick/core",
 			"packagePath": "src/honest-format-hints.ts",
 			"qualifiedName": "__type.formats"
 		},
-		"1397": {
+		"1398": {
 			"packageName": "@primebrick/core",
 			"packagePath": "src/honest-format-hints.ts",
 			"qualifiedName": "__type.why"

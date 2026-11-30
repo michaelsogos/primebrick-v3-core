@@ -373,6 +373,90 @@ describe("checkEntityFields", () => {
 });
 
 // ---------------------------------------------------------------------------
+// `@IanaOf` pair atomicity + `@WriteOnce` freeze — the write-boundary rules
+// (arch-ianaof-write-once-datetime-widget, task 9): the pair is ONE logical
+// field enforced at the write boundary, never hand-authored per entity.
+// ---------------------------------------------------------------------------
+
+describe("checkEntityFields — @IanaOf pair atomicity", () => {
+  const pair = meta([
+    col({ key: "onboarding_at", nullable: true, type: "datetime", datetime_iana_toggle: { record_iana_field: "onboarding_time_zone" } }),
+    col({ key: "onboarding_time_zone", nullable: true }),
+    col({ key: "display_name", nullable: true }),
+  ]);
+  it("create carrying only ONE pair column is malformed — either direction", () => {
+    expect(
+      has(checkEntityFields(pair, { onboarding_at: "2026-03-15T09:30:00.000Z" }), "onboarding_time_zone", "incomplete_pair"),
+    ).toBe(true);
+    expect(
+      has(checkEntityFields(pair, { onboarding_time_zone: "Europe/Rome" }), "onboarding_at", "incomplete_pair"),
+    ).toBe(true);
+  });
+  it("update carrying only ONE pair column is malformed — presence-based, stateless", () => {
+    expect(
+      has(checkEntityFields(pair, { onboarding_at: "2026-03-15T09:30:00.000Z" }, { partial: true }), "onboarding_time_zone", "incomplete_pair"),
+    ).toBe(true);
+    expect(
+      has(checkEntityFields(pair, { onboarding_time_zone: "Europe/Rome" }, { partial: true }), "onboarding_at", "incomplete_pair"),
+    ).toBe(true);
+  });
+  it("both-columns and neither-column writes are legitimate — create and update", () => {
+    const both = { onboarding_at: "2026-03-15T09:30:00.000Z", onboarding_time_zone: "Europe/Rome" };
+    expect(checkEntityFields(pair, both)).toEqual([]);
+    expect(checkEntityFields(pair, both, { partial: true })).toEqual([]);
+    expect(checkEntityFields(pair, { display_name: "x" })).toEqual([]);
+    expect(checkEntityFields(pair, { display_name: "x" }, { partial: true })).toEqual([]);
+  });
+  it("entities without a paired column never produce pair issues", () => {
+    const plain = meta([col({ key: "name", nullable: true })]);
+    expect(checkEntityFields(plain, { name: "x" })).toEqual([]);
+  });
+});
+
+describe("checkEntityFields — @WriteOnce freeze", () => {
+  const wo = meta([
+    col({ key: "onboarding_at", nullable: true, write_once: true }),
+    col({ key: "onboarding_time_zone", nullable: true, write_once: true }),
+    col({ key: "display_name", nullable: true }),
+  ]);
+  const SET_ROW = { onboarding_at: "2026-03-15T09:30:00.000Z", onboarding_time_zone: "Europe/Rome" };
+  const EMPTY_ROW = { onboarding_at: null, onboarding_time_zone: null };
+  it("a write touching an already-set frozen column is rejected — absolute", () => {
+    // same-value rewrite — the strictest case: even byte-identical is a write on frozen columns
+    expect(
+      has(checkEntityFields(wo, { onboarding_at: SET_ROW.onboarding_at }, { partial: true, existing: SET_ROW }), "onboarding_at", "write_once"),
+    ).toBe(true);
+    // different-value rewrite
+    expect(
+      has(checkEntityFields(wo, { onboarding_at: "2026-03-16T09:30:00.000Z" }, { partial: true, existing: SET_ROW }), "onboarding_at", "write_once"),
+    ).toBe(true);
+    // clearing (explicit null) is a write on the frozen column too
+    expect(
+      has(checkEntityFields(wo, { onboarding_time_zone: null }, { partial: true, existing: SET_ROW }), "onboarding_time_zone", "write_once"),
+    ).toBe(true);
+  });
+  it("the first write on an empty column is legitimate — null/null is unset", () => {
+    expect(
+      checkEntityFields(wo, { onboarding_at: "2026-03-15T09:30:00.000Z" }, { partial: true, existing: EMPTY_ROW }),
+    ).toEqual([]);
+    // writing null to an unset column is a no-op, never a violation
+    expect(
+      checkEntityFields(wo, { onboarding_at: null }, { partial: true, existing: EMPTY_ROW }),
+    ).toEqual([]);
+  });
+  it("the freeze is per-column, never per-row — other fields stay writable", () => {
+    expect(
+      checkEntityFields(wo, { display_name: "renamed" }, { partial: true, existing: SET_ROW }),
+    ).toEqual([]);
+  });
+  it("without `existing` no freeze is evaluated — the caller owns row state", () => {
+    expect(checkEntityFields(wo, { onboarding_at: "2026-03-15T09:30:00.000Z" }, { partial: true })).toEqual([]);
+    // create never freezes — create IS the first write
+    expect(checkEntityFields(wo, { onboarding_at: "2026-03-15T09:30:00.000Z" })).toEqual([]);
+  });
+});
+
+// ---------------------------------------------------------------------------
 // jobTriggerShapeIssues
 // ---------------------------------------------------------------------------
 
