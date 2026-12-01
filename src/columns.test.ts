@@ -339,3 +339,29 @@ describe('getOperatorsForColumn', () => {
     expect(getOperatorsForColumn(col({ type: 'text' }))).toEqual(['=', '!=', 'contains', 'startsWith', 'endsWith']);
   });
 });
+
+describe('getOperatorsForColumn — null tests offered', () => {
+  it('nullable columns gain IS NULL / IS NOT NULL appended after the type operators', () => {
+    expect(getOperatorsForColumn(col({ type: 'text', nullable: true }))).toEqual([
+      '=', '!=', 'contains', 'startsWith', 'endsWith', 'IS NULL', 'IS NOT NULL',
+    ]);
+  });
+
+  it('nullable governed-vocabulary columns keep equality-only plus null tests', () => {
+    expect(getOperatorsForColumn(col({ type: 'text', options_source: 'iana.tzones', nullable: true }))).toEqual([
+      '=', '!=', 'IS NULL', 'IS NOT NULL',
+    ]);
+  });
+
+  it('non-nullable or unknown-nullability columns never offer null tests', () => {
+    expect(getOperatorsForColumn(col({ type: 'text', nullable: false }))).toEqual(['=', '!=', 'contains', 'startsWith', 'endsWith']);
+    expect(getOperatorsForColumn(col({ type: 'text' }))).toEqual(['=', '!=', 'contains', 'startsWith', 'endsWith']);
+  });
+
+  it('bare-type getOperatorsForColumnType never offers null tests (nullability unknown)', () => {
+    for (const ops of [getOperatorsForColumnType('text'), getOperatorsForColumnType('date'), getOperatorsForColumnType('number')]) {
+      expect(ops).not.toContain('IS NULL');
+      expect(ops).not.toContain('IS NOT NULL');
+    }
+  });
+});

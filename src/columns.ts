@@ -298,10 +298,15 @@ export function getOperatorsForColumnType(columnType: string): FilterOperator[] 
  * have a type string; surfaces with the column contract use THIS.
  */
 export function getOperatorsForColumn(
-  col: Pick<MetaColumn, "type"> & Partial<Pick<MetaColumn, "options_source">>,
+  col: Pick<MetaColumn, "type"> & Partial<Pick<MetaColumn, "options_source" | "nullable">>,
 ): FilterOperator[] {
-  if (col.options_source || col.type === "ref") return ["=", "!="];
-  return getOperatorsForColumnType(col.type);
+  const base: FilterOperator[] =
+    col.options_source || col.type === "ref" ? ["=", "!="] : getOperatorsForColumnType(col.type);
+  // Null tests are column-aware: only a column the served meta proves
+  // nullable can meaningfully filter on absence. Absent/unknown nullability
+  // fails closed — never offered.
+  if (col.nullable === true) return [...base, "IS NULL", "IS NOT NULL"];
+  return base;
 }
 
 /**

@@ -80,6 +80,16 @@ export function appendListFilterParams(
   }
 
   for (const filter of advancedFilters) {
+    // Null tests are valueless operators — the skip below would silently
+    // drop them. They serialize as the verbatim op with NO value param;
+    // the server-side compilation layer owns the SQL normalization.
+    if (filter.operator === "IS NULL" || filter.operator === "IS NOT NULL") {
+      if (!filter.field) continue;
+      params.set(`filters[${filterIdx}][field]`, filter.field);
+      params.set(`filters[${filterIdx}][op]`, filter.operator);
+      filterIdx++;
+      continue;
+    }
     if (
       !filter.field ||
       filter.value === undefined ||
