@@ -398,6 +398,28 @@ sent as the initial SSE `snapshot` event on connect.
 | changed | `EntityChangedMarker \| null` | Most recent server-side change marker, or null if none in the TTL window. |
 | current_version | `number` | Current `version` of the entity (read from DB on snapshot build). |
 
+### `ReasonCondition`
+
+One condition leaf on a graph row — field + operator (+ value unless a null test).
+
+| Field | Type | Description |
+|-------|------|-------------|
+| field | `string` |  |
+| op | `FilterOperator` |  |
+| value | `unknown` |  |
+
+### `ReasonGraphRow`
+
+The engine-facing shape of a graph row — a superset of the dict-row wire shape.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| uuid | `string` |  |
+| sort | `number` |  |
+| condition | `ReasonCondition \| null` | Null condition = the catch-all default case; at most one per graph. |
+| value | `ReasonValue` |  |
+| deleted_at | `string \| null` |  |
+
 ### `RelationFacet`
 
 The `relation` facet — runtime-injected on served meta when the entity
@@ -719,7 +741,7 @@ One WHERE condition of a filter preset — serialized verbatim as a
 
 Filter operators available for advanced filters.
 
-**Type:** `"=" \| "!=" \| ">" \| "<" \| ">=" \| "<=" \| "contains" \| "startsWith" \| "endsWith" \| "BETWEEN"`
+**Type:** `"=" \| "!=" \| ">" \| "<" \| ">=" \| "<=" \| "contains" \| "startsWith" \| "endsWith" \| "BETWEEN" \| "IS NULL" \| "IS NOT NULL"`
 
 ### `FilterPreset`
 
@@ -1152,6 +1174,25 @@ Persistent status derived from the latest non-heartbeat signal.
 
 **Type:** `"READING" \| "EDITING"`
 
+### `ReasonValue`
+
+The polymorphic value of a graph row — what happens when the row matches:
+- `none`   — no reason is asked nor written (the null path)
+- `fixed`  — the reason is written point-blank, no dialog
+- `subset` — the dialog offers exactly these vocabulary rows (intersected
+             with the active ones at evaluation time)
+- `all`    — the dialog offers the whole ACTIVE vocabulary dynamically:
+             rows added later enter automatically, soft-deleted rows exit
+             automatically — never a materialized array, never an update
+
+**Type:** `{ kind: "none" } \| { kind: "fixed"; reason: string } \| { kind: "subset"; reasons: string[] } \| { kind: "all" }`
+
+### `ReasonVerdict`
+
+The verdict — what the write path must do about the reason.
+
+**Type:** `{ kind: "none" } \| { kind: "fixed"; reason: string } \| { kind: "ask"; options: string[] }`
+
 ### `RemoteDepsManifest`
 
 `<chunk>.deps.json` — emitted next to each remote chunk at build time,
@@ -1512,6 +1553,16 @@ PostgreSQL `NUMERIC_MIN_SIG_DIGITS` (16). See `pgDivScale`.
 ### `ONE`
 
 **Type:** `Decimal`
+
+### `PAGE_SIZE_MAX`
+
+Hard ceiling on EVERY paged API, by construction — one page of thousands
+of rows is a resource attack, not a list request. The wire tolerates up
+to 250 and REJECTS beyond (fail-closed, ERR13/422) — never silently
+clamps. The FE never asks above 100. Uniform across CRUD and RPC routes:
+import the constant, never restate the number.
+
+**Type:** `250`
 
 ### `PAYLOAD_INJECT_MARK`
 
@@ -2090,6 +2141,17 @@ Numeric equality ignoring scale — `eq(1.0, 1.00)` is `true`.
 | a | `DecimalInput` |  |
 | b | `DecimalInput` |  |
 
+### `evaluateCondition(cond, record): boolean`
+
+The per-operator predicate. SQL-honest null semantics: a nullish field
+value only matches the null-test operators — every comparison against
+null is unknown, hence false. `IS NULL`/`IS NOT NULL` take no value.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| cond | `ReasonCondition` |  |
+| record | `Record<string, unknown>` |  |
+
 ### `extJsonParse(text): T`
 
 Parse an Ext-JSON string — strict.
@@ -2164,7 +2226,7 @@ have a type string; surfaces with the column contract use THIS.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| col | `Pick<MetaColumn, "type"> & Partial<Pick<MetaColumn, "options_source">>` |  |
+| col | `Pick<MetaColumn, "type"> & Partial<Pick<MetaColumn, "nullable" \| "options_source">>` |  |
 
 ### `getOperatorsForColumnType(columnType): FilterOperator[]`
 
@@ -2458,6 +2520,18 @@ identically — validation of existence is the remote build's job.
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | exportName | `string` |  |
+
+### `matchReasonGraphRow(rows, record): ReasonGraphRow \| null`
+
+First-match row selection: active rows only (soft-deleted rows are inert —
+they never protect nor match), walked in `sort` order, short-circuit at
+the first whose condition matches — a null condition matches everything
+(the catch-all). Returns null when nothing matches (the implicit default).
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| rows | `readonly ReasonGraphRow[]` |  |
+| record | `Record<string, unknown>` |  |
 
 ### `max(a, b): Decimal`
 
@@ -2791,6 +2865,20 @@ invariant rather than failing closed).
 |-----------|------|-------------|
 | preset | `FilterPreset` |  |
 | selected | `string \| undefined` |  |
+
+### `resolveReasonVerdict(matched, activeReasonUuids): ReasonVerdict`
+
+The verdict for a matched row given the ACTIVE vocabulary uuids.
+Anti-deadlock fallback: an ask whose effective option set is empty
+degrades to `none` — unreachable through validated writes (orphan
+protection keeps every wired path fed), but a path restored after its
+reasons were deleted can land here, and the protected operation must
+never deadlock because of it.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| matched | `ReasonGraphRow \| null` |  |
+| activeReasonUuids | `readonly string[]` |  |
 
 ### `resolveSourceSchema(root, path): Record<string, unknown> \| undefined`
 
