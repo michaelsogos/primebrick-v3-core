@@ -909,6 +909,17 @@ export type MetaColumn = {
   datetime_iana_toggle?: {
     record_iana_field: string;
   };
+  /** `@ReasonOf` reverse facet — served on the SOURCE column (the watched
+   *  field, e.g. `deleted_at`), naming the reason column that annotates
+   *  its transitions. Writes that move this field (platform delete/restore
+   *  for `deleted_at`) are reason-captured: the op invoker evaluates the
+   *  binding's reason graph and, on an `ask` verdict, embeds the required
+   *  vocabulary combobox inside the ONE merged confirm dialog — capture
+   *  never happens through form widgets (the reason column itself serves
+   *  `managed`). Class-fact derived, never authored by hand. */
+  reason_capture?: {
+    record_reason_field: string;
+  };
   /** `type: "sparkline"` — per-row stacked mini-histogram fed by ONE batch
    *  POST per rows load (virtual column: no DB field expected). The list
    *  engine performs the fetch automatically — zero per-page wiring. */
