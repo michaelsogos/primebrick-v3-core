@@ -31,6 +31,14 @@ export type EntityActionSentinel =
 
 /** Backing route of an `EntityAction` — emitted by the BE route scan. */
 export interface EntityActionEndpoint {
+  /** Authored capture-question overrides for `@ReasonOf` bindings, keyed by
+   *  the PARENT field — `reason_questions: { deleted_at: "crm.my.key" }`.
+   *  The dev owns the key in their module namespace and seeds its translations;
+   *  the derivation carries it verbatim into the served
+   *  `reason_capture.capture_label_key`. Absent bindings fall back to the
+   *  platform default question. FE-facing meta authoring — never in the
+   *  entity class (the data model carries no copy). */
+  reason_questions?: Record<string, string>;
   /** HTTP method of the backing route (`GET`, `POST`, `PUT`, `DELETE`, ...). */
   method: string;
   /** Full registered API path with `:param` placeholders verbatim
@@ -919,6 +927,11 @@ export type MetaColumn = {
    *  `managed`). Class-fact derived, never authored by hand. */
   reason_capture?: {
     record_reason_field: string;
+    /** Dev-authored capture label override — carried verbatim from the
+     *  authored meta `reason_questions[parent_field]` (the dev owns the key
+     *  in their module namespace and seeds its translations). Absent when the
+     *  binding accepts the platform default question. */
+    capture_label_key?: string;
   };
   /** `type: "sparkline"` — per-row stacked mini-histogram fed by ONE batch
    *  POST per rows load (virtual column: no DB field expected). The list
