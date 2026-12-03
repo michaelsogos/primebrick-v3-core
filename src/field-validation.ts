@@ -786,7 +786,11 @@ export function checkEntityFields(
         col.kind === "virtual" ||
         // Seq-bound: absent on create = allocate from the field's default
         // sequence — the directive is optional input, never a literal.
-        col.seq !== undefined;
+        col.seq !== undefined ||
+      // db_default: the physical defaultSql completes the write when the
+      // key is absent (the dal insert omits absent keys, the DB fills) —
+      // omission is completable by construction, never an incomplete write.
+      col.db_default === true;
       if (!opts.partial && col.nullable === false && !managed) {
         out.push(issue(col.key, "required", "app.common.validation.required"));
       }

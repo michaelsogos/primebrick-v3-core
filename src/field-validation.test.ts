@@ -340,6 +340,17 @@ describe("checkEntityFields", () => {
     const issues = checkEntityFields(m, { name: "x" });
     expect(has(issues, "uuid", "required")).toBe(true);
   });
+  it("db_default columns are completion-capable — omission is not required", () => {
+    const mm = meta([
+      col({ key: "power_level", nullable: false, db_default: true }),
+      col({ key: "name", nullable: false }),
+    ]);
+    const issues = checkEntityFields(mm, { name: "x" });
+    expect(has(issues, "power_level", "required")).toBe(false);
+    expect(has(issues, "name", "required")).toBe(false);
+    expect(has(checkEntityFields(mm, {}), "power_level", "required")).toBe(false);
+    expect(has(checkEntityFields(mm, {}), "name", "required")).toBe(true);
+  });
   it("partial semantics — absent required skipped, present validated", () => {
     expect(checkEntityFields(m, { email: "bad" }, { partial: true })).toHaveLength(1);
     expect(checkEntityFields(m, {}, { partial: true })).toEqual([]);

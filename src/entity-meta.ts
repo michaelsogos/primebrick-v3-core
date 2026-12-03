@@ -615,6 +615,15 @@ export type MetaColumn = {
    *  freeze — the pair shares one widget and never travels separately. */
   write_once?: boolean;
   /**
+   * `db_default` — the column carries a physical `@Column({defaultSql})`:
+   * the database completes the value when the write omits it. DERIVED by
+   * `withColumnConstraints` — never authored. Gates the create-required
+   * check in `checkEntityFields`: omission is completable, never
+   * incomplete. Distinct from `default` (the create-surface prefill —
+   * an authored prefill carries no server-side completion guarantee).
+   */
+  db_default?: boolean;
+  /**
    * `default` — the column's create-surface initial value. Two sources,
    * ONE served key. May carry a `ColumnDefaultSpec` (computed spec —
    * closed vocab) instead of a literal when the prefill is dynamic.
