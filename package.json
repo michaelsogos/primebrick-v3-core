@@ -1,6 +1,6 @@
 {
   "name": "@primebrick/core",
-  "version": "3.4.10",
+  "version": "3.4.11",
   "description": "Environment-neutral shared contracts for Primebrick v3 — entity meta schema, entity actions vocabulary, list query types, branded primitives. Consumable by frontend, backend, microservices, DAL and SDK.",
   "type": "module",
   "license": "MIT",
@@ -81,7 +81,8 @@
     "test": "pnpm check:standards && vitest run",
     "test:watch": "vitest",
     "extract-docs": "node scripts/extract-api-docs.mjs && node scripts/render-api-reference.mjs",
-    "check:standards": "bun ../primebrick-v3-sdk/tools/check-standards.ts src --profile=lib"
+    "check:standards": "bun ../primebrick-v3-sdk/tools/check-standards.ts src --profile=lib",
+    "watch": "tsc --watch --preserveWatchOutput"
   },
   "publishConfig": {
     "access": "public",
