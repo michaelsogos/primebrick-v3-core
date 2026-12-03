@@ -40,3 +40,14 @@ repos (FE 5173, BE 3001, US services 3003–3007).
      on the SAME port.
 4. Wrong-app conflict: same owner test — user-started → ask which project
    owns the port; orphan → kill or escalate. Never steal a port silently.
+
+## Watch build (consumer feedback loop)
+
+`pnpm run watch` runs `tsc --watch --preserveWatchOutput` — incremental
+type compilation into `dist/` for consumer dev feedback. Consumers:
+`primebrick-fe-v3`'s `primebrick-lib-watch` vite plugin spawns this
+watcher automatically when the fe dev server starts, observes `dist/`
+and re-optimizes prebundled deps when output changes — never run a
+second copy by hand (dev-server doctrine: no duplicates). Since core is
+pure types+functions compiled by tsc, no postbuild supervision wrapper
+is needed (contrast with `@primebrick/ui`'s `watch.mjs`).
