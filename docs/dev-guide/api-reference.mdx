@@ -57,6 +57,13 @@ UI configuration for a selection-aware bulk CTA (endpoint-backed op
 |-------|------|-------------|
 | partial | `boolean` | `partial: true` — update semantics: only present keys validated,
  absent required fields skipped. Default false (create semantics). |
+| existing | `Record<string, unknown>` | `existing` — the pre-write row state (merged-record pattern, the
+ `assertTriggerShape` precedent: the predicate stays stateless, the
+ write caller supplies row state). Required to evaluate the
+ `write_once` lifecycle: a write-once column is writable while the
+ row holds no value, frozen forever once set — same-value rewrite
+ and clearing included (no correction path). Absent on create →
+ freeze vacuous (create IS the first write). |
 
 ### `CollaborationMeta`
 
@@ -141,6 +148,13 @@ Backing route of an `EntityAction` — emitted by the BE route scan.
 
 | Field | Type | Description |
 |-------|------|-------------|
+| reason_questions | `Record<string, string>` | Authored capture-question overrides for `@ReasonOf` bindings, keyed by
+ the PARENT field — `reason_questions: { deleted_at: "crm.my.key" }`.
+ The dev owns the key in their module namespace and seeds its translations;
+ the derivation carries it verbatim into the served
+ `reason_capture.capture_label_key`. Absent bindings fall back to the
+ platform default question. FE-facing meta authoring — never in the
+ entity class (the data model carries no copy). |
 | method | `string` | HTTP method of the backing route (`GET`, `POST`, `PUT`, `DELETE`, ...). |
 | path | `string` | Full registered API path with `:param` placeholders verbatim
  (e.g. `/api/v1/auth/users/:uuid/restore`). Consumers substitute
@@ -234,7 +248,7 @@ A single validation finding. `path` is the entity field key (or a
 | Field | Type | Description |
 |-------|------|-------------|
 | path | `string` |  |
-| code | `"immutable" \| "required" \| "invalid_type" \| "too_small" \| "too_big" \| "invalid_string" \| "invalid_json" \| "schema_mismatch" \| "not_in_vocab"` |  |
+| code | `"immutable" \| "write_once" \| "required" \| "invalid_type" \| "too_small" \| "too_big" \| "invalid_string" \| "invalid_json" \| "schema_mismatch" \| "not_in_vocab" \| "incomplete_pair"` |  |
 | message | `string` |  |
 
 ### `ListFilterParamsOptions`
@@ -390,6 +404,28 @@ sent as the initial SSE `snapshot` event on connect.
 | editors | `PresenceEntry[]` | Users in EDITING status. |
 | changed | `EntityChangedMarker \| null` | Most recent server-side change marker, or null if none in the TTL window. |
 | current_version | `number` | Current `version` of the entity (read from DB on snapshot build). |
+
+### `ReasonCondition`
+
+One condition leaf on a graph row — field + operator (+ value unless a null test).
+
+| Field | Type | Description |
+|-------|------|-------------|
+| field | `string` |  |
+| op | `FilterOperator` |  |
+| value | `unknown` |  |
+
+### `ReasonGraphRow`
+
+The engine-facing shape of a graph row — a superset of the dict-row wire shape.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| uuid | `string` |  |
+| sort | `number` |  |
+| condition | `ReasonCondition \| null` | Null condition = the catch-all default case; at most one per graph. |
+| value | `ReasonValue` |  |
+| deleted_at | `string \| null` |  |
 
 ### `RelationFacet`
 
@@ -552,16 +588,26 @@ Table options — present only on entities with a table page.
 
 ### `VisibleKeyPrefs`
 
-Persisted column-visibility intent (storage schema v2): the user's
+Persisted column-visibility intent (storage schema v3): the user's
 deltas from `default_visible` — never the resolved set. Storing intent
 instead of the resolved array is what lets meta evolution (a column
 added later, a flipped `default_visible`) reach profiles that already
 persisted preferences: a key in neither list simply follows its own
 `default_visible`.
 
+v2 → v3: the v2 derivation wrote EVERY non-visible column into `hidden`
+— including default-hidden columns the user never chose to hide — and
+the persist effect fires at bootstrap, so merely visiting a list stored
+fake intent. When a decl later flipped `default_visible` false→true the
+polluted entries actively defeated the new default. v2 `hidden` arrays
+are irretrievably indistinguishable from genuine intent → the migration
+(`migrateVisibleKeyPrefs`) drops them wholesale; `shown` is genuine in
+every version (a default-hidden column can only enter the visible set
+through an explicit user toggle).
+
 | Field | Type | Description |
 |-------|------|-------------|
-| v | `2` |  |
+| v | `3` |  |
 | shown | `string[]` | Served keys the user shows despite `default_visible:false`. |
 | hidden | `string[]` | Served keys the user hides despite `default_visible:true`. |
 
@@ -702,7 +748,7 @@ One WHERE condition of a filter preset — serialized verbatim as a
 
 Filter operators available for advanced filters.
 
-**Type:** `"=" \| "!=" \| ">" \| "<" \| ">=" \| "<=" \| "contains" \| "startsWith" \| "endsWith" \| "BETWEEN"`
+**Type:** `"=" \| "!=" \| ">" \| "<" \| ">=" \| "<=" \| "contains" \| "startsWith" \| "endsWith" \| "BETWEEN" \| "IS NULL" \| "IS NOT NULL"`
 
 ### `FilterPreset`
 
@@ -1135,6 +1181,25 @@ Persistent status derived from the latest non-heartbeat signal.
 
 **Type:** `"READING" \| "EDITING"`
 
+### `ReasonValue`
+
+The polymorphic value of a graph row — what happens when the row matches:
+- `none`   — no reason is asked nor written (the null path)
+- `fixed`  — the reason is written point-blank, no dialog
+- `subset` — the dialog offers exactly these vocabulary rows (intersected
+             with the active ones at evaluation time)
+- `all`    — the dialog offers the whole ACTIVE vocabulary dynamically:
+             rows added later enter automatically, soft-deleted rows exit
+             automatically — never a materialized array, never an update
+
+**Type:** `{ kind: "none" } \| { kind: "fixed"; reason: string } \| { kind: "subset"; reasons: string[] } \| { kind: "all" }`
+
+### `ReasonVerdict`
+
+The verdict — what the write path must do about the reason.
+
+**Type:** `{ kind: "none" } \| { kind: "fixed"; reason: string } \| { kind: "ask"; options: string[] }`
+
 ### `RemoteDepsManifest`
 
 `<chunk>.deps.json` — emitted next to each remote chunk at build time,
@@ -1309,6 +1374,10 @@ Host `vendor-manifest.json` — specifier → published vendor asset.
 
 **Type:** `typeof VENDOR_SPECIFIERS[number]`
 
+### `VersionDrift`
+
+**Type:** `"none" \| "patch" \| "minor" \| "major"`
+
 ### `ViewName`
 
 Table view names supported by entity list pages.
@@ -1454,6 +1523,17 @@ treated from the merged record the caller passes.
 | warn | "" |
 | error | "" |
 
+### `MACHINE_SYNTAX_TEXT_FORMATS`
+
+Machine-syntax varchar formats — columns whose wire strings are canonical
+ encodings parsed by a dedicated codec/widget, NOT prose (`every 1 year`
+ is a reviver payload, not searchable text). Excluded from the `search_in`
+ scope even though their declared type is `text` — user-ratified 2026-11-26:
+ `sequence`/`actor_token` STAY searchable (ref display names/ref_keys are
+ human-meaningful text).
+
+**Type:** `ReadonlySet<string>`
+
 ### `MIN_SCHEDULE_INTERVAL_MS`
 
 The floor every recurring spec must respect: one minute. The 5-field
@@ -1480,6 +1560,16 @@ PostgreSQL `NUMERIC_MIN_SIG_DIGITS` (16). See `pgDivScale`.
 ### `ONE`
 
 **Type:** `Decimal`
+
+### `PAGE_SIZE_MAX`
+
+Hard ceiling on EVERY paged API, by construction — one page of thousands
+of rows is a resource attack, not a list request. The wire tolerates up
+to 250 and REJECTS beyond (fail-closed, ERR13/422) — never silently
+clamps. The FE never asks above 100. Uniform across CRUD and RPC routes:
+import the constant, never restate the number.
+
+**Type:** `250`
 
 ### `PAYLOAD_INJECT_MARK`
 
@@ -1997,9 +2087,12 @@ built with an un-incrementable slot.
 
 Derive the persistable intent from the resolved set + served columns:
  `shown` = visible keys that are not default-visible;
- `hidden` = served columns absent from the visible set. A legacy v1
- array migrates losslessly through the same derivation — identical
- render, unlocked evolution.
+ `hidden` = DEFAULT-VISIBLE columns absent from the visible set — the
+ user's explicit hides, never the default-hidden columns (recording
+ those as intent would pin them against any future `default_visible`
+ flip — the v2 pollution bug). A legacy v1 array migrates through the
+ same derivation: columns hidden because the old decl default-hid them
+ are correctly NOT captured as intent.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
@@ -2008,11 +2101,11 @@ Derive the persistable intent from the resolved set + served columns:
 
 ### `diffVendorRequirements(requires, manifest): VendorMismatch[]`
 
-Vendor compatibility check — exact-match policy. A remote chunk compiled
-against a different version of a vendored package is incompatible:
-`svelte/internal/*` is not a stable API and each union bundle's export set
-may change between versions. The remedy is rebuilding the remote chunk —
-a semver-tolerant handshake would only defer an opaque import failure.
+Vendor compatibility diff — exact-match detection. The diff itself stays
+exact (every difference is reported); what a mismatch MEANS is the
+caller's policy, informed by versionDrift severity — see the
+proportional drift policy (2026-11-27): enforcement lives at lint time,
+runtime blocks are reserved for genuinely incompatible shapes.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
@@ -2054,6 +2147,17 @@ Numeric equality ignoring scale — `eq(1.0, 1.00)` is `true`.
 |-----------|------|-------------|
 | a | `DecimalInput` |  |
 | b | `DecimalInput` |  |
+
+### `evaluateCondition(cond, record): boolean`
+
+The per-operator predicate. SQL-honest null semantics: a nullish field
+value only matches the null-test operators — every comparison against
+null is unknown, hence false. `IS NULL`/`IS NOT NULL` take no value.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| cond | `ReasonCondition` |  |
+| record | `Record<string, unknown>` |  |
 
 ### `extJsonParse(text): T`
 
@@ -2115,6 +2219,21 @@ Largest integer `<= d`.
 ### `getCoreLogTransport(): CoreLogTransport \| null`
 
 Current transport — exposed for tests that need to snapshot/restore.
+
+### `getOperatorsForColumn(col): FilterOperator[]`
+
+Column-aware operator set — the SEMANTIC derivation every filter surface
+must use. A governed-vocabulary column (`options_source` — timezones,
+currencies, census subjects…) or an entity `ref` renders a combobox
+value picker: the user picks whole values, never free text, so textual
+operators (contains/startsWith/endsWith) are unfillable nonsense and
+ordering comparisons on uuid refs are meaningless — equality only. The
+bare-type `getOperatorsForColumnType` remains for callers that only
+have a type string; surfaces with the column contract use THIS.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| col | `Pick<MetaColumn, "type"> & Partial<Pick<MetaColumn, "nullable" \| "options_source">>` |  |
 
 ### `getOperatorsForColumnType(columnType): FilterOperator[]`
 
@@ -2279,6 +2398,16 @@ permission check).
 |-----------|------|-------------|
 | v | `string` |  |
 
+### `isPrimebrickVendorSpecifier(specifier): boolean`
+
+`@primebrick/*` specifiers are OUR libs (core/ui/sdk/dal surface) — the
+runtime leniency policy applies to them unconditionally: first-party
+drift is enforced at lint time, never in the user's face.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| specifier | `string` |  |
+
 ### `isSlug(v): boolean`
 
 | Parameter | Type | Description |
@@ -2399,12 +2528,34 @@ identically — validation of existence is the remote build's job.
 |-----------|------|-------------|
 | exportName | `string` |  |
 
+### `matchReasonGraphRow(rows, record): ReasonGraphRow \| null`
+
+First-match row selection: active rows only (soft-deleted rows are inert —
+they never protect nor match), walked in `sort` order, short-circuit at
+the first whose condition matches — a null condition matches everything
+(the catch-all). Returns null when nothing matches (the implicit default).
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| rows | `readonly ReasonGraphRow[]` |  |
+| record | `Record<string, unknown>` |  |
+
 ### `max(a, b): Decimal`
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | a | `DecimalInput` |  |
 | b | `DecimalInput` |  |
+
+### `migrateVisibleKeyPrefs(stored): VisibleKeyPrefs`
+
+Migrate a stored prefs blob of any version to the current schema.
+ v3 passes through; v2 (or unversioned) keeps `shown` and drops
+ `hidden` — see the schema note for the pollution contract.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| stored | `{ v: number; shown: string[]; hidden: string[] }` |  |
 
 ### `min(a, b): Decimal`
 
@@ -2722,6 +2873,20 @@ invariant rather than failing closed).
 | preset | `FilterPreset` |  |
 | selected | `string \| undefined` |  |
 
+### `resolveReasonVerdict(matched, activeReasonUuids): ReasonVerdict`
+
+The verdict for a matched row given the ACTIVE vocabulary uuids.
+Anti-deadlock fallback: an ask whose effective option set is empty
+degrades to `none` — unreachable through validated writes (orphan
+protection keeps every wired path fed), but a path restored after its
+reasons were deleted can land here, and the protected operation must
+never deadlock because of it.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| matched | `ReasonGraphRow \| null` |  |
+| activeReasonUuids | `readonly string[]` |  |
+
 ### `resolveSourceSchema(root, path): Record<string, unknown> \| undefined`
 
 Walk `$.a.b[0].c` through a source schema's `properties`/`items`.
@@ -2870,8 +3035,9 @@ Text-searchable columns — the scope selector + default "all fields"
  projections whose served `pg_type` is ILIKE-safe. The UI type is
  presentation, never a statement about the rendered expression's
  searchability — a calc `type:"ref"` identity column displays the
- very name the search matches. Mirrors the wire `search_in`
- allowlist derivation in dal-pg (`deriveListWireSets`).
+ very name the search matches. Machine-syntax formats are not prose —
+ they are excluded regardless of the declared text type. Mirrors the
+ wire `search_in` allowlist derivation in dal-pg (`deriveListWireSets`).
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
@@ -2962,9 +3128,12 @@ meta (e.g. sparkline `endpoint: "/actions/job-run-stats"`) resolve to
 
 ### `setCoreLogTransport(t): void`
 
-Install the host transport. Idempotent-by-replacement: the last install
-wins (test harnesses may re-wire; production installs exactly once at
-boot). Pass `null` to restore the default console transport.
+Install the host transport. The first non-null install replays the
+pre-wiring backlog through the host pipeline (in emission order) and then
+switches to passthrough. Idempotent-by-replacement: the last install wins
+(test harnesses may re-wire; production installs exactly once at boot).
+Pass `null` to detach — the backlog is dropped without replay, and later
+emissions fall back to the default console writer once a host was seen.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
@@ -3077,6 +3246,20 @@ every used token requires its field; unused slots must NOT be supplied
 |-----------|------|-------------|
 | pattern | `SequencePattern` |  |
 | partitions | `Partial<Record<SequenceSezToken, string>> \| undefined` |  |
+
+### `versionDrift(a, b): VersionDrift`
+
+Semver severity of the distance between two `x.y.z` versions — direction-
+agnostic (a chunk ahead of the host drifts exactly like a host ahead of
+the chunk). The proportional drift policy keys on this: `patch` is noise
+a runtime must tolerate, `minor`/`major` is where internal API shapes
+genuinely change. An unparseable version is conservatively `major` —
+unknown shape, never assumed safe.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| a | `string` |  |
+| b | `string` |  |
 
 ### `walkSchemaProps(schema, prefix): Generator<{ field: string; path: string; prop: Record<string, unknown>; required: boolean }>`
 

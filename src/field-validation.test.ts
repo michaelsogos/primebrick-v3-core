@@ -217,6 +217,31 @@ describe("jsonSchemaCheck", () => {
     expect(jsonSchemaCheck(null, s)).toEqual([]);
     expect(codes(jsonSchemaCheck(5, s))).toContain("invalid_type");
   });
+  it('ext-json wire integers (bigint) satisfy number/integer schemas — the codec contract', () => {
+    // The strict codec decodes integer literals as bigint — a wire 100
+    // arrives as 100n. jsonSchemaCheck must treat it as the number it
+    // represents (same codec-awareness as checkFieldValue's numeric gate):
+    // type acceptance …
+    expect(jsonSchemaCheck(100n, { type: 'number' })).toEqual([]);
+    expect(jsonSchemaCheck(100n, { type: 'integer' })).toEqual([]);
+    expect(codes(jsonSchemaCheck(100n, { type: 'string' }))).toContain('invalid_type');
+    expect(codes(jsonSchemaCheck(100n, { type: 'boolean' }))).toContain('invalid_type');
+    // … numeric constraints APPLY — never silently skipped on bigints …
+    expect(codes(jsonSchemaCheck(7n, { type: 'integer', minimum: 0, maximum: 5 }))).toContain('too_big');
+    expect(jsonSchemaCheck(3n, { type: 'integer', minimum: 0, maximum: 5 })).toEqual([]);
+    expect(codes(jsonSchemaCheck(-1n, { type: 'integer', minimum: 0 }))).toContain('too_small');
+    expect(codes(jsonSchemaCheck(5n, { type: 'integer', exclusiveMaximum: 5 }))).toContain('too_big');
+    expect(codes(jsonSchemaCheck(5n, { type: 'integer', exclusiveMinimum: 5 }))).toContain('too_small');
+    expect(codes(jsonSchemaCheck(2n, { type: 'number', multipleOf: 3 }))).toContain('schema_mismatch');
+    expect(jsonSchemaCheck(6n, { type: 'number', multipleOf: 3 })).toEqual([]);
+    // … and enum/const match numerically — a wire 2 IS the enum entry 2.
+    expect(jsonSchemaCheck(2n, { enum: [1, 2, 3] })).toEqual([]);
+    expect(codes(jsonSchemaCheck(4n, { enum: [1, 2, 3] }))).toContain('not_in_vocab');
+    expect(jsonSchemaCheck(100n, { const: 100 })).toEqual([]);
+    // fractional numbers keep their exact semantics — unchanged.
+    expect(codes(jsonSchemaCheck(2.5, { type: 'integer' }))).toContain('invalid_type');
+    expect(jsonSchemaCheck(2.5, { type: 'number' })).toEqual([]);
+  });
   it("never fails on unverifiable/unknown keywords", () => {
     expect(jsonSchemaCheck("x", { type: "string", $comment: "hi", "x_anything": true })).toEqual([]);
     expect(jsonSchemaCheck("x", { type: "string", pattern: "([invalid" })).toEqual([]);
@@ -315,6 +340,17 @@ describe("checkEntityFields", () => {
     const issues = checkEntityFields(m, { name: "x" });
     expect(has(issues, "uuid", "required")).toBe(true);
   });
+  it("db_default columns are completion-capable — omission is not required", () => {
+    const mm = meta([
+      col({ key: "power_level", nullable: false, db_default: true }),
+      col({ key: "name", nullable: false }),
+    ]);
+    const issues = checkEntityFields(mm, { name: "x" });
+    expect(has(issues, "power_level", "required")).toBe(false);
+    expect(has(issues, "name", "required")).toBe(false);
+    expect(has(checkEntityFields(mm, {}), "power_level", "required")).toBe(false);
+    expect(has(checkEntityFields(mm, {}), "name", "required")).toBe(true);
+  });
   it("partial semantics — absent required skipped, present validated", () => {
     expect(checkEntityFields(m, { email: "bad" }, { partial: true })).toHaveLength(1);
     expect(checkEntityFields(m, {}, { partial: true })).toEqual([]);
@@ -344,6 +380,90 @@ describe("checkEntityFields", () => {
     expect(has(checkEntityFields(rel, { parent_uuid: "p" }, { partial: true }), "parent_uuid", "immutable")).toBe(true);
     expect(checkEntityFields(rel, { type_uuid: "t" }, { partial: true })).toEqual([]);
     expect(checkEntityFields(rel, {}, { partial: true })).toEqual([]);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// `@IanaOf` pair atomicity + `@WriteOnce` freeze — the write-boundary rules
+// (arch-ianaof-write-once-datetime-widget, task 9): the pair is ONE logical
+// field enforced at the write boundary, never hand-authored per entity.
+// ---------------------------------------------------------------------------
+
+describe("checkEntityFields — @IanaOf pair atomicity", () => {
+  const pair = meta([
+    col({ key: "onboarding_at", nullable: true, type: "datetime", datetime_iana_toggle: { record_iana_field: "onboarding_time_zone" } }),
+    col({ key: "onboarding_time_zone", nullable: true }),
+    col({ key: "display_name", nullable: true }),
+  ]);
+  it("create carrying only ONE pair column is malformed — either direction", () => {
+    expect(
+      has(checkEntityFields(pair, { onboarding_at: "2026-03-15T09:30:00.000Z" }), "onboarding_time_zone", "incomplete_pair"),
+    ).toBe(true);
+    expect(
+      has(checkEntityFields(pair, { onboarding_time_zone: "Europe/Rome" }), "onboarding_at", "incomplete_pair"),
+    ).toBe(true);
+  });
+  it("update carrying only ONE pair column is malformed — presence-based, stateless", () => {
+    expect(
+      has(checkEntityFields(pair, { onboarding_at: "2026-03-15T09:30:00.000Z" }, { partial: true }), "onboarding_time_zone", "incomplete_pair"),
+    ).toBe(true);
+    expect(
+      has(checkEntityFields(pair, { onboarding_time_zone: "Europe/Rome" }, { partial: true }), "onboarding_at", "incomplete_pair"),
+    ).toBe(true);
+  });
+  it("both-columns and neither-column writes are legitimate — create and update", () => {
+    const both = { onboarding_at: "2026-03-15T09:30:00.000Z", onboarding_time_zone: "Europe/Rome" };
+    expect(checkEntityFields(pair, both)).toEqual([]);
+    expect(checkEntityFields(pair, both, { partial: true })).toEqual([]);
+    expect(checkEntityFields(pair, { display_name: "x" })).toEqual([]);
+    expect(checkEntityFields(pair, { display_name: "x" }, { partial: true })).toEqual([]);
+  });
+  it("entities without a paired column never produce pair issues", () => {
+    const plain = meta([col({ key: "name", nullable: true })]);
+    expect(checkEntityFields(plain, { name: "x" })).toEqual([]);
+  });
+});
+
+describe("checkEntityFields — @WriteOnce freeze", () => {
+  const wo = meta([
+    col({ key: "onboarding_at", nullable: true, write_once: true }),
+    col({ key: "onboarding_time_zone", nullable: true, write_once: true }),
+    col({ key: "display_name", nullable: true }),
+  ]);
+  const SET_ROW = { onboarding_at: "2026-03-15T09:30:00.000Z", onboarding_time_zone: "Europe/Rome" };
+  const EMPTY_ROW = { onboarding_at: null, onboarding_time_zone: null };
+  it("a write touching an already-set frozen column is rejected — absolute", () => {
+    // same-value rewrite — the strictest case: even byte-identical is a write on frozen columns
+    expect(
+      has(checkEntityFields(wo, { onboarding_at: SET_ROW.onboarding_at }, { partial: true, existing: SET_ROW }), "onboarding_at", "write_once"),
+    ).toBe(true);
+    // different-value rewrite
+    expect(
+      has(checkEntityFields(wo, { onboarding_at: "2026-03-16T09:30:00.000Z" }, { partial: true, existing: SET_ROW }), "onboarding_at", "write_once"),
+    ).toBe(true);
+    // clearing (explicit null) is a write on the frozen column too
+    expect(
+      has(checkEntityFields(wo, { onboarding_time_zone: null }, { partial: true, existing: SET_ROW }), "onboarding_time_zone", "write_once"),
+    ).toBe(true);
+  });
+  it("the first write on an empty column is legitimate — null/null is unset", () => {
+    expect(
+      checkEntityFields(wo, { onboarding_at: "2026-03-15T09:30:00.000Z" }, { partial: true, existing: EMPTY_ROW }),
+    ).toEqual([]);
+    // writing null to an unset column is a no-op, never a violation
+    expect(
+      checkEntityFields(wo, { onboarding_at: null }, { partial: true, existing: EMPTY_ROW }),
+    ).toEqual([]);
+  });
+  it("the freeze is per-column, never per-row — other fields stay writable", () => {
+    expect(
+      checkEntityFields(wo, { display_name: "renamed" }, { partial: true, existing: SET_ROW }),
+    ).toEqual([]);
+  });
+  it("without `existing` no freeze is evaluated — the caller owns row state", () => {
+    expect(checkEntityFields(wo, { onboarding_at: "2026-03-15T09:30:00.000Z" }, { partial: true })).toEqual([]);
+    // create never freezes — create IS the first write
+    expect(checkEntityFields(wo, { onboarding_at: "2026-03-15T09:30:00.000Z" })).toEqual([]);
   });
 });
 
