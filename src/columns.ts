@@ -127,19 +127,41 @@ export function sanitizeVisibleKeys(
 }
 
 /**
- * Persisted column-visibility intent (storage schema v2): the user's
+ * Persisted column-visibility intent (storage schema v3): the user's
  * deltas from `default_visible` — never the resolved set. Storing intent
  * instead of the resolved array is what lets meta evolution (a column
  * added later, a flipped `default_visible`) reach profiles that already
  * persisted preferences: a key in neither list simply follows its own
  * `default_visible`.
+ *
+ * v2 → v3: the v2 derivation wrote EVERY non-visible column into `hidden`
+ * — including default-hidden columns the user never chose to hide — and
+ * the persist effect fires at bootstrap, so merely visiting a list stored
+ * fake intent. When a decl later flipped `default_visible` false→true the
+ * polluted entries actively defeated the new default. v2 `hidden` arrays
+ * are irretrievably indistinguishable from genuine intent → the migration
+ * (`migrateVisibleKeyPrefs`) drops them wholesale; `shown` is genuine in
+ * every version (a default-hidden column can only enter the visible set
+ * through an explicit user toggle).
  */
 export interface VisibleKeyPrefs {
-  v: 2;
+  v: 3;
   /** Served keys the user shows despite `default_visible:false`. */
   shown: string[];
   /** Served keys the user hides despite `default_visible:true`. */
   hidden: string[];
+}
+
+/** Migrate a stored prefs blob of any version to the current schema.
+ *  v3 passes through; v2 (or unversioned) keeps `shown` and drops
+ *  `hidden` — see the schema note for the pollution contract. */
+export function migrateVisibleKeyPrefs(stored: {
+  v?: number;
+  shown: string[];
+  hidden: string[];
+}): VisibleKeyPrefs {
+  if (stored.v === 3) return { v: 3, shown: stored.shown, hidden: stored.hidden };
+  return { v: 3, shown: stored.shown, hidden: [] };
 }
 
 /** Resolve stored prefs → concrete visible keys:
@@ -157,9 +179,12 @@ export function resolveVisibleKeyPrefs(
 
 /** Derive the persistable intent from the resolved set + served columns:
  *  `shown` = visible keys that are not default-visible;
- *  `hidden` = served columns absent from the visible set. A legacy v1
- *  array migrates losslessly through the same derivation — identical
- *  render, unlocked evolution. */
+ *  `hidden` = DEFAULT-VISIBLE columns absent from the visible set — the
+ *  user's explicit hides, never the default-hidden columns (recording
+ *  those as intent would pin them against any future `default_visible`
+ *  flip — the v2 pollution bug). A legacy v1 array migrates through the
+ *  same derivation: columns hidden because the old decl default-hid them
+ *  are correctly NOT captured as intent. */
 export function deriveVisibleKeyPrefs(
   visibleKeys: string[],
   columns: MetaColumn[],
@@ -167,9 +192,11 @@ export function deriveVisibleKeyPrefs(
   const defaults = new Set(defaultVisibleColumnKeys(columns));
   const visible = new Set(visibleKeys);
   return {
-    v: 2,
+    v: 3,
     shown: visibleKeys.filter((k) => !defaults.has(k)),
-    hidden: columns.map((c) => c.key).filter((k) => !visible.has(k)),
+    hidden: columns
+      .filter((c) => defaults.has(c.key) && !visible.has(c.key))
+      .map((c) => c.key),
   };
 }
 
@@ -190,17 +217,31 @@ export function isTextlikePgType(pgType: string | undefined): boolean {
   );
 }
 
+/** Machine-syntax varchar formats — columns whose wire strings are canonical
+ *  encodings parsed by a dedicated codec/widget, NOT prose (`every 1 year`
+ *  is a reviver payload, not searchable text). Excluded from the `search_in`
+ *  scope even though their declared type is `text` — user-ratified 2026-11-26:
+ *  `sequence`/`actor_token` STAY searchable (ref display names/ref_keys are
+ *  human-meaningful text). */
+export const MACHINE_SYNTAX_TEXT_FORMATS: ReadonlySet<string> = new Set([
+  "revive_interval",
+  "revive_offset",
+  "sequence_pattern",
+]);
+
 /** Text-searchable columns — the scope selector + default "all fields"
  *  search set: physical `type:"text"` columns plus `kind:"calculated"`
  *  projections whose served `pg_type` is ILIKE-safe. The UI type is
  *  presentation, never a statement about the rendered expression's
  *  searchability — a calc `type:"ref"` identity column displays the
- *  very name the search matches. Mirrors the wire `search_in`
- *  allowlist derivation in dal-pg (`deriveListWireSets`). */
+ *  very name the search matches. Machine-syntax formats are not prose —
+ *  they are excluded regardless of the declared text type. Mirrors the
+ *  wire `search_in` allowlist derivation in dal-pg (`deriveListWireSets`). */
 export function searchableTextColumns(columns: MetaColumn[]): MetaColumn[] {
   return columns.filter(
     (c) =>
       isColumnSearchable(c) &&
+      !(c.format && MACHINE_SYNTAX_TEXT_FORMATS.has(c.format)) &&
       (c.type === "text" ||
         (c.kind === "calculated" && isTextlikePgType(c.pg_type))),
   );
@@ -247,6 +288,28 @@ export function getOperatorsForColumnType(columnType: string): FilterOperator[] 
 }
 
 /**
+ * Column-aware operator set — the SEMANTIC derivation every filter surface
+ * must use. A governed-vocabulary column (`options_source` — timezones,
+ * currencies, census subjects…) or an entity `ref` renders a combobox
+ * value picker: the user picks whole values, never free text, so textual
+ * operators (contains/startsWith/endsWith) are unfillable nonsense and
+ * ordering comparisons on uuid refs are meaningless — equality only. The
+ * bare-type `getOperatorsForColumnType` remains for callers that only
+ * have a type string; surfaces with the column contract use THIS.
+ */
+export function getOperatorsForColumn(
+  col: Pick<MetaColumn, "type"> & Partial<Pick<MetaColumn, "options_source" | "nullable">>,
+): FilterOperator[] {
+  const base: FilterOperator[] =
+    col.options_source || col.type === "ref" ? ["=", "!="] : getOperatorsForColumnType(col.type);
+  // Null tests are column-aware: only a column the served meta proves
+  // nullable can meaningfully filter on absence. Absent/unknown nullability
+  // fails closed — never offered.
+  if (col.nullable === true) return [...base, "IS NULL", "IS NOT NULL"];
+  return base;
+}
+
+/**
  * Canonical `FilterOperator → Lucide icon` map — the ONE operator-icon
  * vocabulary every filter surface renders (advanced operator combobox,
  * filter chips, summaries). Values are `@lucide/svelte` icon names,
@@ -263,6 +326,8 @@ export const FILTER_OPERATOR_ICON: Record<FilterOperator, string> = {
   startsWith: "list-start",
   endsWith: "list-end",
   BETWEEN: "list-indent-increase",
+  "IS NULL": "circle-dashed",
+  "IS NOT NULL": "circle-check",
 };
 
 /**
@@ -337,6 +402,13 @@ const COLUMN_SCHEMA_FORMAT: Partial<Record<MetaColumnFormat, string>> = {
   time: "time",
   identifier: "uuid",
   lang: "lang",
+  // Cadence wire vocabularies — distinct schema formats (the wires differ)
+  // but ONE icon family downstream: scheduler and reviver share the
+  // clipboard-clock glyph (user-ratified convention 2026-11-26).
+  schedule_spec: "schedule_spec",
+  revive_interval: "revive_interval",
+  revive_offset: "revive_offset",
+  i18n_key: "i18n_key",
 };
 
 /**
@@ -357,4 +429,6 @@ export const FILTER_OPERATOR_KEY: Record<FilterOperator, string> = {
   startsWith: "starts_with",
   endsWith: "ends_with",
   BETWEEN: "between",
+  "IS NULL": "is_null",
+  "IS NOT NULL": "is_not_null",
 };

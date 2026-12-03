@@ -26,7 +26,7 @@ export const DEFAULT_PAGE_ICON = "file-box";
 export const DEFAULT_ROUTE_ICONS: Record<PageRouteKind, string> = {
   list: "table-2",
   detail: "text-cursor-input",
-  create: "text-cursor-input",
+  create: "file-plus",
   page: DEFAULT_PAGE_ICON,
   dict: "table-dictionary",
 };
@@ -230,6 +230,26 @@ export type ModuleNavLink = {
    * `children`.
    */
   default?: boolean;
+  /**
+   * Explicit pin position (1-based) in the leaf array — the ONLY ordering
+   * semantic the contract carries (user-ratified 2026-11-27). Leaves with
+   * `order` are pinned at their position in declaration order of the pin
+   * value; every unpinned leaf fills the remaining slots ALPHABETICALLY by
+   * its translated label. The sort happens at render time in the FE — the
+   * only place the translation exists — never in this payload, which stays
+   * language-neutral. A pin beyond the array length clamps to last;
+   * colliding pins tie-break alphabetically. Absent = unpinned.
+   */
+  order?: number;
+  /**
+   * false = popover-only leaf — the sidebar never renders it (auto-wired
+   * create leaves, user-ratified 2026-11-27: creates surface ONLY in the
+   * launcher popover; the sidebar stays flat single-level). Absent or
+   * true keeps the leaf in every surface. Pure visibility semantics —
+   * the leaf's route is unaffected, and everything that impacts the
+   * route impacts the leaf regardless.
+   */
+  sidebar?: boolean;
   children?: ModuleNavLink[];
 };
 

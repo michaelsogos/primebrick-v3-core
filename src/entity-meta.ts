@@ -31,6 +31,14 @@ export type EntityActionSentinel =
 
 /** Backing route of an `EntityAction` — emitted by the BE route scan. */
 export interface EntityActionEndpoint {
+  /** Authored capture-question overrides for `@ReasonOf` bindings, keyed by
+   *  the PARENT field — `reason_questions: { deleted_at: "crm.my.key" }`.
+   *  The dev owns the key in their module namespace and seeds its translations;
+   *  the derivation carries it verbatim into the served
+   *  `reason_capture.capture_label_key`. Absent bindings fall back to the
+   *  platform default question. FE-facing meta authoring — never in the
+   *  entity class (the data model carries no copy). */
+  reason_questions?: Record<string, string>;
   /** HTTP method of the backing route (`GET`, `POST`, `PUT`, `DELETE`, ...). */
   method: string;
   /** Full registered API path with `:param` placeholders verbatim
@@ -571,6 +579,17 @@ export type MetaColumn = {
    *  key stays client-writable instead. Derived by
    *  `withColumnConstraints` — authors MUST NOT set it. */
   managed?: boolean;
+  /** System-generated sequence value — derived ONLY when the entity class
+   *  binds `@SequenceField` (the served `format:"sequence"` carries the
+   *  deterministic bound `seq.uuid`). The field stays visible but disabled
+   *  on create AND update: create shows the next-value forecast as an
+   *  in-field ghost preview, update shows the persisted literal; the form
+   *  payload omits the untouched slot and the write transaction allocates
+   *  the real value. Never required merely because the physical column is
+   *  non-nullable. Derived by `withColumnConstraints` — authors MUST NOT
+   *  set it. Distinct from `managed` (DB-filled identity keys, excluded
+   *  from forms) and `immutable` (editable on create, frozen on update). */
+  system_generated?: boolean;
   /** Authored: set once at creation OR derived by a dedicated process —
    *  never editable afterwards. Editable on `kind:"create"` forms,
    *  rendered disabled on update/detail surfaces, and excluded from
@@ -579,6 +598,31 @@ export type MetaColumn = {
    *  (idp_code, avatar_initials, onboarding_completed). Distinct from
    *  `managed` (DB-filled key) and `audited` (lifecycle facts). */
   immutable?: boolean;
+  /** Write-once lifecycle — settable while EMPTY, frozen once set, forever.
+   *  Derived by `withColumnConstraints` from the entity class `@WriteOnce`
+   *  binding — authors MUST NOT set it. Semantics per surface:
+   *  create forms edit it like any business column (the persisted value is
+   *  empty by construction); update/detail surfaces render it editable ONLY
+   *  while the persisted value is null/absent and frozen (disabled, excluded
+   *  from update payloads) the moment a value exists. There is NO correction
+   *  path — lifecycle is the value's own nature; permission-based edit
+   *  rights are field security, a different concept never conflated with it.
+   *  Composition: `immutable` is stricter (frozen after create even when
+   *  empty) so declaring both is contradictory and rejected at meta
+   *  construction; `managed`/`system_generated`/`audited` columns are
+   *  server-owned and can never be write-once. On an `@IanaOf` pair the
+   *  freeze is atomic: once the instant is first written BOTH columns
+   *  freeze — the pair shares one widget and never travels separately. */
+  write_once?: boolean;
+  /**
+   * `db_default` — the column carries a physical `@Column({defaultSql})`:
+   * the database completes the value when the write omits it. DERIVED by
+   * `withColumnConstraints` — never authored. Gates the create-required
+   * check in `checkEntityFields`: omission is completable, never
+   * incomplete. Distinct from `default` (the create-surface prefill —
+   * an authored prefill carries no server-side completion guarantee).
+   */
+  db_default?: boolean;
   /**
    * `default` — the column's create-surface initial value. Two sources,
    * ONE served key. May carry a `ColumnDefaultSpec` (computed spec —
@@ -600,8 +644,50 @@ export type MetaColumn = {
    * the record); the placement-level `default_value` overrides it per
    * form. Wire: ext-json typed — `bigint`/`Decimal` survive verbatim. */
   default?: unknown;
+  /**
+   * `uniques` — unique-group membership keys this column participates in.
+   * DERIVED by `withColumnConstraints` from the entity class `@Unique()` /
+   * `@UniqueIndex()` declarations — authors MUST NOT set it (the helper
+   * throws). Semantic keys only, never the physical `{name, order}`:
+   *
+   *   - a bare `@Unique()` projects the deterministic opaque key
+   *     `solo:<column>`;
+   *   - a `@Unique(name, order)` membership projects the class-level
+   *     `@UniqueIndex` name;
+   *   - one column may carry multiple keys.
+   *
+   * A group is projected ONLY when mechanically checkable end-to-end:
+   * every member column is served (a `hidden` member drops the whole
+   * group — a partial filter set would answer false availability), and
+   * the index predicate is either absent, `aliveOnly` (native to the
+   * DAL's `deletedRecords` semantics — the prospective row is alive by
+   * definition) or a flat AND of equality literals on entity columns.
+   * In the equality-literal case the PREDICATE columns carry the group
+   * key too — they join the resolver exactly like composite members, and
+   * the conjunction self-corrects outside the partition (a row with a
+   * different predicate value can never collide inside that index).
+   * Complex predicates (ranges, functions, non-flat SQL) never project —
+   * they are authored `remote_check` territory. The uid column's own
+   * bare `@Unique()` never enters this surface.
+   *
+   * Consumed by the derived `GET check-exists` route (exact-match
+   * validation against one group's field set) and by the form wiring
+   * that schedules the async probe — the BE constraint remains the
+   * enforcement, this is the UX surface that anticipates it. */
+  uniques?: readonly string[];
 
   // AUTHORED — semantic contract the entity class cannot express.
+  /**
+   * `remote_check` — closed-vocab key into the host-injected remote-check
+   * REGISTRY, for availability probes the entity class cannot deduce:
+   * transformations (organization `idp_code` from owner+name), external
+   * probes (username → Casdoor), business rules without a physical unique
+   * (email). Same discipline as `validators`: the key is declared here,
+   * the implementation lives in the host registry (route + param shape
+   * are registry-owned), unknown keys throw at construction. Mutually
+   * exclusive with `uniques` on the same column — a mechanically derived
+   * group needs no authored override. */
+  remote_check?: string;
   /** Field format — see {@link MetaColumnFormat}. */
   format?: MetaColumnFormat;
   /** Extra regex applied to text-ish fields (zod `.regex()`). */
@@ -839,6 +925,22 @@ export type MetaColumn = {
    *  timezone field (IANA id comes from the API row). */
   datetime_iana_toggle?: {
     record_iana_field: string;
+  };
+  /** `@ReasonOf` reverse facet — served on the SOURCE column (the watched
+   *  field, e.g. `deleted_at`), naming the reason column that annotates
+   *  its transitions. Writes that move this field (platform delete/restore
+   *  for `deleted_at`) are reason-captured: the op invoker evaluates the
+   *  binding's reason graph and, on an `ask` verdict, embeds the required
+   *  vocabulary combobox inside the ONE merged confirm dialog — capture
+   *  never happens through form widgets (the reason column itself serves
+   *  `managed`). Class-fact derived, never authored by hand. */
+  reason_capture?: {
+    record_reason_field: string;
+    /** Dev-authored capture label override — carried verbatim from the
+     *  authored meta `reason_questions[parent_field]` (the dev owns the key
+     *  in their module namespace and seeds its translations). Absent when the
+     *  binding accepts the platform default question. */
+    capture_label_key?: string;
   };
   /** `type: "sparkline"` — per-row stacked mini-histogram fed by ONE batch
    *  POST per rows load (virtual column: no DB field expected). The list

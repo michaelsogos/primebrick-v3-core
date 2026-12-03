@@ -60,7 +60,9 @@ export interface FieldIssue {
     | "invalid_json"
     | "schema_mismatch"
     | "not_in_vocab"
-    | "immutable";
+    | "immutable"
+    | "write_once"
+    | "incomplete_pair";
   message: string;
 }
 
@@ -423,8 +425,11 @@ const expectedTypeMsg = (types: readonly unknown[]): string => {
 function jsonTypeMatches(value: unknown, type: string): boolean {
   switch (type) {
     case "string": return typeof value === "string";
-    case "number": return typeof value === "number";
-    case "integer": return typeof value === "number" && Number.isInteger(value);
+    // ext-json wire decodes integers as bigint — a wire `100` arrives as
+    // `100n` and IS the number it represents (same codec-awareness as
+    // `checkFieldValue`'s numeric gate); every bigint is an integer.
+    case "number": return typeof value === "number" || typeof value === "bigint";
+    case "integer": return (typeof value === "number" && Number.isInteger(value)) || typeof value === "bigint";
     case "boolean": return typeof value === "boolean";
     case "array": return Array.isArray(value);
     case "object": return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -432,6 +437,14 @@ function jsonTypeMatches(value: unknown, type: string): boolean {
     default: return true; // unknown type keyword — do not fail on it
   }
 }
+
+/** Numeric-aware equality for `enum`/`const` — the wire codec decodes
+ *  integers as bigint, so a wire `100` must match the schema's numeric
+ *  `100`. Everything else strict-equals (a bigint never equals a string). */
+const jsonValueEquals = (schemaLiteral: unknown, value: unknown): boolean =>
+  schemaLiteral === value ||
+  (typeof schemaLiteral === "number" && typeof value === "bigint" && schemaLiteral === Number(value)) ||
+  (typeof schemaLiteral === "bigint" && typeof value === "number" && Number(schemaLiteral) === value);
 
 export function jsonSchemaCheck(
   value: unknown,
@@ -450,10 +463,10 @@ export function jsonSchemaCheck(
       return out; // type mismatch — deeper checks are meaningless
     }
   }
-  if (Array.isArray(schema.enum) && !schema.enum.includes(value)) {
+  if (Array.isArray(schema.enum) && !schema.enum.some((e) => jsonValueEquals(e, value))) {
     at("not_in_vocab", "app.common.validation.not_in_vocab");
   }
-  if ("const" in schema && schema.const !== value) {
+  if ("const" in schema && !jsonValueEquals(schema.const, value)) {
     at("schema_mismatch", kmsg("app.common.validation.must_equal", { value: extJsonStringify(schema.const) }));
   }
 
@@ -482,20 +495,26 @@ export function jsonSchemaCheck(
     }
   }
 
-  if (typeof value === "number") {
-    if (typeof schema.minimum === "number" && value < schema.minimum) {
+  if (typeof value === "number" || typeof value === "bigint") {
+    // Wire integers arrive as bigint — convert once for the constraint
+    // checks (the schema bounds are JS numbers by construction, so the
+    // conversion never decides a borderline case differently; mixing
+    // bigint into `%` would throw instead). Same precedent as
+    // `checkFieldValue`'s numeric gate.
+    const num = typeof value === "bigint" ? Number(value) : value;
+    if (typeof schema.minimum === "number" && num < schema.minimum) {
       at("too_small", kmsg("app.common.validation.minimum", { min: schema.minimum }));
     }
-    if (typeof schema.maximum === "number" && value > schema.maximum) {
+    if (typeof schema.maximum === "number" && num > schema.maximum) {
       at("too_big", kmsg("app.common.validation.maximum", { max: schema.maximum }));
     }
-    if (typeof schema.exclusiveMinimum === "number" && value <= schema.exclusiveMinimum) {
+    if (typeof schema.exclusiveMinimum === "number" && num <= schema.exclusiveMinimum) {
       at("too_small", kmsg("app.common.validation.exclusive_minimum", { min: schema.exclusiveMinimum }));
     }
-    if (typeof schema.exclusiveMaximum === "number" && value >= schema.exclusiveMaximum) {
+    if (typeof schema.exclusiveMaximum === "number" && num >= schema.exclusiveMaximum) {
       at("too_big", kmsg("app.common.validation.exclusive_maximum", { max: schema.exclusiveMaximum }));
     }
-    if (typeof schema.multipleOf === "number" && schema.multipleOf !== 0 && value % schema.multipleOf !== 0) {
+    if (typeof schema.multipleOf === "number" && schema.multipleOf !== 0 && num % schema.multipleOf !== 0) {
       at("schema_mismatch", kmsg("app.common.validation.multiple_of", { of: schema.multipleOf }));
     }
   }
@@ -726,6 +745,14 @@ export interface CheckEntityFieldsOptions {
   /** `partial: true` — update semantics: only present keys validated,
    *  absent required fields skipped. Default false (create semantics). */
   partial?: boolean;
+  /** `existing` — the pre-write row state (merged-record pattern, the
+   *  `assertTriggerShape` precedent: the predicate stays stateless, the
+   *  write caller supplies row state). Required to evaluate the
+   *  `write_once` lifecycle: a write-once column is writable while the
+   *  row holds no value, frozen forever once set — same-value rewrite
+   *  and clearing included (no correction path). Absent on create →
+   *  freeze vacuous (create IS the first write). */
+  existing?: Record<string, unknown>;
 }
 
 /**
@@ -759,7 +786,11 @@ export function checkEntityFields(
         col.kind === "virtual" ||
         // Seq-bound: absent on create = allocate from the field's default
         // sequence — the directive is optional input, never a literal.
-        col.seq !== undefined;
+        col.seq !== undefined ||
+      // db_default: the physical defaultSql completes the write when the
+      // key is absent (the dal insert omits absent keys, the DB fills) —
+      // omission is completable by construction, never an incomplete write.
+      col.db_default === true;
       if (!opts.partial && col.nullable === false && !managed) {
         out.push(issue(col.key, "required", "app.common.validation.required"));
       }
@@ -775,11 +806,45 @@ export function checkEntityFields(
       continue;
     }
     const value = entity[col.key];
+    // `write_once` is the until-set lifecycle (NOT immutable): writable
+    // while the row holds no value, frozen forever once set — absolute,
+    // no correction path: a same-value rewrite IS a write on a frozen
+    // column, and clearing is one too. A touch = key present with a
+    // defined value (the write path skips `undefined` — it never lands).
+    // Evaluated only when the caller passes the pre-write row state;
+    // writing a still-empty column is the legitimate first write.
+    if (opts.partial === true && col.write_once === true && value !== undefined && opts.existing !== undefined) {
+      const cur = opts.existing[col.key];
+      if (cur !== undefined && cur !== null && cur !== "") {
+        out.push(issue(col.key, "write_once", "app.common.validation.write_once"));
+        continue;
+      }
+    }
     if (value === undefined || value === null || value === "") {
       if (col.nullable === false) out.push(issue(col.key, "required", "app.common.validation.required"));
       continue;
     }
     out.push(...checkFieldValue(col, value));
+  }
+  // ── `@IanaOf` pair atomicity — the instant+zone pair is ONE logical
+  //    field: any write carrying exactly ONE of the two columns is a
+  //    malformed write of that field, on create and update alike.
+  //    Presence-based and stateless — the pair either travels together
+  //    or not at all (both-null is a coherent write; one-absent never
+  //    is). The pairing fact lives on the INSTANT column's meta
+  //    (`datetime_iana_toggle.record_iana_field`); the issue lands on
+  //    the MISSING partner so the writer learns what to add, not what
+  //    to remove.
+  for (const col of meta.columns) {
+    const zoneKey = col.datetime_iana_toggle?.record_iana_field;
+    if (typeof zoneKey !== "string" || zoneKey.length === 0) continue;
+    const hasInstant = col.key in entity;
+    const hasZone = zoneKey in entity;
+    if (hasInstant !== hasZone) {
+      out.push(
+        issue(hasInstant ? zoneKey : col.key, "incomplete_pair", "app.common.validation.incomplete_pair"),
+      );
+    }
   }
   return out;
 }
