@@ -121,3 +121,14 @@ export const logger = {
   warn: (msg: string, meta?: Record<string, unknown>) => emit("warn", msg, meta),
   error: (msg: string, meta?: Record<string, unknown>) => emit("error", msg, meta),
 };
+
+/**
+ * Wire the core transport to the environment's own console floor — the ONE
+ * legitimate console writer, owned here where the floor already lives. Host
+ * runtimes without their own pipeline yet (browser apps pre-OTel, playwright
+ * harnesses, thin CLIs) call this once at boot; emissions then surface with
+ * core formatting instead of vanishing into the pre-wire buffer.
+ */
+export function wireCoreConsoleTransport(): void {
+  setCoreLogTransport((entry) => defaultWrite(entry));
+}
