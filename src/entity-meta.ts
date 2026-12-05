@@ -1166,6 +1166,18 @@ export interface EntityMeta {
    * comboboxes, lists, chips.
    */
   display_name?: string;
+  /**
+   * Optional nav placement metadata for the recursive derived tree
+   * (2026-12 contract wave, parent B1): declares WHERE the entity's leaf
+   * lands inside the owning module's nav. Absent → derivation applies the
+   * standard rules (dicts under `settings/enumerators`, operational
+   * entities under `default_operational_group` or the reserved
+   * `operational_area` fallback).
+   */
+  navigation?: {
+    /** snake_case group ids, relative to the module's own nav tree. */
+    group_path?: string[];
+  };
   /** Per-op enable overrides — may ONLY toggle `enabled` on route-backed
    *  ops; a missing route already produces `enabled: false`. */
   actions_overrides?: ActionsOverrides;

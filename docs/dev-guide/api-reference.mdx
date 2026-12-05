@@ -226,6 +226,12 @@ OPTIONAL here: `assembleMeta` materializes it as
 `"${" + display_field + "}"` when absent — it is always present in the
 served response. Used automatically for edit-page titles; reusable for
 comboboxes, lists, chips. |
+| navigation | `{ group_path: string[] }` | Optional nav placement metadata for the recursive derived tree
+(2026-12 contract wave, parent B1): declares WHERE the entity's leaf
+lands inside the owning module's nav. Absent → derivation applies the
+standard rules (dicts under `settings/enumerators`, operational
+entities under `default_operational_group` or the reserved
+`operational_area` fallback). |
 | actions_overrides | `ActionsOverrides` | Per-op enable overrides — may ONLY toggle `enabled` on route-backed
  ops; a missing route already produces `enabled: false`. |
 | create | `{ surface: "form" \| "sheet" }` | Create surface declaration — HOW `create.single` is exercised.
@@ -951,6 +957,17 @@ entries. `remote` is assigned by the host loader after the chunk
 resolves; `mfaStepUp`/`openSheet`/`hostApi` are built-ins the host
 always provides (a caller may override them in tests).
 
+### `ModuleNavContribution`
+
+The serializable RELATIVE builtin contribution shape — core-owned so the
+DAL→SDK nav seam shares the contract without sharing persistence entities
+and without a DAL↔SDK dependency. A builtin provider (e.g. dal-pg
+sequences) emits these; the SDK's derivation merges them into the module's
+recursive tree at `group_path` (snake_case group ids relative to the
+owner module's own tree, root-first — `["settings"]` pins the leaf
+directly under the settings group). Immutable wire values: `group_path`
+is readonly by construction.
+
 ### `ModuleNavDeclaration`
 
 A module's self-described navigation declaration — the payload a service
@@ -964,22 +981,32 @@ that ships it, never declared inside a host module's registry.
 a page under a shared prefix like `/system/jobs` resolves to the owning
 module, not to the module owning the broader `/system` prefix).
 
+### `ModuleNavGroup`
+
+A virtual sidebar GROUP — the container node of the recursive nav tree
+(2026-12 contract wave, parent B1). Groups are STRUCTURE, never pages:
+they never carry `href`, `default`, `sidebar`, or access semantics — a
+group has no route, no visibility gate of its own, and no default
+navigation target. Only groups nest: `children` is a forest of
+ModuleNavNode at any depth. Group ids are snake_case and scoped
+to the owning module's tree.
+
 ### `ModuleNavLink`
 
-One sidebar navigation link contributed by a module. `children` is the
-collapsible-group mechanism (the shell renders children under the parent).
+One sidebar navigation LEAF contributed by a module — the only nav node
+that is navigable: `href` is required. Nesting through a leaf is retired
+(2026-12 contract wave): only ModuleNavGroup nests — grouping is a
+structural concern, never a property of a navigable page. `kind` is the
+optional discriminant of the ModuleNavNode union: absent means
+leaf (backward compatible with pre-recursive declarations), `"group"`
+marks a virtual container.
 
-### `ModuleNavSibling`
+### `ModuleNavNode`
 
-A sidebar-sibling declaration — lifts a SECOND module node next to the
-owning module under the same launcher root (e.g. CRM's "Impostazioni"
-node sibling of the CRM module). The owning service declares it inside
-`endpoints.nav.siblings`; discovery emits it as an extra module entry
-(`id: "<code>-<id>"`, `part_of` inherited) whose `route_prefixes` MUST
-nest strictly under one of the owner's — longest-prefix ownership then
-resolves the sibling's pages to the sibling node, never the parent.
-The access namespace derives as `<moduleNs>.<id>` (e.g.
-`access.crm.settings`) — leaf keys keep the standard route-derived form.
+The closed nav-node union — a module's `nav` is a forest of these.
+Discriminate on `kind`: `"group"` (required on groups) vs absent/`"leaf"`.
+
+**Type:** `ModuleNavLink \| ModuleNavGroup`
 
 ### `ModuleNotifyInput`
 
@@ -1662,6 +1689,17 @@ Semantic derivation slot — declares what context the field wants so
 
 **Type:** `"x_semantic"`
 
+### `RESERVED_NAV_GROUP_IDS`
+
+Reserved structural group ids — scoped inside every module tree. A module
+never authors a group with these ids as ordinary operational containers:
+`settings` and `enumerators` are materialized by the recursive derivation,
+`operational_area` is the fallback container for unassigned operational
+leaves when the module declares no `default_operational_group`.
+Frozen — structural vocabulary is immutable by construction.
+
+**Type:** `readonly ["settings", "enumerators", "operational_area"]`
+
 ### `REVIVE_AT_RE`
 
 **Type:** `RegExp`
@@ -1764,6 +1802,24 @@ Adding a language = add the tag here + seed translations + bump the
 CHECK constraints — a deliberate release-scoped change, never data.
 
 **Type:** `readonly ["en-GB", "en-US", "it-IT", "fr-FR", "es-ES", "de-DE", "pt-PT"]`
+
+### `SYSTEM_ROOT`
+
+The platform-root vocabulary core owns — the structural constants the
+recursive nav projection is built around. `global_settings` is NOT a
+service-module group id and may never appear inside service declarations:
+it exists only in the root projection of the BE-owned reserved settings
+module.
+
+**Type:** `"system"`
+
+### `SYSTEM_SETTINGS_GROUP_ID`
+
+**Type:** `"global_settings"`
+
+### `SYSTEM_SETTINGS_GROUP_LABEL_KEY`
+
+**Type:** `"app.nav.global_settings"`
 
 ### `TEN`
 
