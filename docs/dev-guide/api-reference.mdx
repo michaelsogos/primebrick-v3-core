@@ -74,6 +74,13 @@ Collaboration fragment injected by `assembleMeta` at serve time.
 | enabled | `boolean` |  |
 | expose_editing_value | `boolean` |  |
 
+### `CoreConsoleIdentity`
+
+| Field | Type | Description |
+|-------|------|-------------|
+| service | `string` |  |
+| version | `string` |  |
+
 ### `CoreLogEntry`
 
 | Field | Type | Description |
@@ -3271,5 +3278,17 @@ Iterate every property schema a JSON schema declares — nested objects
 |-----------|------|-------------|
 | schema | `Record<string, unknown>` |  |
 | prefix | `string` |  |
+
+### `wireCoreConsoleTransport(identity): void`
+
+Wire the core transport to the environment's own console floor — the ONE
+legitimate console writer, owned here where the floor already lives. Host
+runtimes without their own pipeline yet (browser apps pre-OTel, playwright
+harnesses, thin CLIs) call this once at boot; emissions then surface with
+core formatting instead of vanishing into the pre-wire buffer.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| identity | `CoreConsoleIdentity` |  |
 
 <!-- END -->

@@ -83,16 +83,72 @@ export function getCoreLogTransport(): CoreLogTransport | null {
   return transport;
 }
 
-function defaultWrite(entry: CoreLogEntry): void {
+// ─── ANSI colors ────────────────────────────────────────────────────────────
+// Same visual language as the SDK host logger (sdk lifecycle/logger.ts):
+// blue timestamp, level-colored padded level, magenta [service#version] tag.
+// Honors NO_COLOR / FORCE_COLOR; TTY detection is feature-guarded because the
+// floor is env-neutral — a browser has no process.stdout (and devtools already
+// color-code by console method, so plain is correct there).
+// ESC is built via fromCharCode so the source contains no raw control bytes.
+
+const ESC = String.fromCharCode(27);
+
+const COLOR_ENABLED = (() => {
+  const proc = (globalThis as { process?: { env?: Record<string, string | undefined>; stdout?: { isTTY?: boolean } } }).process;
+  if (!proc?.env) return false;
+  if (proc.env.FORCE_COLOR === "1") return true;
+  if (proc.env.NO_COLOR !== undefined) return false;
+  return Boolean(proc.stdout?.isTTY);
+})();
+
+const C = {
+  reset: `${ESC}[0m`,
+  dim: `${ESC}[2m`,
+  gray: `${ESC}[90m`,
+  cyan: `${ESC}[36m`,
+  yellow: `${ESC}[33m`,
+  blue: `${ESC}[94m`,
+  magenta: `${ESC}[95m`,
+  magentaDark: `${ESC}[35m`,
+  red: `${ESC}[31m`,
+} as const;
+
+const LEVEL_COLOR: Record<CoreLogLevel, string> = {
+  debug: C.gray,
+  info: C.cyan,
+  warn: C.yellow,
+  error: C.red,
+};
+
+const paint = (code: string, s: string): string => (COLOR_ENABLED ? `${code}${s}${C.reset}` : s);
+
+/** Fixed width of the `[service#version]` column — same contract as the SDK host logger. */
+const TAG_COLUMN_WIDTH = 26;
+
+export interface CoreConsoleIdentity {
+  service?: string;
+  version?: string;
+}
+
+function defaultWrite(entry: CoreLogEntry, identity?: CoreConsoleIdentity): void {
   let metaSuffix = "";
   if (entry.meta !== undefined && Object.keys(entry.meta).length > 0) {
     try {
-      metaSuffix = ` ${extJsonStringify(entry.meta)}`;
+      metaSuffix = paint(C.dim, ` ${extJsonStringify(entry.meta)}`);
     } catch {
       metaSuffix = " [meta unserializable]";
     }
   }
-  const line = `${entry.at} ${entry.level.padEnd(5)} ${entry.msg}${metaSuffix}`;
+  let tag = "";
+  if (identity?.service) {
+    const rawTag = `[${identity.service}${identity.version ? `#${identity.version}` : ""}]`;
+    tag =
+      paint(C.magenta, `[${identity.service}`) +
+      (identity.version ? paint(C.magentaDark, `#${identity.version}`) : "") +
+      paint(C.magenta, "]") +
+      " ".repeat(Math.max(0, TAG_COLUMN_WIDTH - rawTag.length));
+  }
+  const line = `${paint(C.blue, entry.at)} ${paint(LEVEL_COLOR[entry.level], entry.level.padEnd(5))} ${tag}${entry.msg}${metaSuffix}`;
   // eslint-disable-next-line no-console -- the default floor IS the console
   const sink = entry.level === "debug" ? console.debug
     : entry.level === "info" ? console.info
@@ -121,3 +177,14 @@ export const logger = {
   warn: (msg: string, meta?: Record<string, unknown>) => emit("warn", msg, meta),
   error: (msg: string, meta?: Record<string, unknown>) => emit("error", msg, meta),
 };
+
+/**
+ * Wire the core transport to the environment's own console floor — the ONE
+ * legitimate console writer, owned here where the floor already lives. Host
+ * runtimes without their own pipeline yet (browser apps pre-OTel, playwright
+ * harnesses, thin CLIs) call this once at boot; emissions then surface with
+ * core formatting instead of vanishing into the pre-wire buffer.
+ */
+export function wireCoreConsoleTransport(identity?: CoreConsoleIdentity): void {
+  setCoreLogTransport((entry) => defaultWrite(entry, identity));
+}
