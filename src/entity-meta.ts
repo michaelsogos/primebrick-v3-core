@@ -916,8 +916,13 @@ export type MetaColumn = {
         label_key: string;
         /** Literal label override — wins over `label_key` when present. */
         label_text?: string;
-        /** Badge color. */
-        color: string;
+        /** Badge color — OPTIONAL and purely cosmetic, never semantic: the
+         *  meaning lives in the value/label, never in the color. Absent =
+         *  the contract default neutral `zinc-300` pill with automatic
+         *  luminance-contrast text (same in light/dark, inline-style based).
+         *  Declaring `zinc-300` explicitly is drift — it restates the
+         *  default as if it were a choice; author nothing instead. */
+        color?: string;
       }
     >;
   };

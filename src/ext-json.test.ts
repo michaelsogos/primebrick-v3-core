@@ -171,7 +171,7 @@ describe("ext-json codec contract", () => {
     const wire = extJsonStringify({ id: 9007199254740993n });
     expect(wire).toBe('{"id":9007199254740993}');
     expect(JSON.parse(wire).id).toBe(9007199254740992); // the corruption ext-json prevents
-    expect(extJsonParse(wire).id).toBe(9007199254740993n);
+    expect(extJsonParse<{ id: bigint }>(wire).id).toBe(9007199254740993n);
   });
 
   it("round-trips the Decimal '…d' wire convention as an opaque string", () => {
