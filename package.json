@@ -71,17 +71,23 @@
     }
   },
   "files": [
-    "dist/"
+    "dist/",
+    "NOTICE",
+    "THIRD-PARTY-NOTICES.md",
+    "licensing-manifest.json",
+    "licensing-sbom.spdx.json",
+    "licenses/"
   ],
   "scripts": {
     "version:auto": "node scripts/version-sync.mjs",
-    "prebuild": "node scripts/version-sync.mjs && pnpm check:standards && pnpm extract-docs",
+    "prebuild": "node scripts/version-sync.mjs && pnpm check:standards && pnpm extract-docs && pnpm generate:licenses",
     "build": "tsc",
     "prepare": "tsc",
     "test": "pnpm check:standards && tsc --noEmit -p tsconfig.test.json && vitest run",
     "test:watch": "vitest",
     "extract-docs": "node scripts/extract-api-docs.mjs && node scripts/render-api-reference.mjs",
-    "check:standards": "bun ../primebrick-v3-sdk/tools/check-standards.ts src --profile=lib"
+    "check:standards": "bun ../primebrick-v3-sdk/tools/check-standards.ts src --profile=lib",
+    "generate:licenses": "bun ../primebrick-v3-sdk/tools/licensing/cli.ts --lockfile ../primebrick-workspace/pnpm-lock.yaml --importer ../primebrick-v3-core --artifact npm-core --node-modules ../primebrick-workspace/node_modules --out . && node -e \"require('node:fs').copyFileSync('THIRD-PARTY-NOTICES.md','NOTICE')\""
   },
   "publishConfig": {
     "access": "public",
