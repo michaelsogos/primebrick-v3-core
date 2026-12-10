@@ -18,6 +18,7 @@
       "licenseConcluded": "MIT",
       "family": "permissive",
       "overlay": false,
+      "resolution": "declared",
       "copyright": "Copyright © `<2025>` `Michael Mclaughlin`",
       "upstreamUrl": "https://github.com/MikeMcl/bignumber.js",
       "obligations": [
@@ -33,6 +34,7 @@
       "licenseConcluded": "MIT",
       "family": "permissive",
       "overlay": false,
+      "resolution": "declared",
       "copyright": "Copyright (c) 2013 Andrey Sidorov",
       "upstreamUrl": "git@github.com:sidorares/json-bigint",
       "obligations": [
