@@ -242,7 +242,7 @@ describe("seedPayloadMapEntries — declared automation, explicit wins", () => {
     type: "object",
     properties: { customer: { type: "object", properties: { uuid: { type: "string" } } } },
   };
-  const sourceEntity = { key: "customer", entity: "customer", table: "customers" };
+  const sourceEntity = { entity: "customer", table: "customers" };
 
   it("seeds inject + semantic entries; entity.id unresolved → absent", () => {
     const out = seedPayloadMapEntries(targetSchema, sourceSchema, sourceEntity, {});

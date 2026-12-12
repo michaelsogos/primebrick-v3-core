@@ -433,15 +433,12 @@ export type EmitDecl = {
    */
   payload_schema?: Record<string, unknown>;
   /**
-   * Entity-context pointer — declares WHERE inside the payload the event
-   * carries a domain-entity snapshot. Lets callable fields annotated
-   * `x_semantic: "entity.*"` derive their source deterministically (no
-   * name-matching): `entity.uuid` → `path "$.<key>.uuid"`, `entity.table`
-   * → `const "<table>"`.
+   * Entity-context pointer — declares the domain entity and physical table.
+   * Callable fields annotated `x_semantic: "entity.*"` derive their source
+   * deterministically (no name-matching): `entity.uuid` → `path
+   * "$.event.uuid"`, `entity.table` → `const "<table>"`.
    */
   entity?: {
-    /** Top-level payload key holding the snapshot (e.g. `customer`). */
-    key: string;
     /** Entity name (singular, e.g. `customer`) — display/traceability. */
     entity: string;
     /** Physical table name (e.g. `customers`) — feeds `entity.table`.

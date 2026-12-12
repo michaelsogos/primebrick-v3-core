@@ -467,15 +467,15 @@ interface JsonSchemaLike {
 function semanticEntry(
   slot: PayloadSemanticSlot,
   sourceSchema: JsonSchemaLike | undefined,
-  sourceEntity: { key: string; entity: string; table?: string } | undefined,
+  sourceEntity: { entity: string; table?: string } | undefined,
 ): PayloadMapEntry | undefined {
   switch (slot) {
     case "entity.uuid":
       return sourceEntity ? { kind: "path", path: "$.event.uuid" } : undefined;
     case "entity.id": {
-      const sub = sourceSchema?.properties?.[sourceEntity?.key ?? ""];
+      const sub = sourceSchema?.properties?.entity;
       if (!sourceEntity || !sub?.properties?.id) return undefined;
-      return { kind: "path", path: `$.${sourceEntity.key}.id` };
+      return { kind: "path", path: "$.entity.id" };
     }
     case "entity.table":
       return sourceEntity?.table ? { kind: "const", value: sourceEntity.table } : undefined;
@@ -497,7 +497,7 @@ function semanticEntry(
 export function seedPayloadMapEntries(
   targetSchema: Record<string, unknown> | undefined,
   sourceSchema: Record<string, unknown> | undefined,
-  sourceEntity: { key: string; entity: string; table?: string } | undefined,
+  sourceEntity: { entity: string; table?: string } | undefined,
   map: PayloadMap,
 ): PayloadMap {
   if (!targetSchema?.properties) return map;
