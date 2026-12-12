@@ -471,11 +471,11 @@ function semanticEntry(
 ): PayloadMapEntry | undefined {
   switch (slot) {
     case "entity.uuid":
+      return sourceEntity ? { kind: "path", path: "$.event.uuid" } : undefined;
     case "entity.id": {
-      const leaf = slot === "entity.uuid" ? "uuid" : "id";
       const sub = sourceSchema?.properties?.[sourceEntity?.key ?? ""];
-      if (!sourceEntity || !sub?.properties?.[leaf]) return undefined;
-      return { kind: "path", path: `$.${sourceEntity.key}.${leaf}` };
+      if (!sourceEntity || !sub?.properties?.id) return undefined;
+      return { kind: "path", path: `$.${sourceEntity.key}.id` };
     }
     case "entity.table":
       return sourceEntity?.table ? { kind: "const", value: sourceEntity.table } : undefined;
