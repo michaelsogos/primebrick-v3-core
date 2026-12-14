@@ -516,6 +516,15 @@ export type MetaColumn = {
   /** Included in "search in fields" scope + backend default search
    *  (default true; set false for non-text-physical or sensitive fields). */
   searchable?: boolean;
+  /** FLE class fact (piece 3.5 ratified) — the column is field-level
+   *  encrypted per-record. DERIVED from the entity class `@FieldSecured`
+   *  declaration, never authored: the FE uses it with row-level presence
+   *  rules to render the shield affordances (piece 7.4). */
+  secured?: boolean;
+  /** FLE tier class fact — `encrypted` cold (display-only decrypt, never
+   *  queryable) vs `encrypted+hot` (mirrored in the owner-process RAM
+   *  query index, exact/LIKE/sort power). Derived, never authored. */
+  secured_tier?: "encrypted" | "encrypted+hot";
   /** Visible by default (default true). */
   default_visible?: boolean;
   /** Pinned at the left of the table, rendered before normal columns. */
