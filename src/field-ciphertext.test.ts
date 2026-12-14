@@ -14,6 +14,7 @@
  */
 
 import { describe, expect, it } from "vitest";
+import { extJsonStringify } from "./ext-json.js";
 import {
   buildFieldCiphertext,
   FIELD_CRYPTO_VERSION,
@@ -64,7 +65,7 @@ describe("field-ciphertext envelope — frozen format enc:v1", () => {
       "enc:v1:abc:AAAA+BB/", // non-base64url charset in payload
       "enc:v1:abc:AAAA BB", // whitespace in payload
     ]) {
-      expect(() => parseFieldCiphertext(bad), `must reject: ${JSON.stringify(bad)}`).toThrow(FieldCiphertextFormatError);
+      expect(() => parseFieldCiphertext(bad), `must reject: ${extJsonStringify(bad)}`).toThrow(FieldCiphertextFormatError);
     }
   });
 
