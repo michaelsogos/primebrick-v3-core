@@ -322,8 +322,39 @@ export type MetaColumnFormat =
  * COLUMN (`MetaColumn.options_source`), never on a form placement:
  * the same contract feeds forms, list filters and docs generation.
  * Closed union on purpose — an unknown source is a construction error.
+ *
+ * ENTITY-BACKED CLIENT DICTIONARY shape — `{entity, value_field, label_field?}`:
+ * the options are the DISTINCT values of `value_field` across the rows of
+ * the served entity `entity`, resolved CLIENT-side (the complete dict-sized
+ * vocabulary is fetched once and cached — never server-paged). Distinct
+ * semantics are intrinsic: a vocabulary of duplicated values is a
+ * non-information. `label_field` overrides the option label with another
+ * source-row column; absent, the label IS the value itself (self-describing
+ * — the truthful presentation of natural-key vocabularies like `dtype`).
+ * Unlike `type:"ref"` (server-paged, `/list`-filtered — the shape for large
+ * vocabularies), this shape declares a CLIENT-COMPLETE vocabulary: when the
+ * column also carries `depends_on.filter_field`, the scoping filter applies
+ * client-side over the cached rows — zero refetch on pivot change — with
+ * the same governed cascade semantics (disabled-until-pivot,
+ * reset-on-pivot-change, auto-select when exactly one scoped option
+ * survives). First consumer: `ai_cerebellum.dtype` scoped by
+ * `ai_cerebellum.model_id` over the `ai_model` catalog.
  */
-export type MetaColumnOptionsSource = "census.emits" | "census.callables" | "audit.actors" | "system.roles" | "iana.tzones";
+export type MetaColumnOptionsSource =
+  | "census.emits"
+  | "census.callables"
+  | "audit.actors"
+  | "system.roles"
+  | "iana.tzones"
+  | { entity: string; value_field: string; label_field?: string };
+
+/** Type guard — the entity-backed client-dictionary member of
+ *  {@link MetaColumnOptionsSource} (object shape vs the string literals). */
+export function isEntityBackedOptionsSource(
+  source: MetaColumnOptionsSource | undefined,
+): source is { entity: string; value_field: string; label_field?: string } {
+  return typeof source === "object" && source !== null && typeof source.entity === "string" && typeof source.value_field === "string";
+}
 
 /**
  * Option vocabulary a unit-of-measure selector may draw from.
@@ -723,10 +754,14 @@ export type MetaColumn = {
    * (the pivot) on the same record. The pivot's value/row drives this
    * column's behavior — declared once, never the same edge three times:
    *
-   *   - `filter_field` — `type:"ref"` only: the TARGET column the options
-   *     `/list` filters on (`filters[0][field]=<filter_field>`, op `"="`,
-   *     value = the pivot's stored value). First consumer: account
-   *     `country → legal_form` (options scoped to the picked country).
+ *   - `filter_field` — the SOURCE/TARGET column the pivot value
+ *     constrains: `type:"ref"` columns filter the options `/list`
+ *     server-side (`filters[0][field]=<filter_field>`, op `"="`);
+ *     entity-backed `options_source` columns scope their client-cached
+ *     dictionary client-side instead — zero refetch on pivot change.
+ *     First consumer: account `country → legal_form` (options scoped to
+ *     the picked country); first client-shaped consumer:
+ *     `ai_cerebellum.model_id → dtype`.
    *   - `disabled_when` — gate the whole control while the condition
    *     matches (e.g. `company_dimension` disabled when the picked
    *     `customer_type` row's `code` is `private`).
@@ -745,8 +780,12 @@ export type MetaColumn = {
   depends_on?: {
     /** Sibling column key on the same record — the pivot. */
     field: string;
-    /** `type:"ref"` — the TARGET entity column the options `/list`
-     *  filters on, fed by the pivot's stored value. */
+    /** The SOURCE/TARGET entity column the pivot stored value
+     *  constrains — ONE uniform meaning, two resolution shapes:
+     *  `type:"ref"` columns filter the options `/list` server-side;
+     *  entity-backed `options_source` columns scope the client-cached
+     *  dictionary client-side. Legal on those two shapes only
+     *  (construction-enforced in `withColumnConstraints`). */
     filter_field?: string;
     /** Disable gate — see {@link MetaColumnDependsCondition}. */
     disabled_when?: MetaColumnDependsCondition;

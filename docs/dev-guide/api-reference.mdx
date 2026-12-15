@@ -18,6 +18,10 @@ on every `pnpm extract-docs` run — do not edit by hand.
 
 Errors raised by @primebrick/decimal.
 
+### `FieldCiphertextFormatError`
+
+Input claims the `enc:` shape but violates the format grammar.
+
 ## Interfaces
 
 ### `AdvancedFilter`
@@ -297,6 +301,14 @@ One declared key of an `x_map_keys` declaration (e.g. a template's
 | schema | `Record<string, unknown>` |  |
 | required | `boolean` |  |
 | description | `string` |  |
+
+### `ParsedFieldCiphertext`
+
+| Field | Type | Description |
+|-------|------|-------------|
+| version | `string` |  |
+| subject | `string` |  |
+| payload | `string` | base64url segment — iv ‖ ciphertext ‖ tag. |
 
 ### `PayloadInjectContext`
 
@@ -878,7 +890,24 @@ COLUMN (`MetaColumn.options_source`), never on a form placement:
 the same contract feeds forms, list filters and docs generation.
 Closed union on purpose — an unknown source is a construction error.
 
-**Type:** `"census.emits" \| "census.callables" \| "audit.actors" \| "system.roles" \| "iana.tzones"`
+ENTITY-BACKED CLIENT DICTIONARY shape — `{entity, value_field, label_field?}`:
+the options are the DISTINCT values of `value_field` across the rows of
+the served entity `entity`, resolved CLIENT-side (the complete dict-sized
+vocabulary is fetched once and cached — never server-paged). Distinct
+semantics are intrinsic: a vocabulary of duplicated values is a
+non-information. `label_field` overrides the option label with another
+source-row column; absent, the label IS the value itself (self-describing
+— the truthful presentation of natural-key vocabularies like `dtype`).
+Unlike `type:"ref"` (server-paged, `/list`-filtered — the shape for large
+vocabularies), this shape declares a CLIENT-COMPLETE vocabulary: when the
+column also carries `depends_on.filter_field`, the scoping filter applies
+client-side over the cached rows — zero refetch on pivot change — with
+the same governed cascade semantics (disabled-until-pivot,
+reset-on-pivot-change, auto-select when exactly one scoped option
+survives). First consumer: `ai_cerebellum.dtype` scoped by
+`ai_cerebellum.model_id` over the `ai_model` catalog.
+
+**Type:** `"census.emits" \| "census.callables" \| "audit.actors" \| "system.roles" \| "iana.tzones" \| { entity: string; value_field: string; label_field: string }`
 
 ### `MetaColumnType`
 
@@ -1485,6 +1514,25 @@ Email — same RFC-5322-simplified regex the config validator and the FE
 
 **Type:** `RegExp`
 
+### `FIELD_CRYPTO_VERSION`
+
+Field ciphertext envelope — the frozen `enc:v1` format as pure data.
+
+Contract source: feature-field-security-fle.md piece 7.7 — the format is
+FROZEN: `enc:v1:<subject>:<base64url(iv‖ct‖tag)>`. Every ciphertext ever
+written carries this shape — in live rows, backups, audit deltas,
+replicas — so the grammar can never drift. The embedded subject makes
+every ciphertext self-describing in forensics/backup inspection without
+external context, and is what makes key-destruction erasure renderable.
+
+This module is PURE DATA (piece 6.5): types + parse/build/validate only.
+It performs no cryptographic operation and imports nothing — core is
+environment-neutral by hard invariant (no `node:crypto` here, ever).
+The seal/open operations live in `@primebrick/dal-pg` where the
+interception is repository-level and `node:crypto` sync is legitimate.
+
+**Type:** `"v1"`
+
 ### `FILTER_OPERATOR_ICON`
 
 Canonical `FilterOperator → Lucide icon` map — the ONE operator-icon
@@ -2017,6 +2065,16 @@ First non-`"null"` member of a (possibly union) `type` keyword.
 |-----------|------|-------------|
 | schema | `Record<string, unknown> \| undefined` |  |
 
+### `buildFieldCiphertext(subject, payload): string`
+
+Compose the frozen envelope shape from its segments — the inverse of
+ parse, for producers that already hold ciphertext bytes.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| subject | `string` |  |
+| payload | `string` |  |
+
 ### `ceil(d): Decimal`
 
 Smallest integer `>= d`.
@@ -2473,6 +2531,15 @@ Parseable ISO/RFC3339 datetime.
 |-----------|------|-------------|
 | v | `unknown` |  |
 
+### `isEntityBackedOptionsSource(source): source is { entity: string; value_field: string; label_field: string }`
+
+Type guard — the entity-backed client-dictionary member of
+ MetaColumnOptionsSource (object shape vs the string literals).
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| source | `MetaColumnOptionsSource \| undefined` |  |
+
 ### `isEntityOpEnabled(actions, op): boolean`
 
 Pure enablement check — true when `op` exists in the served `actions`
@@ -2487,6 +2554,14 @@ permission check).
 |-----------|------|-------------|
 | actions | `readonly EntityAction[] \| undefined` |  |
 | op | `string` |  |
+
+### `isFieldCiphertext(value): value is string`
+
+Type guard — the value is a well-formed v1 field ciphertext.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| value | `unknown` |  |
 
 ### `isIdentifier(v): boolean`
 
@@ -2798,6 +2873,15 @@ Scale is preserved as written (`"1.230"` → scale 3).
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | input | `string` |  |
+
+### `parseFieldCiphertext(value): ParsedFieldCiphertext`
+
+Parse a ciphertext value into its self-describing segments.
+ Throws FieldCiphertextFormatError on malformed input.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| value | `string` |  |
 
 ### `parseGraceSpec(text): ReviveSpec \| null`
 
