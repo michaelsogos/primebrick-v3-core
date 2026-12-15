@@ -655,6 +655,20 @@ export type MetaColumn = {
    *  freeze — the pair shares one widget and never travels separately. */
   write_once?: boolean;
   /**
+   * `write_only` — DERIVED from `@Column({ writeMode: "only" })` — never
+   * authored. The column is writable but NEVER readable through generic
+   * read paths: it is excluded from the SQL projection itself, so PG never
+   * returns it on list/get/stream/write-echoes and no downstream strip
+   * logic is load-bearing for it. The only read escape is an explicit
+   * code-authored `svc.find`/`svc.query` projection (the OWASP
+   * automated-delivery seam — machine consumers like the SigV4 verifier).
+   * The fieldsecurity census never offers a read permission for it, and
+   * audit deltas carry only the fact-of-change (key present, values never,
+   * not even ciphertext). The FE renders the write-only state with the
+   * shield-exclamation-point icon wherever secured values surface.
+   */
+  write_only?: boolean;
+  /**
    * `db_default` — the column carries a physical `@Column({defaultSql})`:
    * the database completes the value when the write omits it. DERIVED by
    * `withColumnConstraints` — never authored. Gates the create-required
