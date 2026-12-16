@@ -90,6 +90,17 @@ export interface EntityAction {
   /** In-flight confirm-button label override (default `app.common.
    *  {deleting,restoring}`) — e.g. "Disattivazione…" while disabling. */
   busy_key?: string;
+  /** Display-once result channel (recovery-codes pattern) — the op's
+   *  success response is a one-time reveal (credential secrets, KMS
+   *  passphrases). Names a remote sheet declared in the owning module's
+   *  `nav.sheets[]` (`<module>.<name>`): after a successful dispatch the
+   *  host opens it passing the response verbatim as sheet props — the
+   *  reveal never renders anywhere else. Rides the action because the
+   *  reveal is a property of the op's RESPONSE, never of the surface
+   *  that triggered it — every surface consumes the same contract with
+   *  zero per-page wiring. Source: `entity_op.result_sheet` on the
+   *  backing RPC route. */
+  result_sheet?: string;
 }
 
 /** Per-op overrides — `enabled` toggles route-backed ops; chrome fields
