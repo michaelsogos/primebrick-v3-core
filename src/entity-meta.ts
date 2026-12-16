@@ -563,10 +563,23 @@ export type MetaColumn = {
    *  declaration, never authored: the FE uses it with row-level presence
    *  rules to render the shield affordances (piece 7.4). */
   secured?: boolean;
-  /** FLE tier class fact — `encrypted` cold (display-only decrypt, never
-   *  queryable) vs `encrypted+hot` (mirrored in the owner-process RAM
-   *  query index, exact/LIKE/sort power). Derived, never authored. */
-  secured_tier?: "encrypted" | "encrypted+hot";
+  /** FLE hot-mirror class fact (piece 6 ratified) — the secured column is
+   *  ALSO mirrored plaintext in the owner-process RAM query index
+   *  (exact/LIKE/sort power). Always explicit on secured columns: the
+   *  served meta states the real contract. It is always encrypted at rest
+   *  either way — hot is never a tier of protection. Derived, never
+   *  authored. */
+  hot?: boolean;
+  /** FLE `personal_data` marker (piece 9 ratified) — the column carries
+   *  data of the person; one marked column drags the row into the erasure
+   *  chain. Names WHAT the data is, stable across regulations. Marker
+   *  semantics: present when true, absent otherwise. Derived, never
+   *  authored. */
+  personal_data?: boolean;
+  /** FLE ownership-edge class fact (piece 3.4 ratified) — the FK column
+   *  names the entity owning this row's data subject; the erasure-chain
+   *  derivation walks these edges. Derived, never authored. */
+  ownership_edge?: string;
   /** Visible by default (default true). */
   default_visible?: boolean;
   /** Pinned at the left of the table, rendered before normal columns. */
