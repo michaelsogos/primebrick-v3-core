@@ -731,8 +731,18 @@ export function checkFieldValue(col: MetaColumn, value: unknown, path?: string):
       /* authored pattern invalid — config bug, not a value failure */
     }
   }
-  if (col.type === "badge" && col.badge?.values && !(value in col.badge.values)) {
-    at("not_in_vocab", "app.common.validation.not_in_vocab");
+  if (col.type === "badge" && col.badge?.values) {
+    // jsonb-array storage means the column IS a value set (s3_credential
+    // permissions first consumer): every element must be in the declared
+    // vocabulary — the same closed contract element-wise. Scalar storage
+    // keeps the single-membership check.
+    if (Array.isArray(value)) {
+      if (value.some((entry) => typeof entry !== "string" || !(entry in col.badge!.values))) {
+        at("not_in_vocab", "app.common.validation.not_in_vocab");
+      }
+    } else if (!(value in col.badge.values)) {
+      at("not_in_vocab", "app.common.validation.not_in_vocab");
+    }
   }
   return out;
 }
