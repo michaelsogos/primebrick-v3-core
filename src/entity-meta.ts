@@ -90,6 +90,10 @@ export interface EntityAction {
   /** In-flight confirm-button label override (default `app.common.
    *  {deleting,restoring}`) — e.g. "Disattivazione…" while disabling. */
   busy_key?: string;
+  /** Irreversible operation (oblio-class: what it destroys can never be
+   *  recovered) — the ONE confirm dialog renders the irreversible warning
+   *  chrome. Declared on the op; absent/false = ordinary confirm. */
+  irreversible?: boolean;
   /** Display-once result channel (recovery-codes pattern) — the op's
    *  success response is a one-time reveal (credential secrets, KMS
    *  passphrases). Names a remote sheet declared in the owning module's
@@ -1147,8 +1151,11 @@ export interface RowCustomAction {
   /** Show the CTA only when the row's `status` (or `visible_on.field`)
    *  equals one of these values — e.g. show `resume` only on `paused`
    *  rows. Absent = always visible. Scalar comparison — boolean/number
-   *  fields are allowed (e.g. `enabled ∈ [false]` for an Enable CTA). */
-  visible_on?: { field: string; values: (string | number | boolean)[] };
+   *  fields are allowed (e.g. `enabled ∈ [false]` for an Enable CTA).
+   *  `null` in values matches the row field being null/undefined — e.g.
+   *  `anonymized_at ∈ [null]` shows the CTA only while the row was never
+   *  anonymized (write-once stamp ⇒ the gate closes forever after). */
+  visible_on?: { field: string; values: (string | number | boolean | null)[] };
 }
 
 /** UI configuration for a selection-aware bulk CTA (endpoint-backed op
