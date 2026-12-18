@@ -532,6 +532,14 @@ export type ModuleHostComponents = {
   mfaStepUp?: MfaStepUpFn;
   openSheet?: OpenSheetFn;
   hostApi?: HostApiFn;
+  /** Entity-op delegation target (Batch E2): remote-fired `runEntityOp`
+   *  calls execute in the HOST bundle — the confirm channel is bundle-local
+   *  module state, so cross-realm execution would render the gate nowhere.
+   *  The host wires the LOCAL executor here (never the delegation-aware
+   *  public entry — that would recurse through the shared bridge store).
+   *  `unknown` args because the concrete `RunEntityOpArgs` type lives in
+   *  `@primebrick/ui` — the boundary is structural, never nominal. */
+  entityOp?: (args: unknown) => Promise<boolean>;
   [key: string]: unknown;
 };
 
