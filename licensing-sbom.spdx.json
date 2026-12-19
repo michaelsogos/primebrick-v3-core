@@ -1,0 +1,33 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "primebrick-npm-core-licensing",
+  "documentNamespace": "https://primebrick.dev/spdx/npm-core/any",
+  "creationInfo": {
+    "creators": [
+      "Tool: primebrick-licensing-engine"
+    ],
+    "created": "build-time"
+  },
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Package-bignumber.js-9.3.1",
+      "name": "bignumber.js",
+      "versionInfo": "9.3.1",
+      "downloadLocation": "https://github.com/MikeMcl/bignumber.js",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Copyright © `<2025>` `Michael Mclaughlin`"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-json-bigint-1.0.0",
+      "name": "json-bigint",
+      "versionInfo": "1.0.0",
+      "downloadLocation": "git@github.com:sidorares/json-bigint",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Copyright (c) 2013 Andrey Sidorov"
+    }
+  ]
+}

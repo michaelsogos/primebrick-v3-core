@@ -90,6 +90,21 @@ export interface EntityAction {
   /** In-flight confirm-button label override (default `app.common.
    *  {deleting,restoring}`) — e.g. "Disattivazione…" while disabling. */
   busy_key?: string;
+  /** Irreversible operation (oblio-class: what it destroys can never be
+   *  recovered) — the ONE confirm dialog renders the irreversible warning
+   *  chrome. Declared on the op; absent/false = ordinary confirm. */
+  irreversible?: boolean;
+  /** Display-once result channel (recovery-codes pattern) — the op's
+   *  success response is a one-time reveal (credential secrets, KMS
+   *  passphrases). Names a remote sheet declared in the owning module's
+   *  `nav.sheets[]` (`<module>.<name>`): after a successful dispatch the
+   *  host opens it passing the response verbatim as sheet props — the
+   *  reveal never renders anywhere else. Rides the action because the
+   *  reveal is a property of the op's RESPONSE, never of the surface
+   *  that triggered it — every surface consumes the same contract with
+   *  zero per-page wiring. Source: `entity_op.result_sheet` on the
+   *  backing RPC route. */
+  result_sheet?: string;
 }
 
 /** Per-op overrides — `enabled` toggles route-backed ops; chrome fields
@@ -322,8 +337,39 @@ export type MetaColumnFormat =
  * COLUMN (`MetaColumn.options_source`), never on a form placement:
  * the same contract feeds forms, list filters and docs generation.
  * Closed union on purpose — an unknown source is a construction error.
+ *
+ * ENTITY-BACKED CLIENT DICTIONARY shape — `{entity, value_field, label_field?}`:
+ * the options are the DISTINCT values of `value_field` across the rows of
+ * the served entity `entity`, resolved CLIENT-side (the complete dict-sized
+ * vocabulary is fetched once and cached — never server-paged). Distinct
+ * semantics are intrinsic: a vocabulary of duplicated values is a
+ * non-information. `label_field` overrides the option label with another
+ * source-row column; absent, the label IS the value itself (self-describing
+ * — the truthful presentation of natural-key vocabularies like `dtype`).
+ * Unlike `type:"ref"` (server-paged, `/list`-filtered — the shape for large
+ * vocabularies), this shape declares a CLIENT-COMPLETE vocabulary: when the
+ * column also carries `depends_on.filter_field`, the scoping filter applies
+ * client-side over the cached rows — zero refetch on pivot change — with
+ * the same governed cascade semantics (disabled-until-pivot,
+ * reset-on-pivot-change, auto-select when exactly one scoped option
+ * survives). First consumer: `ai_cerebellum.dtype` scoped by
+ * `ai_cerebellum.model_id` over the `ai_model` catalog.
  */
-export type MetaColumnOptionsSource = "census.emits" | "census.callables" | "audit.actors" | "system.roles" | "iana.tzones";
+export type MetaColumnOptionsSource =
+  | "census.emits"
+  | "census.callables"
+  | "audit.actors"
+  | "system.roles"
+  | "iana.tzones"
+  | { entity: string; value_field: string; label_field?: string };
+
+/** Type guard — the entity-backed client-dictionary member of
+ *  {@link MetaColumnOptionsSource} (object shape vs the string literals). */
+export function isEntityBackedOptionsSource(
+  source: MetaColumnOptionsSource | undefined,
+): source is { entity: string; value_field: string; label_field?: string } {
+  return typeof source === "object" && source !== null && typeof source.entity === "string" && typeof source.value_field === "string";
+}
 
 /**
  * Option vocabulary a unit-of-measure selector may draw from.
@@ -516,6 +562,28 @@ export type MetaColumn = {
   /** Included in "search in fields" scope + backend default search
    *  (default true; set false for non-text-physical or sensitive fields). */
   searchable?: boolean;
+  /** FLE class fact (piece 3.5 ratified) — the column is field-level
+   *  encrypted per-record. DERIVED from the entity class `@FieldSecured`
+   *  declaration, never authored: the FE uses it with row-level presence
+   *  rules to render the shield affordances (piece 7.4). */
+  secured?: boolean;
+  /** FLE hot-mirror class fact (piece 6 ratified) — the secured column is
+   *  ALSO mirrored plaintext in the owner-process RAM query index
+   *  (exact/LIKE/sort power). Always explicit on secured columns: the
+   *  served meta states the real contract. It is always encrypted at rest
+   *  either way — hot is never a tier of protection. Derived, never
+   *  authored. */
+  hot?: boolean;
+  /** FLE `personal_data` marker (piece 9 ratified) — the column carries
+   *  data of the person; one marked column drags the row into the erasure
+   *  chain. Names WHAT the data is, stable across regulations. Marker
+   *  semantics: present when true, absent otherwise. Derived, never
+   *  authored. */
+  personal_data?: boolean;
+  /** FLE ownership-edge class fact (piece 3.4 ratified) — the FK column
+   *  names the entity owning this row's data subject; the erasure-chain
+   *  derivation walks these edges. Derived, never authored. */
+  ownership_edge?: string;
   /** Visible by default (default true). */
   default_visible?: boolean;
   /** Pinned at the left of the table, rendered before normal columns. */
@@ -614,6 +682,20 @@ export type MetaColumn = {
    *  freeze is atomic: once the instant is first written BOTH columns
    *  freeze — the pair shares one widget and never travels separately. */
   write_once?: boolean;
+  /**
+   * `write_only` — DERIVED from `@Column({ writeMode: "only" })` — never
+   * authored. The column is writable but NEVER readable through generic
+   * read paths: it is excluded from the SQL projection itself, so PG never
+   * returns it on list/get/stream/write-echoes and no downstream strip
+   * logic is load-bearing for it. The only read escape is an explicit
+   * code-authored `svc.find`/`svc.query` projection (the OWASP
+   * automated-delivery seam — machine consumers like the SigV4 verifier).
+   * The fieldsecurity census never offers a read permission for it, and
+   * audit deltas carry only the fact-of-change (key present, values never,
+   * not even ciphertext). The FE renders the write-only state with the
+   * shield-exclamation-point icon wherever secured values surface.
+   */
+  write_only?: boolean;
   /**
    * `db_default` — the column carries a physical `@Column({defaultSql})`:
    * the database completes the value when the write omits it. DERIVED by
@@ -714,10 +796,14 @@ export type MetaColumn = {
    * (the pivot) on the same record. The pivot's value/row drives this
    * column's behavior — declared once, never the same edge three times:
    *
-   *   - `filter_field` — `type:"ref"` only: the TARGET column the options
-   *     `/list` filters on (`filters[0][field]=<filter_field>`, op `"="`,
-   *     value = the pivot's stored value). First consumer: account
-   *     `country → legal_form` (options scoped to the picked country).
+ *   - `filter_field` — the SOURCE/TARGET column the pivot value
+ *     constrains: `type:"ref"` columns filter the options `/list`
+ *     server-side (`filters[0][field]=<filter_field>`, op `"="`);
+ *     entity-backed `options_source` columns scope their client-cached
+ *     dictionary client-side instead — zero refetch on pivot change.
+ *     First consumer: account `country → legal_form` (options scoped to
+ *     the picked country); first client-shaped consumer:
+ *     `ai_cerebellum.model_id → dtype`.
    *   - `disabled_when` — gate the whole control while the condition
    *     matches (e.g. `company_dimension` disabled when the picked
    *     `customer_type` row's `code` is `private`).
@@ -736,8 +822,12 @@ export type MetaColumn = {
   depends_on?: {
     /** Sibling column key on the same record — the pivot. */
     field: string;
-    /** `type:"ref"` — the TARGET entity column the options `/list`
-     *  filters on, fed by the pivot's stored value. */
+    /** The SOURCE/TARGET entity column the pivot stored value
+     *  constrains — ONE uniform meaning, two resolution shapes:
+     *  `type:"ref"` columns filter the options `/list` server-side;
+     *  entity-backed `options_source` columns scope the client-cached
+     *  dictionary client-side. Legal on those two shapes only
+     *  (construction-enforced in `withColumnConstraints`). */
     filter_field?: string;
     /** Disable gate — see {@link MetaColumnDependsCondition}. */
     disabled_when?: MetaColumnDependsCondition;
@@ -916,8 +1006,13 @@ export type MetaColumn = {
         label_key: string;
         /** Literal label override — wins over `label_key` when present. */
         label_text?: string;
-        /** Badge color. */
-        color: string;
+        /** Badge color — OPTIONAL and purely cosmetic, never semantic: the
+         *  meaning lives in the value/label, never in the color. Absent =
+         *  the contract default neutral `zinc-300` pill with automatic
+         *  luminance-contrast text (same in light/dark, inline-style based).
+         *  Declaring `zinc-300` explicitly is drift — it restates the
+         *  default as if it were a choice; author nothing instead. */
+        color?: string;
       }
     >;
   };
@@ -1056,8 +1151,11 @@ export interface RowCustomAction {
   /** Show the CTA only when the row's `status` (or `visible_on.field`)
    *  equals one of these values — e.g. show `resume` only on `paused`
    *  rows. Absent = always visible. Scalar comparison — boolean/number
-   *  fields are allowed (e.g. `enabled ∈ [false]` for an Enable CTA). */
-  visible_on?: { field: string; values: (string | number | boolean)[] };
+   *  fields are allowed (e.g. `enabled ∈ [false]` for an Enable CTA).
+   *  `null` in values matches the row field being null/undefined — e.g.
+   *  `anonymized_at ∈ [null]` shows the CTA only while the row was never
+   *  anonymized (write-once stamp ⇒ the gate closes forever after). */
+  visible_on?: { field: string; values: (string | number | boolean | null)[] };
 }
 
 /** UI configuration for a selection-aware bulk CTA (endpoint-backed op
@@ -1161,6 +1259,18 @@ export interface EntityMeta {
    * comboboxes, lists, chips.
    */
   display_name?: string;
+  /**
+   * Optional nav placement metadata for the recursive derived tree
+   * (2026-12 contract wave, parent B1): declares WHERE the entity's leaf
+   * lands inside the owning module's nav. Absent → derivation applies the
+   * standard rules (dicts under `settings/enumerators`, operational
+   * entities under `default_operational_group` or the reserved
+   * `operational_area` fallback).
+   */
+  navigation?: {
+    /** snake_case group ids, relative to the module's own nav tree. */
+    group_path?: string[];
+  };
   /** Per-op enable overrides — may ONLY toggle `enabled` on route-backed
    *  ops; a missing route already produces `enabled: false`. */
   actions_overrides?: ActionsOverrides;

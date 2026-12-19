@@ -242,12 +242,12 @@ describe("seedPayloadMapEntries — declared automation, explicit wins", () => {
     type: "object",
     properties: { customer: { type: "object", properties: { uuid: { type: "string" } } } },
   };
-  const sourceEntity = { key: "customer", entity: "customer", table: "customers" };
+  const sourceEntity = { entity: "customer", table: "customers" };
 
   it("seeds inject + semantic entries; entity.id unresolved → absent", () => {
     const out = seedPayloadMapEntries(targetSchema, sourceSchema, sourceEntity, {});
     expect(out.requestId).toEqual({ kind: "inject", inject: "uuid" });
-    expect(out.entityUuid).toEqual({ kind: "path", path: "$.customer.uuid" });
+    expect(out.entityUuid).toEqual({ kind: "path", path: "$.event.uuid" });
     expect(out.entityTable).toEqual({ kind: "const", value: "customers" });
     expect(out.initiatedBy).toEqual({ kind: "inject", inject: "session_actor" });
     expect(out.entityId).toBeUndefined(); // snapshot has no numeric id — never guessed

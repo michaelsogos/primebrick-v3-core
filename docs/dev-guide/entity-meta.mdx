@@ -242,7 +242,11 @@ with `uuid` ⇒ `system_generated` derived.
 `depends_on` — cross-field dependency declaration.
 `options_source` — closed dynamic vocabularies: `census.emits` /
 `census.callables` (declared-only), `iana.tzones` (client-side closed),
-`audit.actors` (auto-injected on `*_by` columns).
+`audit.actors` (auto-injected on `*_by` columns), `system.roles`, or the
+entity-backed client-dictionary shape `{entity, value_field, label_field?}`
+— the options are the DISTINCT values of `value_field` across the rows of
+`entity`, resolved client-side over a fetch-once cached vocabulary, never
+server-paged (full contract: api-reference `MetaColumnOptionsSource`).
 `allow_create` — combo free-entry flag; construction error with census
 sources or closed vocabularies.
 `widget` — explicit control override, bypasses format→control derivation
