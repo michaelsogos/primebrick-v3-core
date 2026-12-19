@@ -152,6 +152,9 @@ unavailable for everyone (route missing or product-disabled).
  e.g. soft-delete-as-disable → "disattivare" + reversible note. |
 | busy_key | `string` | In-flight confirm-button label override (default `app.common.
  {deleting,restoring}`) — e.g. "Disattivazione…" while disabling. |
+| irreversible | `boolean` | Irreversible operation (oblio-class: what it destroys can never be
+ recovered) — the ONE confirm dialog renders the irreversible warning
+ chrome. Declared on the op; absent/false = ordinary confirm. |
 | result_sheet | `string` | Display-once result channel (recovery-codes pattern) — the op's
  success response is a one-time reveal (credential secrets, KMS
  passphrases). Names a remote sheet declared in the owning module's
@@ -503,10 +506,13 @@ UI configuration for a non-standard row CTA (route-backed bare op).
  sparkline `row_key` (e.g. `schedule_subject`). When absent and the
  endpoint path carries `:param` placeholders, params substitute from
  the row fields of the same name (`:uuid` ← `meta.uid`). |
-| visible_on | `{ field: string; values: string \| number \| boolean[] }` | Show the CTA only when the row's `status` (or `visible_on.field`)
+| visible_on | `{ field: string; values: string \| number \| boolean \| null[] }` | Show the CTA only when the row's `status` (or `visible_on.field`)
  equals one of these values — e.g. show `resume` only on `paused`
  rows. Absent = always visible. Scalar comparison — boolean/number
- fields are allowed (e.g. `enabled ∈ [false]` for an Enable CTA). |
+ fields are allowed (e.g. `enabled ∈ [false]` for an Enable CTA).
+ `null` in values matches the row field being null/undefined — e.g.
+ `anonymized_at ∈ [null]` shows the CTA only while the row was never
+ anonymized (write-once stamp ⇒ the gate closes forever after). |
 
 ### `SequenceDecl`
 
