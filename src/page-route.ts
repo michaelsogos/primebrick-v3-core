@@ -13,7 +13,7 @@
 import type { EntityMeta } from "./entity-meta.js";
 
 /** Page archetype vocabulary — what the route renders, regardless of delivery. */
-export type PageRouteKind = "list" | "detail" | "create" | "page" | "dict";
+export type PageRouteKind = "list" | "detail" | "create" | "page" | "dict" | "explorer";
 
 /**
  * Leaf-page icon defaults — the maximum fallback is `file-box`, applied
@@ -29,6 +29,7 @@ export const DEFAULT_ROUTE_ICONS: Record<PageRouteKind, string> = {
   create: "file-plus",
   page: DEFAULT_PAGE_ICON,
   dict: "table-dictionary",
+  explorer: "folder-open",
 };
 
 /** The resolved default icon for `kind` — `file-box` outside the map. */
@@ -164,10 +165,17 @@ export type FormPageDecl = {
   validators?: string[];
 };
 
-/** `page_props` — free-form per-route metadata with a typed `form` axis. */
+/** `page_props` — free-form per-route metadata with typed axes. */
 export type PageRouteProps = {
   /** `kind:"create"|"detail"` entity forms — field placement + form policy. */
   form?: FormPageDecl;
+  /** `kind:"explorer"` — the explorer archetype contract. `scope` selects the
+   *  perimeter the backend actions enforce server-side: `personal` = the
+   *  caller's own space (owner-scoped). The ops vocabulary is CONVENTIONAL
+   *  (files_tree/files_list/files_create_folder/files_upload_init/
+   *  files_download_init/files_delete) — identical for every consumer, so a
+   *  declaration can never drift from the archetype's expectations. */
+  explorer?: { scope: "personal" };
 };
 
 /** Sheet side — the two chrome slots the host sheet engine owns. */
