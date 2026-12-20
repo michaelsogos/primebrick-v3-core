@@ -315,9 +315,14 @@ export function parseSequenceDirective(raw: unknown): SequenceDirective | null {
     }
   }
   // Sez slots must match the pattern exactly — a missing slot or a surplus
-  // key mis-keys the counter silently.
+  // key mis-keys the counter silently. The validation sees ONLY the slots:
+  // `at` is allocation context (the business date), never a partition slot.
+  const slots: SequencePartitions = {};
+  if (ctx.sez !== undefined) slots.sez = ctx.sez;
+  if (ctx.sez2 !== undefined) slots.sez2 = ctx.sez2;
+  if (ctx.sez3 !== undefined) slots.sez3 = ctx.sez3;
   try {
-    validateSequencePartitions(parsed, ctx as SequencePartitions);
+    validateSequencePartitions(parsed, slots);
   } catch {
     return null;
   }
