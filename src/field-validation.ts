@@ -315,9 +315,14 @@ export function parseSequenceDirective(raw: unknown): SequenceDirective | null {
     }
   }
   // Sez slots must match the pattern exactly — a missing slot or a surplus
-  // key mis-keys the counter silently.
+  // key mis-keys the counter silently. The validation sees ONLY the slots:
+  // `at` is allocation context (the business date), never a partition slot.
+  const slots: SequencePartitions = {};
+  if (ctx.sez !== undefined) slots.sez = ctx.sez;
+  if (ctx.sez2 !== undefined) slots.sez2 = ctx.sez2;
+  if (ctx.sez3 !== undefined) slots.sez3 = ctx.sez3;
   try {
-    validateSequencePartitions(parsed, ctx as SequencePartitions);
+    validateSequencePartitions(parsed, slots);
   } catch {
     return null;
   }
@@ -731,8 +736,18 @@ export function checkFieldValue(col: MetaColumn, value: unknown, path?: string):
       /* authored pattern invalid — config bug, not a value failure */
     }
   }
-  if (col.type === "badge" && col.badge?.values && !(value in col.badge.values)) {
-    at("not_in_vocab", "app.common.validation.not_in_vocab");
+  if (col.type === "badge" && col.badge?.values) {
+    // jsonb-array storage means the column IS a value set (s3_credential
+    // permissions first consumer): every element must be in the declared
+    // vocabulary — the same closed contract element-wise. Scalar storage
+    // keeps the single-membership check.
+    if (Array.isArray(value)) {
+      if (value.some((entry) => typeof entry !== "string" || !(entry in col.badge!.values))) {
+        at("not_in_vocab", "app.common.validation.not_in_vocab");
+      }
+    } else if (!(value in col.badge.values)) {
+      at("not_in_vocab", "app.common.validation.not_in_vocab");
+    }
   }
   return out;
 }

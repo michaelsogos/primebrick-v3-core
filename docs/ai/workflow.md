@@ -14,6 +14,24 @@ session; "I already read it" is not compliance. This is a mechanical
 obligation, not a suggestion: a turn that analyzes, plans, or codes
 without a fresh read of this document is a protocol violation.
 
+## Operational vocabulary — `RIPRENDERE` is not `PROCEED`
+
+`RIPRENDERE` is a re-orientation command, never an execution authorization.
+It means: re-read the governing plan/dossier/docs/ledger, verify the current
+empirical state, and report a quick summary of where the work stands and what
+comes next. It MUST NOT by itself trigger branch creation, file edits, test
+execution, commits, pushes, or implementation work.
+
+The quick summary after `RIPRENDERE` MUST state, in order:
+
+1. the governing plan and active task row(s);
+2. the verified state of the world (ledger/status, not memory);
+3. the next actions in their intended order;
+4. blockers or open questions requiring a user decision.
+
+`PROCEED` is the only execution unlock. `RIPRENDERE` and `PROCEED` are distinct
+commands, not synonyms and never an automatic pair.
+
 ## Documentation deep-dive — MANDATORY gate before TIC and TOC
 
 No phase ever starts on memory or code examples alone. Before entering
@@ -105,6 +123,32 @@ violation: an analysis deferred to TOC is a gap that ships unverified.
   no "figure out how X works", no "decide based on what we find". Open
   questions at plan time are resolved via the doubt protocol
   (docs -> user), never parked inside the plan.
+
+## TIC verification is mandatory — TOC is transcription, never analysis
+
+Every form of investigation that does not modify product code is not
+merely allowed in TIC — it is **mandatory** whenever a question about
+the world is open: reading code, running existing tests, probe specs,
+spike scripts, simulations, database queries, API probes against the
+live stack, web research. If a question can be answered by any of these
+means it MUST be answered inside TIC, with the evidence recorded in the
+plan. Writing "verify in TOC" (or equivalent) inside a plan is itself a
+protocol violation — TIC is not finished while any checkable question
+remains open.
+
+TOC executes the plan and nothing else — transcription, never analysis:
+
+- **Analysis in TOC is forbidden** — an open question surfacing in TOC
+  means the plan is defective: stop, return to TIC, never improvise the
+  answer mid-execution.
+- **Anomaly or drift → STOP → user** — unexpected behavior, divergence
+  between plan and world, missing prerequisites halt the turn
+  immediately and are reported; never absorbed, never adapted silently.
+- **Every TOC ends with the definitive E2E test** — the persistent spec
+  GREEN in-session plus the end-user proof on the real stack
+  (browser/HTTP/DB): the result as the user sees it, never the
+  mechanism, never assumptions.
+
 
 ## Tests are deliverables — final specs from the first write
 

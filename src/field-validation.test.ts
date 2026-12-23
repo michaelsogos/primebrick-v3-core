@@ -799,6 +799,21 @@ describe("sequence directives", () => {
       .toEqual({ seq: { pattern: "INV-{sez}-{seq:4}", step: 1n, start: 1n, tz: undefined, sez: "A" } });
   });
 
+  it("parseSequenceDirective — at (business date) is legal on the expr form, as documented", () => {
+    // the parse gate documents «allocation context allowed on every object
+    // form» — a backdated on-the-fly sequence is how retroactive invoices
+    // number themselves; the date must survive the gate verbatim
+    expect(parseSequenceDirective({ seq: { pattern: "FAT-{yyyy}-{seq:4}", step: 1n, start: 1n, at: "2024-06-15T10:00:00.000Z" } }))
+      .toEqual({ seq: { pattern: "FAT-{yyyy}-{seq:4}", step: 1n, start: 1n, tz: undefined, at: "2024-06-15T10:00:00.000Z" } });
+    // at + sez slots together: the partition validation sees ONLY the slots,
+    // never the date — a pattern with {sez} still enforces slot presence
+    expect(parseSequenceDirective({ seq: { pattern: "INV-{sez}-{seq:4}", step: 1n, start: 1n, sez: "NORD", at: "2024-06-15" } }))
+      .toEqual({ seq: { pattern: "INV-{sez}-{seq:4}", step: 1n, start: 1n, tz: undefined, sez: "NORD", at: "2024-06-15" } });
+    // and the slot validation still bites when a required slot is missing,
+    // at or no at
+    expect(parseSequenceDirective({ seq: { pattern: "INV-{sez}-{seq:4}", step: 1n, start: 1n, at: "2024-06-15" } })).toBeNull();
+  });
+
   it("parseSequenceDirective — sez slots must match the expr pattern", () => {
     // {sez} slot required but missing → invalid
     expect(parseSequenceDirective({ seq: { pattern: "INV-{sez}-{seq:4}", step: 1n, start: 1n } })).toBeNull();

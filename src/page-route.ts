@@ -13,7 +13,7 @@
 import type { EntityMeta } from "./entity-meta.js";
 
 /** Page archetype vocabulary — what the route renders, regardless of delivery. */
-export type PageRouteKind = "list" | "detail" | "create" | "page" | "dict";
+export type PageRouteKind = "list" | "detail" | "create" | "page" | "dict" | "explorer";
 
 /**
  * Leaf-page icon defaults — the maximum fallback is `file-box`, applied
@@ -29,6 +29,7 @@ export const DEFAULT_ROUTE_ICONS: Record<PageRouteKind, string> = {
   create: "file-plus",
   page: DEFAULT_PAGE_ICON,
   dict: "table-dictionary",
+  explorer: "folder-open",
 };
 
 /** The resolved default icon for `kind` — `file-box` outside the map. */
@@ -164,10 +165,17 @@ export type FormPageDecl = {
   validators?: string[];
 };
 
-/** `page_props` — free-form per-route metadata with a typed `form` axis. */
+/** `page_props` — free-form per-route metadata with typed axes. */
 export type PageRouteProps = {
   /** `kind:"create"|"detail"` entity forms — field placement + form policy. */
   form?: FormPageDecl;
+  /** `kind:"explorer"` — the explorer archetype contract. `scope` selects the
+   *  perimeter the backend actions enforce server-side: `personal` = the
+   *  caller's own space (owner-scoped). The ops vocabulary is CONVENTIONAL
+   *  (files_tree/files_list/files_create_folder/files_upload_init/
+   *  files_download_init/files_delete) — identical for every consumer, so a
+   *  declaration can never drift from the archetype's expectations. */
+  explorer?: { scope: "personal" };
 };
 
 /** Sheet side — the two chrome slots the host sheet engine owns. */
@@ -214,10 +222,16 @@ export type ModuleSheetDecl = {
 };
 
 /**
- * One sidebar navigation link contributed by a module. `children` is the
- * collapsible-group mechanism (the shell renders children under the parent).
+ * One sidebar navigation LEAF contributed by a module — the only nav node
+ * that is navigable: `href` is required. Nesting through a leaf is retired
+ * (2026-12 contract wave): only {@link ModuleNavGroup} nests — grouping is a
+ * structural concern, never a property of a navigable page. `kind` is the
+ * optional discriminant of the {@link ModuleNavNode} union: absent means
+ * leaf (backward compatible with pre-recursive declarations), `"group"`
+ * marks a virtual container.
  */
 export type ModuleNavLink = {
+  kind?: "leaf";
   id: string;
   label_key: string;
   href: string;
@@ -250,34 +264,83 @@ export type ModuleNavLink = {
    * route impacts the leaf regardless.
    */
   sidebar?: boolean;
-  children?: ModuleNavLink[];
 };
 
 /**
- * A sidebar-sibling declaration — lifts a SECOND module node next to the
- * owning module under the same launcher root (e.g. CRM's "Impostazioni"
- * node sibling of the CRM module). The owning service declares it inside
- * `endpoints.nav.siblings`; discovery emits it as an extra module entry
- * (`id: "<code>-<id>"`, `part_of` inherited) whose `route_prefixes` MUST
- * nest strictly under one of the owner's — longest-prefix ownership then
- * resolves the sibling's pages to the sibling node, never the parent.
- * The access namespace derives as `<moduleNs>.<id>` (e.g.
- * `access.crm.settings`) — leaf keys keep the standard route-derived form.
+ * A virtual sidebar GROUP — the container node of the recursive nav tree
+ * (2026-12 contract wave, parent B1). Groups are STRUCTURE, never pages:
+ * they never carry `href`, `default`, `sidebar`, or access semantics — a
+ * group has no route, no visibility gate of its own, and no default
+ * navigation target. Only groups nest: `children` is a forest of
+ * {@link ModuleNavNode} at any depth. Group ids are snake_case and scoped
+ * to the owning module's tree.
  */
-export type ModuleNavSibling = {
-  /** Sibling slug — the emitted module id is `<code>-<id>` ("crm-settings"). */
+export type ModuleNavGroup = {
+  kind: "group";
+  /** snake_case group id — unique within the module's tree. */
   id: string;
-  /** i18n key of the sibling node's sidebar label. */
   label_key: string;
-  /** Lucide icon for the sibling node. */
   icon?: string;
-  /** FE path prefixes this sibling owns — each MUST nest strictly under
-   *  one of the owning module's declared `route_prefixes`. */
-  route_prefixes: string[];
-  /** Sidebar nav links shown while this sibling module is active. */
-  nav: ModuleNavLink[];
-  /** Full route census of the sibling's pages. */
-  routes?: PageRouteDeclaration[];
+  /** Same pin semantics as {@link ModuleNavLink.order} — pins ordering is
+   *  shared across sibling nodes regardless of kind. */
+  order?: number;
+  children: ModuleNavNode[];
+};
+
+/**
+ * The closed nav-node union — a module's `nav` is a forest of these.
+ * Discriminate on `kind`: `"group"` (required on groups) vs absent/`"leaf"`.
+ */
+export type ModuleNavNode = ModuleNavLink | ModuleNavGroup;
+
+/**
+ * The platform-root vocabulary core owns — the structural constants the
+ * recursive nav projection is built around. `global_settings` is NOT a
+ * service-module group id and may never appear inside service declarations:
+ * it exists only in the root projection of the BE-owned reserved settings
+ * module.
+ */
+export const SYSTEM_ROOT = "system";
+export const SYSTEM_SETTINGS_GROUP_ID = "global_settings";
+export const SYSTEM_SETTINGS_GROUP_LABEL_KEY = "app.nav.global_settings";
+
+/**
+ * Reserved structural group ids — scoped inside every module tree. A module
+ * never authors a group with these ids as ordinary operational containers:
+ * `settings` and `enumerators` are materialized by the recursive derivation,
+ * `operational_area` is the fallback container for unassigned operational
+ * leaves when the module declares no `default_operational_group`.
+ * Frozen — structural vocabulary is immutable by construction.
+ */
+export const RESERVED_NAV_GROUP_IDS = Object.freeze([
+  "settings",
+  "enumerators",
+  "operational_area",
+] as const);
+
+/**
+ * The serializable RELATIVE builtin contribution shape — core-owned so the
+ * DAL→SDK nav seam shares the contract without sharing persistence entities
+ * and without a DAL↔SDK dependency. A builtin provider (e.g. dal-pg
+ * sequences) emits these; the SDK's derivation merges them into the module's
+ * recursive tree at `group_path` (snake_case group ids relative to the
+ * owner module's own tree, root-first — `["settings"]` pins the leaf
+ * directly under the settings group). Immutable wire values: `group_path`
+ * is readonly by construction.
+ */
+export type ModuleNavContribution = {
+  /** snake_case group ids, relative to the module's own nav tree, root-first. */
+  readonly group_path: readonly string[];
+  /** Leaf id within the target group — unique per owner module. */
+  leaf_id: string;
+  label_key: string;
+  icon?: string;
+  /** Entity the contribution surfaces, when entity-bound. */
+  entity?: string;
+  /** Closed vocabulary — the builtin surface archetype. */
+  kind: "list" | "dict";
+  /** Pin position inside the target group — same semantics as nav `order`. */
+  order?: number;
 };
 
 /**
@@ -316,8 +379,23 @@ export type ModuleNavDeclaration = {
    * `is_admin` implies NOTHING here: access grants are always explicit.
    */
   access: string;
-  /** Sidebar nav links shown while this module is active. */
-  nav: ModuleNavLink[];
+  /**
+   * The module's recursive sidebar nav tree — a forest of
+   * {@link ModuleNavNode}: hrefless virtual groups nesting leaves (and
+   * groups) at any depth. The legacy flat sibling shape is retired: the
+   * recursive owner tree is the ONLY representation.
+   */
+  nav: ModuleNavNode[];
+  /**
+   * Id of the authored ROOT-LEVEL operational group that receives unassigned
+   * standard operational leaves in the derived tree (e.g. CRM declares
+   * `customer_management`). When absent, self-rooted modules materialize
+   * the reserved `operational_area` group. Shared-system modules normally
+   * omit it — their owner folder is already the default operational
+   * container. Must reference an authored operational group — never a
+   * reserved structural id (`settings`/`enumerators`/`operational_area`).
+   */
+  default_operational_group?: string;
   /** Full route census — nav-declared AND non-derivable paths. */
   routes?: PageRouteDeclaration[];
   /**
@@ -328,12 +406,6 @@ export type ModuleNavDeclaration = {
   sheets?: ModuleSheetDecl[];
   /** Shell-reserved module (e.g. settings) — never set by services. */
   is_reserved?: boolean;
-  /**
-   * Sibling module nodes lifted next to this module under the same
-   * launcher root — see {@link ModuleNavSibling}. The service declares
-   * them once; discovery emits each as its own module entry.
-   */
-  siblings?: ModuleNavSibling[];
 };
 
 /**
@@ -369,15 +441,12 @@ export type EmitDecl = {
    */
   payload_schema?: Record<string, unknown>;
   /**
-   * Entity-context pointer — declares WHERE inside the payload the event
-   * carries a domain-entity snapshot. Lets callable fields annotated
-   * `x_semantic: "entity.*"` derive their source deterministically (no
-   * name-matching): `entity.uuid` → `path "$.<key>.uuid"`, `entity.table`
-   * → `const "<table>"`.
+   * Entity-context pointer — declares the domain entity and physical table.
+   * Callable fields annotated `x_semantic: "entity.*"` derive their source
+   * deterministically (no name-matching): `entity.uuid` → `path
+   * "$.event.uuid"`, `entity.table` → `const "<table>"`.
    */
   entity?: {
-    /** Top-level payload key holding the snapshot (e.g. `customer`). */
-    key: string;
     /** Entity name (singular, e.g. `customer`) — display/traceability. */
     entity: string;
     /** Physical table name (e.g. `customers`) — feeds `entity.table`.
@@ -471,6 +540,14 @@ export type ModuleHostComponents = {
   mfaStepUp?: MfaStepUpFn;
   openSheet?: OpenSheetFn;
   hostApi?: HostApiFn;
+  /** Entity-op delegation target (Batch E2): remote-fired `runEntityOp`
+   *  calls execute in the HOST bundle — the confirm channel is bundle-local
+   *  module state, so cross-realm execution would render the gate nowhere.
+   *  The host wires the LOCAL executor here (never the delegation-aware
+   *  public entry — that would recurse through the shared bridge store).
+   *  `unknown` args because the concrete `RunEntityOpArgs` type lives in
+   *  `@primebrick/ui` — the boundary is structural, never nominal. */
+  entityOp?: (args: unknown) => Promise<boolean>;
   [key: string]: unknown;
 };
 
