@@ -1184,6 +1184,35 @@ export interface BulkCustomAction {
   confirm_key?: string;
 }
 
+/**
+ * UI configuration for an entity-level custom CTA — a selection-independent
+ * action rendered in the FIRST table toolbar beside the create CTA
+ * (e.g. `new_folder` on a file explorer). The scope axis of the custom-action
+ * family: row (one row) / bulk (the selection) / entity (the whole entity —
+ * no row binding, no selection). Dispatch rides the same endpoint contract
+ * as the other channels via `meta.actions`; consumers may own the gesture
+ * through the machine's consumer-handler-first dispatch.
+ */
+export interface EntityCustomAction {
+  /** Action/op name — must resolve to an `entity_op`-declared route. */
+  action_name: string;
+  /** i18n key for the CTA label. */
+  translation_key: string;
+  /** Icon name (Lucide in the reference FE) — absent renders an icon-less CTA. */
+  icon?: string;
+  /** Semantic color for icon + label together — see `ActionColor`. */
+  color?: ActionColor;
+  /** CTA shape — `default` or `outline` (CTA-only axis, never dialogs). */
+  variant?: ActionVariant;
+  /** Permission required to see/use the action. */
+  required_permission?: string | string[];
+  /** Require a step-up MFA challenge before dispatch. */
+  require_step_up?: boolean;
+  /** i18n key for a confirmation dialog message — when set, the action
+   *  asks before dispatching. */
+  confirm_key?: string;
+}
+
 /** Table options — present only on entities with a table page. */
 export interface TableMeta {
   /** Initial view (default "table"). */
@@ -1199,6 +1228,12 @@ export interface TableMeta {
    *  toolbar (e.g. `disarm_all`) — dispatch rides the same endpoint
    *  contract as row custom actions via `meta.actions`. */
   bulk_custom_actions?: BulkCustomAction[];
+  /** UI config for entity-level custom CTAs rendered in the FIRST table
+   *  toolbar beside the create CTA — selection-independent actions
+   *  (e.g. `new_folder`). Synthesized from `entity_op` routes declaring
+   *  `cta.placement: "entity"`; authored entries merge per `action_name`
+   *  as explicit overrides, same as the row/bulk channels. */
+  entity_custom_actions?: EntityCustomAction[];
   /** Mutually-exclusive preset WHERE filters — each rendered as its own
    *  toolbar control; the active option's conditions AND into every list
    *  request (see {@link FilterPreset}). */
