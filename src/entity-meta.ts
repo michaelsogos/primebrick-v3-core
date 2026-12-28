@@ -1012,6 +1012,13 @@ export type MetaColumn = {
    *  the cell — the icon IS the badge (user-ratified 2026-12-28: a state
    *  column must never need a private cell renderer). */
   badge?: {
+    /** Icon-only anatomy inversion (user-ratified 2026-12-28): when true,
+     *  icon-only values render SOLID — the glyph filled in the declared
+     *  `color` token with a white stroke — instead of an all-colored
+     *  stroke. Inert for pill values: the in-pill icon stays stroke-only
+     *  at the label's left. Sensible only on closed-shape glyphs (shield,
+     *  folder, circle) — an open polyline fills into a meaningless sliver. */
+    icon_filled?: boolean;
     values: Record<
       string,
       {
@@ -1025,7 +1032,8 @@ export type MetaColumn = {
         /** Lucide icon name for the value. With a label: rendered inside
          *  the pill at the label's left (canonical in-pill size). Without
          *  a label: the icon-only form — bare icon, `color`-token-colored,
-         *  centered in the cell at the canonical icon-only size (24). */
+         *  centered in the cell at the canonical icon-only size (16 —
+         *  user re-ratification 2026-12-28: 24 read too big in rows). */
         icon?: string;
         /** Badge color — OPTIONAL and purely cosmetic, never semantic: the
          *  meaning lives in the value/label, never in the color. Absent =
