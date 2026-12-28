@@ -48,9 +48,26 @@ Enabled actions may carry cosmetics from `entity_op.cta` or
 
 `MetaColumn` is transversal — table cells, form tooltips, labels. Ordering is
 explicit (`order`), grouping is sticky → normal → audited via
-`orderedColumns()`. `badge.values` maps a stored value to `{ label_key,
-label_text?, color }`; `datetime_iana_toggle` binds a datetime column to a
+`orderedColumns()`. `datetime_iana_toggle` binds a datetime column to a
 per-row IANA timezone field.
+
+`badge.values` maps a stored value to `{ label_key?, label_text?, icon?,
+color? }` — ONE mechanism, two shapes per value (user-ratified 2026-12-28):
+
+- **label present** (with or without icon) → the canonical pill; a declared
+  `icon` renders inside the pill at the label's left (size 12).
+- **no label but an icon** → the *icon-only badge*: no pill chrome, the bare
+  icon colored by the `color` token (resolved through the same
+  palette/semantic machinery — author a stroke-readable shade like
+  `emerald-500` or a semantic token), horizontally centered in the cell at
+  the canonical icon-only size 24. The icon IS the badge — a state column
+  never needs a private cell renderer.
+
+At least one of `label_key`/`label_text`/`icon` is mandatory per value —
+`withColumnConstraints` throws at boot otherwise. `header_label_hidden` on
+the column visually suppresses the header caption (the label survives
+sr-only and stays the column name in picker/filters/forms): the truthful
+use is the icon-only column paired with `icon` — the glyph IS the header.
 
 `translation_key` is branded `SnakeCaseSingular` in consumers that opt into
 runtime validation (`asSnakeCaseSingular` throws on any uppercase letter).
