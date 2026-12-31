@@ -590,6 +590,13 @@ export type MetaColumn = {
   sticky?: boolean;
   /** If false, the column cannot be hidden via the column picker. */
   hideable?: boolean;
+  /** Visual suppression of the header caption: the label text never renders
+   *  in the column header (it survives sr-only for assistive tech, and stays
+   *  the column's name in the picker/filters/forms — `label_key` remains
+   *  required). The truthful use is the icon-only column (e.g. a state glyph
+   *  column): a text caption would force the column wider than its content
+   *  for zero information. Pair with `icon` — the glyph IS the header. */
+  header_label_hidden?: boolean;
   /** Author-asserted total suppression: the column is dropped from the
    *  served meta entirely (never reaches the table, picker, filters or
    *  forms) AND blocks auto-derivation from the entity class. This is the
@@ -997,19 +1004,44 @@ export type MetaColumn = {
      *  `"jobs.schedule.job.{uuid}"`. Default `"{<meta.uid>}"`. */
     value_template?: string;
   };
-  /** `type: "badge"` — per-value label/color mapping. */
+  /** `type: "badge"` — per-value label/icon/color mapping. The badge is ONE
+   *  mechanism with two shapes, chosen per value by the authored fields:
+   *  label present (with or without icon) → the canonical pill, icon at the
+   *  label's left when declared; NO label but an icon → the icon-only badge:
+   *  no pill chrome, the bare icon token-colored, horizontally centered in
+   *  the cell — the icon IS the badge (user-ratified 2026-12-28: a state
+   *  column must never need a private cell renderer). */
   badge?: {
+    /** Icon-only anatomy inversion (user-ratified 2026-12-28): when true,
+     *  icon-only values render SOLID — the glyph filled in the declared
+     *  `color` token with a white stroke — instead of an all-colored
+     *  stroke. Inert for pill values: the in-pill icon stays stroke-only
+     *  at the label's left. Sensible only on closed-shape glyphs (shield,
+     *  folder, circle) — an open polyline fills into a meaningless sliver. */
+    icon_filled?: boolean;
     values: Record<
       string,
       {
-        /** i18n key for the value label. */
-        label_key: string;
+        /** i18n key for the value label. OPTIONAL since the icon-badge
+         *  extension: at least one of `label_key`/`label_text`/`icon` must
+         *  be present — the invariant is a construction error enforced by
+         *  `withColumnConstraints`, never a runtime guess. */
+        label_key?: string;
         /** Literal label override — wins over `label_key` when present. */
         label_text?: string;
+        /** Lucide icon name for the value. With a label: rendered inside
+         *  the pill at the label's left (canonical in-pill size). Without
+         *  a label: the icon-only form — bare icon, `color`-token-colored,
+         *  centered in the cell at the canonical icon-only size (16 —
+         *  user re-ratification 2026-12-28: 24 read too big in rows). */
+        icon?: string;
         /** Badge color — OPTIONAL and purely cosmetic, never semantic: the
          *  meaning lives in the value/label, never in the color. Absent =
          *  the contract default neutral `zinc-300` pill with automatic
          *  luminance-contrast text (same in light/dark, inline-style based).
+         *  In the icon-only form the token colors the ICON itself (resolved
+         *  through the same palette/semantic machinery — author a shade
+         *  readable as a stroke, e.g. `emerald-500`, or a semantic token).
          *  Declaring `zinc-300` explicitly is drift — it restates the
          *  default as if it were a choice; author nothing instead. */
         color?: string;
