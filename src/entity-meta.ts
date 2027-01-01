@@ -621,6 +621,41 @@ export type MetaColumn = {
    *  `when` gate turns every absent value into a false alarm — the one
    *  legitimate ungated use is a column whose NULL is itself the signal. */
   null_label?: { label_key: string; when?: { field: string; equals?: unknown; not?: unknown } };
+  /** Row-derived cell tooltip (user-ratified 2027-01-01, convict-row arc):
+   *  the cell content is wrapped in the canonical Tooltip anatomy and the
+   *  hover surfaces a humanized reason composed from OTHER fields of the
+   *  same row — the machine owns the anatomy, the meta declares the
+   *  composition, the consumer writes zero HTML. Born for state columns
+   *  (the scan shield carries WHY the file is off), generic by contract.
+   *
+   *  - `when_field` — the tooltip exists only while this row field is
+   *    non-empty: absent facts = no tooltip, never an empty box. Omitting
+   *    the gate shows the tooltip unconditionally.
+   *  - `key` — the i18n key of the tooltip text; `{field}` placeholders in
+   *    the key itself resolve against row values (e.g.
+   *    `"avalon.files.invalid_reason.{scan_class}"` — the class selects
+   *    which sentence the user reads).
+   *  - `params` — interpolation params of the translation, each naming the
+   *    row field the value comes from.
+   *  - `param_vocab` — optional i18n prefix for humanizing param values:
+   *    `<vocab>.<normalized-value>` is tried first (non-alphanumerics
+   *    collapse to `_`, lowercased); a missing key falls back to the raw
+   *    value — the same governed pattern as the mime humanization. */
+  row_tooltip?: {
+    when_field?: string;
+    key: string;
+    params?: Record<string, string>;
+    param_vocab?: string;
+  };
+  /** Value projection (user-ratified 2027-01-01, convict-row arc): the cell
+   *  reads its value from THIS row field instead of the column key — the
+   *  honest shape for a column that is the same fact as another, viewed
+   *  through a different anatomy. Born for the scan shield: `security` is
+   *  `scan_state` rendered as an icon-only filled badge, and duplicating
+   *  the SQL projection + wire payload per row to carry the same string
+   *  twice is waste, not truth. Purely presentational: sort/filter/search
+   *  keep resolving on the backing field's own column. */
+  value_field?: string;
   /** System-managed auditing column (created_at, updated_by, …) —
    *  rendered last. */
   audited?: boolean;
