@@ -1188,6 +1188,15 @@ export interface RowCustomAction {
    *  `anonymized_at ∈ [null]` shows the CTA only while the row was never
    *  anonymized (write-once stamp ⇒ the gate closes forever after). */
   visible_on?: { field: string; values: (string | number | boolean | null)[] };
+  /** Mirror of `visible_on` for the DISABLED axis (ratifiche 2027-01-01 D3:
+   *  "azioni disabled", never hidden): the CTA stays visible in the row menu
+   *  but renders inert — greyed, non-clickable — whenever `row[field]` is in
+   *  `values`. The visibility axis answers "does this action make sense for
+   *  this row at all"; the disabled axis answers "this action exists for the
+   *  row but its precondition is currently unmet" — e.g. byte-serving actions
+   *  on a scan-convicted file: the user must SEE that download exists and is
+   *  off, because the security sheet is precisely where they learn why. */
+  disabled_on?: { field: string; values: (string | number | boolean | null)[] };
 }
 
 /** UI configuration for a selection-aware bulk CTA (endpoint-backed op
