@@ -593,9 +593,13 @@ export type MetaColumn = {
   /** Visual suppression of the header caption: the label text never renders
    *  in the column header (it survives sr-only for assistive tech, and stays
    *  the column's name in the picker/filters/forms — `label_key` remains
-   *  required). The truthful use is the icon-only column (e.g. a state glyph
-   *  column): a text caption would force the column wider than its content
-   *  for zero information. Pair with `icon` — the glyph IS the header. */
+   *  required). The truthful use is the narrow icon-only badge column (e.g.
+   *  a state glyph column): a text caption would force the column wider than
+   *  its content for zero information. The machine owns the consequence —
+   *  the column renders at the fixed narrow width (never stretching to fill
+   *  spare space). The header itself carries NO glyph: column header icons
+   *  are dead doctrine (user verdict 2027-01-02 — never requested, never
+   *  information); `icon` on a column is never the header's answer. */
   header_label_hidden?: boolean;
   /** Author-asserted total suppression: the column is dropped from the
    *  served meta entirely (never reaches the table, picker, filters or
